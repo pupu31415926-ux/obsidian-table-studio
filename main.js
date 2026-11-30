@@ -33,14 +33,19 @@ const DEFAULT_SETTINGS = {
   headerRow: true,
   headerColDefault: false,
   style: 'default',
+  place: 'auto',
   density: 'c',
   valign: 'middle',
 };
 
 const DENSITIES = ['d', 'c', 's'];
 const ALIGNS = ['left', 'center', 'right'];
-const STYLES = ['default', 'minimal', 'three', 'zebra'];
-const STYLE_KEYS = { default: 'stDefault', minimal: 'stMinimal', three: 'stThree', zebra: 'stZebra' };
+const STYLES = ['default', 'minimal', 'three', 'zebra', 'borderless', 'outline', 'hlines', 'vlines'];
+const STYLE_KEYS = {
+  default: 'stDefault', minimal: 'stMinimal', three: 'stThree', zebra: 'stZebra',
+  borderless: 'stBorderless', outline: 'stOutline', hlines: 'stHlines', vlines: 'stVlines',
+};
+const PLACES = ['auto', 'left', 'center', 'right'];
 const COLORS = ['gray', 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink'];
 const MAX_COLS = 32; // 按列的样式（换行 / 颜色）最多支持的列数
 
@@ -163,6 +168,21 @@ const STRINGS = {
     clearDesc: "Adjustments are saved for {n} table(s).",
     clearBtn: "Clear all",
     cleared: "All table adjustments cleared.",
+    stBorderless: "Borderless",
+    stOutline: "Outer border only",
+    stHlines: "Top and bottom lines",
+    stVlines: "Left and right lines",
+    placeMenu: "Table position…",
+    placeSet: "Table position",
+    placeSetDesc: "Applies to all tables. Set it per table from the ⋯ menu. Only has an effect when the table is narrower than the page.",
+    placeAuto: "Don't change",
+    cellLabel: "Cell ({row}, column {c})",
+    alignSelCells: "{n} selected cell(s)",
+    tbCells: "{n} cells",
+    eyedropper: "Eyedropper",
+    edHint: "Click to pick · Esc to cancel",
+    edPermission: "To pick colors from the whole screen, allow Obsidian in System Settings → Privacy & Security → Screen Recording (Screen & System Audio Recording), then restart Obsidian. Using the system color picker for now.",
+    clearAlign: "Clear alignment",
   },
 
   zh: {
@@ -266,6 +286,21 @@ const STRINGS = {
     clearDesc: "目前记住了 {n} 个表格的调整。",
     clearBtn: "全部清除",
     cleared: "已清除所有表格的调整",
+    stBorderless: "无边框",
+    stOutline: "仅外框（无内线）",
+    stHlines: "仅上下线",
+    stVlines: "仅左右线",
+    placeMenu: "表格位置…",
+    placeSet: "表格位置",
+    placeSetDesc: "对所有表格生效，可在 ⋯ 菜单里为单张表格单独设置。表格比页面窄时才有效果。",
+    placeAuto: "不调整",
+    cellLabel: "单元格（{row}，第 {c} 列）",
+    alignSelCells: "选中的 {n} 个单元格",
+    tbCells: "{n} 格",
+    eyedropper: "吸管取色",
+    edHint: "单击取色 · Esc 取消",
+    edPermission: "要从整个屏幕取色并使用取色环，请在「系统设置 → 隐私与安全性 → 屏幕录制（或“屏幕与系统录音”）」中允许 Obsidian，然后重启 Obsidian。本次先使用系统取色器。",
+    clearAlign: "清除对齐",
   },
 
   "zh-TW": {
@@ -369,6 +404,21 @@ const STRINGS = {
     clearDesc: "目前記住了 {n} 個表格的調整。",
     clearBtn: "全部清除",
     cleared: "已清除所有表格的調整",
+    stBorderless: "無框線",
+    stOutline: "僅外框（無內線）",
+    stHlines: "僅上下線",
+    stVlines: "僅左右線",
+    placeMenu: "表格位置…",
+    placeSet: "表格位置",
+    placeSetDesc: "套用至所有表格，可在 ⋯ 選單中為單一表格另外設定。表格比頁面窄時才有效果。",
+    placeAuto: "不調整",
+    cellLabel: "儲存格（{row}，第 {c} 欄）",
+    alignSelCells: "選取的 {n} 個儲存格",
+    tbCells: "{n} 格",
+    eyedropper: "滴管取色",
+    edHint: "按一下取色 · Esc 取消",
+    edPermission: "若要從整個螢幕取色並使用取色環，請在「系統設定 → 隱私權與安全性 → 螢幕錄製（或「螢幕與系統錄音」）」中允許 Obsidian，然後重新啟動 Obsidian。這次先使用系統取色器。",
+    clearAlign: "清除對齊",
   },
 
   ja: {
@@ -472,6 +522,21 @@ const STRINGS = {
     clearDesc: "{n} 個の表の調整を保存しています。",
     clearBtn: "すべて解除",
     cleared: "すべての表の調整を解除しました",
+    stBorderless: "罫線なし",
+    stOutline: "外枠のみ",
+    stHlines: "上下の線のみ",
+    stVlines: "左右の線のみ",
+    placeMenu: "表の位置…",
+    placeSet: "表の位置",
+    placeSetDesc: "すべての表に適用されます。表ごとに ⋯ メニューから変更できます。表がページより狭い場合のみ効果があります。",
+    placeAuto: "変更しない",
+    cellLabel: "セル（{row}、{c} 列目）",
+    alignSelCells: "選択した {n} 個のセル",
+    tbCells: "{n} セル",
+    eyedropper: "スポイト",
+    edHint: "クリックで取得 · Esc でキャンセル",
+    edPermission: "画面全体から色を取得するには、「システム設定 → プライバシーとセキュリティ → 画面収録（画面とシステムオーディオの録音）」で Obsidian を許可し、Obsidian を再起動してください。今回はシステムのカラーピッカーを使います。",
+    clearAlign: "配置を解除",
   },
 
   ko: {
@@ -575,6 +640,21 @@ const STRINGS = {
     clearDesc: "{n}개 표의 조정이 저장되어 있습니다.",
     clearBtn: "모두 지우기",
     cleared: "모든 표 조정을 지웠습니다.",
+    stBorderless: "테두리 없음",
+    stOutline: "바깥 테두리만",
+    stHlines: "위아래 선만",
+    stVlines: "좌우 선만",
+    placeMenu: "표 위치…",
+    placeSet: "표 위치",
+    placeSetDesc: "모든 표에 적용됩니다. 표마다 ⋯ 메뉴에서 따로 지정할 수 있습니다. 표가 페이지보다 좁을 때만 효과가 있습니다.",
+    placeAuto: "변경 안 함",
+    cellLabel: "셀({row}, {c}열)",
+    alignSelCells: "선택한 {n}개 셀",
+    tbCells: "{n}개 셀",
+    eyedropper: "스포이트",
+    edHint: "클릭하여 선택 · Esc 취소",
+    edPermission: "화면 전체에서 색을 추출하려면 「시스템 설정 → 개인정보 보호 및 보안 → 화면 기록(화면 및 시스템 오디오 녹음)」에서 Obsidian을 허용한 뒤 Obsidian을 다시 시작하세요. 이번에는 시스템 색상 선택기를 사용합니다.",
+    clearAlign: "정렬 지우기",
   },
 
   de: {
@@ -678,6 +758,21 @@ const STRINGS = {
     clearDesc: "Für {n} Tabelle(n) sind Anpassungen gespeichert.",
     clearBtn: "Alle entfernen",
     cleared: "Alle Tabellenanpassungen entfernt.",
+    stBorderless: "Ohne Rahmen",
+    stOutline: "Nur Außenrahmen",
+    stHlines: "Nur oben und unten",
+    stVlines: "Nur links und rechts",
+    placeMenu: "Tabellenposition…",
+    placeSet: "Tabellenposition",
+    placeSetDesc: "Gilt für alle Tabellen. Für einzelne Tabellen über das ⋯-Menü änderbar. Wirkt nur, wenn die Tabelle schmaler als die Seite ist.",
+    placeAuto: "Nicht ändern",
+    cellLabel: "Zelle ({row}, Spalte {c})",
+    alignSelCells: "{n} ausgewählte Zelle(n)",
+    tbCells: "{n} Zellen",
+    eyedropper: "Pipette",
+    edHint: "Klicken zum Aufnehmen · Esc bricht ab",
+    edPermission: "Um Farben vom gesamten Bildschirm aufzunehmen, erlaube Obsidian unter Systemeinstellungen → Datenschutz & Sicherheit → Bildschirmaufnahme (Bildschirm- & Systemaudioaufnahme) und starte Obsidian neu. Vorerst wird die Farbauswahl des Systems verwendet.",
+    clearAlign: "Ausrichtung entfernen",
   },
 
   fr: {
@@ -781,6 +876,21 @@ const STRINGS = {
     clearDesc: "Réglages enregistrés pour {n} tableau(x).",
     clearBtn: "Tout effacer",
     cleared: "Tous les réglages des tableaux ont été effacés.",
+    stBorderless: "Sans bordure",
+    stOutline: "Bordure extérieure seulement",
+    stHlines: "Lignes haut et bas",
+    stVlines: "Lignes gauche et droite",
+    placeMenu: "Position du tableau…",
+    placeSet: "Position du tableau",
+    placeSetDesc: "S’applique à tous les tableaux. Modifiable par tableau via le menu ⋯. N’a d’effet que si le tableau est plus étroit que la page.",
+    placeAuto: "Ne pas modifier",
+    cellLabel: "Cellule ({row}, colonne {c})",
+    alignSelCells: "{n} cellule(s) sélectionnée(s)",
+    tbCells: "{n} cellules",
+    eyedropper: "Pipette",
+    edHint: "Cliquez pour prélever · Échap pour annuler",
+    edPermission: "Pour prélever des couleurs sur tout l’écran, autorisez Obsidian dans Réglages Système → Confidentialité et sécurité → Enregistrement de l’écran (Enregistrement de l’écran et de l’audio du système), puis redémarrez Obsidian. Le sélecteur de couleur du système est utilisé pour l’instant.",
+    clearAlign: "Effacer l’alignement",
   },
 
   es: {
@@ -884,6 +994,21 @@ const STRINGS = {
     clearDesc: "Hay ajustes guardados para {n} tabla(s).",
     clearBtn: "Quitar todo",
     cleared: "Se quitaron todos los ajustes de tablas.",
+    stBorderless: "Sin bordes",
+    stOutline: "Solo borde exterior",
+    stHlines: "Solo líneas superior e inferior",
+    stVlines: "Solo líneas laterales",
+    placeMenu: "Posición de la tabla…",
+    placeSet: "Posición de la tabla",
+    placeSetDesc: "Se aplica a todas las tablas. Puedes cambiarla por tabla desde el menú ⋯. Solo tiene efecto si la tabla es más estrecha que la página.",
+    placeAuto: "No cambiar",
+    cellLabel: "Celda ({row}, columna {c})",
+    alignSelCells: "{n} celda(s) seleccionada(s)",
+    tbCells: "{n} celdas",
+    eyedropper: "Cuentagotas",
+    edHint: "Haz clic para tomar · Esc para cancelar",
+    edPermission: "Para tomar colores de toda la pantalla, permite Obsidian en Ajustes del Sistema → Privacidad y seguridad → Grabación de pantalla (Grabación de pantalla y audio del sistema) y reinicia Obsidian. Por ahora se usa el selector de color del sistema.",
+    clearAlign: "Quitar alineación",
   },
 
   "pt-BR": {
@@ -987,6 +1112,21 @@ const STRINGS = {
     clearDesc: "Há ajustes salvos para {n} tabela(s).",
     clearBtn: "Limpar tudo",
     cleared: "Todos os ajustes de tabelas foram limpos.",
+    stBorderless: "Sem bordas",
+    stOutline: "Só borda externa",
+    stHlines: "Só linhas superior e inferior",
+    stVlines: "Só linhas laterais",
+    placeMenu: "Posição da tabela…",
+    placeSet: "Posição da tabela",
+    placeSetDesc: "Vale para todas as tabelas. Pode ser alterada por tabela no menu ⋯. Só tem efeito quando a tabela é mais estreita que a página.",
+    placeAuto: "Não alterar",
+    cellLabel: "Célula ({row}, coluna {c})",
+    alignSelCells: "{n} célula(s) selecionada(s)",
+    tbCells: "{n} células",
+    eyedropper: "Conta-gotas",
+    edHint: "Clique para capturar · Esc para cancelar",
+    edPermission: "Para capturar cores da tela inteira, permita o Obsidian em Ajustes do Sistema → Privacidade e Segurança → Gravação de Tela (Gravação de Tela e Áudio do Sistema) e reinicie o Obsidian. Por enquanto, será usado o seletor de cores do sistema.",
+    clearAlign: "Limpar alinhamento",
   },
 
   ru: {
@@ -1090,6 +1230,21 @@ const STRINGS = {
     clearDesc: "Сохранены настройки для таблиц: {n}.",
     clearBtn: "Сбросить всё",
     cleared: "Настройки всех таблиц сброшены.",
+    stBorderless: "Без рамок",
+    stOutline: "Только внешняя рамка",
+    stHlines: "Только сверху и снизу",
+    stVlines: "Только слева и справа",
+    placeMenu: "Положение таблицы…",
+    placeSet: "Положение таблицы",
+    placeSetDesc: "Применяется ко всем таблицам. Для отдельной таблицы можно изменить в меню ⋯. Действует, только если таблица уже страницы.",
+    placeAuto: "Не менять",
+    cellLabel: "Ячейка ({row}, столбец {c})",
+    alignSelCells: "Выбрано ячеек: {n}",
+    tbCells: "{n} яч.",
+    eyedropper: "Пипетка",
+    edHint: "Щёлкните, чтобы взять цвет · Esc — отмена",
+    edPermission: "Чтобы брать цвета со всего экрана, разрешите Obsidian в «Системные настройки → Конфиденциальность и безопасность → Запись экрана (Запись экрана и системного звука)» и перезапустите Obsidian. Пока используется системная пипетка.",
+    clearAlign: "Сбросить выравнивание",
   },
 };
 
@@ -1123,11 +1278,15 @@ function t(key, vars) {
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const colorName = (c) => t('c' + cap(c));
+const placeName = (x) => (x === 'auto' ? t('placeAuto') : t(x));
+const isHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
+/** 颜色值 → CSS 颜色：内置颜色用主题变量，自定义颜色用十六进制。 */
+const paintOf = (v) => (COLORS.indexOf(v) !== -1 ? 'var(--tt-' + v + ')' : isHex(v) ? v : null);
 
 const HIT_ZONE = 5;
 const DBL_CLICK_MS = 400;
-const SEL_CELL = ':is(td,th):is(.is-selected,.is-highlighted,.selected,[aria-selected="true"]),'
-  + ':is(td,th):has(> .table-cell-wrapper:is(.is-selected,.is-highlighted))';
+const SEL_CELL = ':is(td,th):is(.is-selected,[aria-selected="true"]),'
+  + ':is(td,th):has(> .table-cell-wrapper.is-selected)';
 
 /* ====================================================================== */
 /* 纯函数：解析与改写 Markdown 表格                                         */
@@ -1226,8 +1385,23 @@ function parseTables(text) {
   return tables;
 }
 
+/** 重复的键加上出现序号（第一次出现保持原样），避免内容相同的行 / 同名的列互相串。 */
+function uniqueKeys(arr) {
+  const seen = new Map();
+  return arr.map((k) => {
+    const n = seen.get(k) || 0;
+    seen.set(k, n + 1);
+    return n ? k + '\u0001' + n : k;
+  });
+}
+
 function tableRowKeys(tb) {
-  return ['#header'].concat(tb.rows.map(rowKey));
+  return uniqueKeys(['#header'].concat(tb.rows.map(rowKey)));
+}
+
+/** 列的键：列名（同名列加序号）。用于按列的颜色 / 对齐 / 换行。 */
+function colKeys(tb) {
+  return uniqueKeys(tb.names);
 }
 
 function findTableAtLine(tables, line, slack) {
@@ -1398,23 +1572,52 @@ function nameSimilarity(a, b) {
   return hit / Math.max(a.length, b.length, 1);
 }
 
-/** 行级设置（对齐 / 颜色）：按行内容匹配，找不到时按位置匹配失去主人的记录。 */
-function rowFieldFor(entry, field, keys, i) {
-  const list = entry && entry[field];
+/* 行 / 列 / 单元格的对齐和颜色记录都带一个序号 s：交叉处取最后设置的那个。
+   旧版本的记录没有序号（视为最早），颜色可能直接是字符串。 */
+const recVal = (x) => (x == null ? null : typeof x === 'object' ? (x.v != null ? x.v : x.a) : x);
+const recSeq = (x) => (x && typeof x === 'object' && x.s) || 0;
+
+/** 行级记录：按行内容匹配，找不到时按位置匹配失去主人的记录。 */
+function rowRecordFor(list, keys, i) {
   if (!list || !list.length || keys[i] == null) return null;
-  const val = (x) => (x.v != null ? x.v : x.a);
   let x = list.find((y) => y.k === keys[i]);
-  if (x) return val(x);
+  if (x) return x;
   x = list.find((y) => y.i === i && keys.indexOf(y.k) === -1);
-  return x ? val(x) : null;
+  return x || null;
+}
+
+function rowFieldFor(entry, field, keys, i) {
+  return recVal(rowRecordFor(entry && entry[field], keys, i));
+}
+
+/** 单元格记录：行内容 + 列名匹配，找不到时按位置匹配失去主人的记录。 */
+function cellRecordFor(list, keys, names, i, j) {
+  if (!list || !list.length) return null;
+  let x = list.find((y) => y.k === keys[i] && y.c === names[j]);
+  if (x) return x;
+  x = list.find((y) => y.i === i && y.ci === j && !(keys.indexOf(y.k) !== -1 && names.indexOf(y.c) !== -1));
+  return x || null;
+}
+
+/** 列、行、单元格三层记录里取最后设置的值（序号相同时单元格 > 行 > 列）。 */
+function latestValue(recs) {
+  let best = null;
+  let bestScore = -1;
+  recs.forEach((x, layer) => {
+    if (x == null) return;
+    const score = recSeq(x) * 4 + layer;
+    if (score > bestScore) { best = x; bestScore = score; }
+  });
+  return best == null ? null : recVal(best);
 }
 
 function isEmptyEntry(e) {
+  const has = (o) => !!(o && (Array.isArray(o) ? o.length : Object.keys(o).length));
   return !(e.widths && e.widths.some((w) => w != null))
-    && e.headerRow == null && e.headerCol == null && !e.density && !e.style
+    && e.headerRow == null && e.headerCol == null && !e.density && !e.style && !e.place
     && !e.freezeRow && !e.freezeCol
-    && !(e.rowAlign && e.rowAlign.length) && !(e.rowColors && e.rowColors.length)
-    && !(e.colWrap && Object.keys(e.colWrap).length) && !(e.colColors && Object.keys(e.colColors).length)
+    && !has(e.rowAlign) && !has(e.rowColors) && !has(e.colWrap) && !has(e.colColors)
+    && !has(e.colAlign) && !has(e.cellAlign) && !has(e.cellColors)
     && !e.touched;
 }
 
@@ -1463,8 +1666,11 @@ class TableStore {
     if (best) {
       const old = best.names || [];
       if (best.widths) best.widths = mapWidths(old, best.widths, tb.names);
-      if (best.colWrap) best.colWrap = remapNameKeyed(best.colWrap, old, tb.names);
-      if (best.colColors) best.colColors = remapNameKeyed(best.colColors, old, tb.names);
+      const oldKeys = uniqueKeys(old);
+      const newKeys = uniqueKeys(tb.names);
+      if (best.colWrap) best.colWrap = remapNameKeyed(best.colWrap, oldKeys, newKeys);
+      if (best.colColors) best.colColors = remapNameKeyed(best.colColors, oldKeys, newKeys);
+      if (best.colAlign) best.colAlign = remapNameKeyed(best.colAlign, oldKeys, newKeys);
       Object.assign(best, { names: tb.names.slice(), sig: tb.sig, occ: tb.occ, dups: tb.dups, ord: tb.ord });
       this.plugin.requestSave();
     }
@@ -1523,6 +1729,110 @@ function checked(item, on) {
   return on ? item.setIcon('check') : item;
 }
 
+function parseColor(str) {
+  const m = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+%?))?\s*\)$/.exec((str || '').trim());
+  if (!m) return null;
+  let a = m[4] == null ? 1 : m[4].endsWith('%') ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
+  if (isNaN(a)) a = 1;
+  return { r: +m[1], g: +m[2], b: +m[3], a };
+}
+
+function toHex(c) {
+  const h = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+  return '#' + h(c.r) + h(c.g) + h(c.b);
+}
+
+/** 图片 / 画布上某一点的像素颜色；跨域图片读不到时返回 null。 */
+function samplePixel(doc, el, x, y) {
+  try {
+    const r = el.getBoundingClientRect();
+    const w = el.naturalWidth || el.videoWidth || el.width;
+    const h = el.naturalHeight || el.videoHeight || el.height;
+    if (!w || !h || !r.width || !r.height) return null;
+    const cv = doc.createElement('canvas');
+    cv.width = 1;
+    cv.height = 1;
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    const sx = Math.floor(((x - r.left) / r.width) * w);
+    const sy = Math.floor(((y - r.top) / r.height) * h);
+    ctx.drawImage(el, sx, sy, 1, 1, 0, 0, 1, 1);
+    const d = ctx.getImageData(0, 0, 1, 1).data;
+    return { r: d[0], g: d[1], b: d[2], a: d[3] / 255 };
+  } catch (e) {
+    return null;
+  }
+}
+
+/* ---------- 全屏吸管：先截取所有显示器，再用覆盖整个屏幕的取色窗口取色 ---------- */
+
+/** Obsidian 桌面版把 Electron 的 remote 模块挂在每个窗口上；手机版和其他环境返回 null。 */
+function electronRemote() {
+  try { if (window.electron && window.electron.remote) return window.electron.remote; } catch (e) { /* ignore */ }
+  try { const el = require('electron'); if (el && el.remote) return el.remote; } catch (e) { /* ignore */ }
+  return null;
+}
+
+function nodeModule(name) {
+  try { return require(name); } catch (e) { return null; }
+}
+
+function desktopOS() {
+  const P = obsidian.Platform;
+  if (P && P.isMobile) return '';
+  if (P && (P.isWin || P.isMacOS)) return P.isWin ? 'win' : 'mac';
+  try {
+    if (process.platform === 'win32') return 'win';
+    if (process.platform === 'darwin') return 'mac';
+  } catch (e) { /* ignore */ }
+  return '';
+}
+
+/** 覆盖在每个显示器上的取色窗口：显示截图，用和插件内相同的取样环取色，结果写进窗口标题。 */
+const PICKER_HTML = `<!doctype html><html><head><meta charset="utf-8"><title>TS-WAIT</title><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;cursor:none;user-select:none;-webkit-user-select:none}
+#shot{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block;pointer-events:none}
+#c{display:none;position:fixed;left:0;top:0;width:0;height:0;pointer-events:none}
+.f,.r{position:absolute;border-radius:50%}
+.f{left:-52px;top:-52px;width:104px;height:104px;background:#8c8c8c;box-shadow:0 0 0 1px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.35);-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 59%,#000 calc(59% + .5px))}
+.r{left:-46px;top:-46px;width:92px;height:92px;background:linear-gradient(to bottom,var(--new,#fff) 0 50%,var(--cur,#fff) 50% 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 66%,#000 calc(66% + .5px))}
+.x{position:absolute;left:-8px;top:-8px;width:16px;height:16px}
+.x:before,.x:after{content:"";position:absolute;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.x:before{left:7px;top:0;width:2px;height:16px}.x:after{left:0;top:7px;width:16px;height:2px}
+.l{position:absolute;left:0;top:60px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 8px;white-space:nowrap;font:12px -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:#f2f2f2;background:rgba(32,32,32,.92);border:1px solid rgba(255,255,255,.18);border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#c.up .l{top:auto;bottom:60px}
+.h{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.t{color:#b5b5b5;font-size:11px}
+</style></head><body><img id="shot" alt=""><div id="c"><div class="f"></div><div class="r"></div><div class="x"></div><div class="l"><span class="h"></span><span class="t"></span></div></div>
+<script>
+(function(){
+var q=new URLSearchParams(location.search.slice(1)||location.hash.slice(1));
+var img=document.getElementById('shot'),c=document.getElementById('c'),ring=c.querySelector('.r'),hex=c.querySelector('.h');
+c.querySelector('.t').textContent=q.get('hint')||'';
+ring.style.setProperty('--cur',q.get('cur')||'#fff');
+var ctx=null,done=false,raf=0,x=+q.get('x'),y=+q.get('y');
+if(!(x>=0&&y>=0)){x=-1;y=-1}
+function finish(t){if(done)return;done=true;document.title=t}
+function at(px,py){if(!ctx)return null;var w=ctx.canvas.width,h=ctx.canvas.height;
+var ix=Math.min(w-1,Math.max(0,Math.floor(px*w/innerWidth))),iy=Math.min(h-1,Math.max(0,Math.floor(py*h/innerHeight)));
+var d=ctx.getImageData(ix,iy,1,1).data;return '#'+[d[0],d[1],d[2]].map(function(v){return (v<16?'0':'')+v.toString(16)}).join('')}
+function draw(){raf=0;if(x<0)return;var h=at(x,y);if(!h)return;
+c.style.transform='translate('+x+'px,'+y+'px)';ring.style.setProperty('--new',h);hex.textContent=h.toUpperCase();
+c.classList.toggle('up',y>innerHeight-110);c.style.display='block'}
+img.onload=function(){var cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;
+ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);draw();if(!done)document.title='TS-READY'};
+img.onerror=function(){finish('TS-ERROR')};
+window.__tsShot=function(u){img.src=u};
+if(q.get('shot')){var sc=document.createElement('script');sc.onerror=function(){finish('TS-ERROR')};sc.src=q.get('shot');document.body.appendChild(sc)}else finish('TS-ERROR');
+addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(draw)});
+document.documentElement.addEventListener('mouseleave',function(){c.style.display='none';x=-1});
+addEventListener('mousedown',function(e){e.preventDefault();if(e.button!==0){finish('TS-CANCEL');return}
+x=e.clientX;y=e.clientY;var h=at(x,y);finish(h?'TS-PICK:'+h:'TS-CANCEL')});
+addEventListener('contextmenu',function(e){e.preventDefault()});
+addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();finish('TS-CANCEL')}
+else if(e.key==='Enter'&&x>=0){var h=at(x,y);if(h)finish('TS-PICK:'+h)}});
+})();
+</script></body></html>`;
+
 function isForeignTable(table) {
   // Dataview 等代码块渲染出来的表格没有对应的 Markdown 源码，不处理
   return !!table.closest('[class*="block-language-"], .dataview, .table-view-table');
@@ -1556,6 +1866,11 @@ class TableStudioPlugin extends Plugin {
     this.btnHideTimer = 0;
     this.selTimer = 0;
     this.currentCell = null;
+    this.cellState = new WeakMap();
+    this.tableState = new WeakMap();
+    this.tableWatch = new Map();
+    this.placeFrames = new WeakMap();
+    this.decorateRate = new WeakMap();
 
     this.registerMarkdownPostProcessor((el, ctx) => this.postProcess(el, ctx));
     this.addSettingTab(new TableStudioSettingTab(this.app, this));
@@ -1579,6 +1894,9 @@ class TableStudioPlugin extends Plugin {
   onunload() {
     for (const mo of this.observers.values()) mo.disconnect();
     this.observers.clear();
+    for (const mo of this.tableWatch.values()) mo.disconnect();
+    this.tableWatch.clear();
+    this.cancelEyedropper();
     if (this.saveTimer) { clearTimeout(this.saveTimer); this.saveData(this.data); }
     if (this.btnHideTimer) clearTimeout(this.btnHideTimer);
     if (this.selTimer) clearTimeout(this.selTimer);
@@ -1587,7 +1905,7 @@ class TableStudioPlugin extends Plugin {
       doc.body.classList.remove('tt-col-hover', 'tt-dragging');
       doc.querySelectorAll('table.tt-managed, table.tt-sized').forEach((tb) => this.clearTable(tb));
     }
-    for (const u of this.ui.values()) { u.line.remove(); u.tip.remove(); u.btn.remove(); u.bar.remove(); }
+    for (const u of this.ui.values()) { u.line.remove(); u.tip.remove(); u.btn.remove(); u.bar.remove(); u.pop.remove(); }
     this.ui.clear();
   }
 
@@ -1598,11 +1916,29 @@ class TableStudioPlugin extends Plugin {
     const settings = Object.assign({}, DEFAULT_SETTINGS, raw.settings || {});
     delete settings.notionLook;
     if (STYLES.indexOf(settings.style) === -1) settings.style = 'default';
-    this.data = { settings, tables: raw.tables || {} };
+    if (PLACES.indexOf(settings.place) === -1) settings.place = 'auto';
+    this.data = {
+      settings,
+      tables: raw.tables || {},
+      seq: raw.seq || 0,
+      recentColors: Array.isArray(raw.recentColors) ? raw.recentColors.filter(isHex).slice(0, 8) : [],
+    };
     LANG_SETTING = settings.language;
   }
 
   get settings() { return this.data.settings; }
+
+  /** 每次设置对齐 / 颜色时递增，用来判断谁是最后设置的。 */
+  nextSeq() {
+    this.data.seq = (this.data.seq || 0) + 1;
+    return this.data.seq;
+  }
+
+  rememberColor(hex) {
+    if (!isHex(hex)) return;
+    this.data.recentColors = [hex].concat((this.data.recentColors || []).filter((x) => x.toLowerCase() !== hex.toLowerCase())).slice(0, 8);
+    this.requestSave();
+  }
 
   setLanguage(v) {
     this.settings.language = v;
@@ -1652,12 +1988,14 @@ class TableStudioPlugin extends Plugin {
       if (e.key !== 'Escape') return;
       if (this.drag) { e.preventDefault(); e.stopPropagation(); this.cancelDrag(); }
       this.hideSelBar();
+      this.hideColorPop();
     }, cap);
     this.registerDomEvent(win, 'keyup', () => this.scheduleSelCheck(), cap);
     this.registerDomEvent(doc, 'scroll', () => {
       if (!this.drag) this.hideHover();
       if (this.btnTable) this.positionBtn();
       this.hideSelBar();
+      this.hideColorPop();
     }, { capture: true, passive: true });
     this.registerDomEvent(win, 'blur', () => this.cancelDrag());
   }
@@ -1681,19 +2019,22 @@ class TableStudioPlugin extends Plugin {
     btn.setAttribute('role', 'button');
     if (setIcon) setIcon(btn, 'more-horizontal'); else btn.textContent = '⋯';
     const bar = mk('tt-sel-bar');
+    const pop = mk('tt-color-pop');
     // 按下时不抢走编辑器焦点 / 表格选择
     const keep = (e) => { e.preventDefault(); e.stopPropagation(); };
     btn.addEventListener('pointerdown', keep);
     btn.addEventListener('mousedown', keep);
     bar.addEventListener('pointerdown', keep);
     bar.addEventListener('mousedown', keep);
+    pop.addEventListener('pointerdown', keep);
+    pop.addEventListener('mousedown', keep);
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
       if (this.btnTable) this.openTableMenu(this.btnTable, btn.getBoundingClientRect());
     });
     btn.addEventListener('pointerenter', () => this.cancelBtnHide());
-    u = { line, tip, btn, bar };
+    u = { line, tip, btn, bar, pop };
     this.ui.set(doc, u);
     return u;
   }
@@ -1722,7 +2063,7 @@ class TableStudioPlugin extends Plugin {
     for (const r of recs) {
       for (const n of r.addedNodes) {
         if (n.nodeType !== 1) continue;
-        if (n.classList && /\btt-(measure|resize-line|width-tip|table-btn|sel-bar)\b/.test(n.className)) continue;
+        if (n.classList && /\btt-(measure|resize-line|width-tip|table-btn|sel-bar|color-pop)\b/.test(n.className)) continue;
         if (n.tagName === 'TABLE') { this.queue(n); continue; }
         const up = n.closest && n.closest('table');
         if (up) { this.queue(up); continue; }
@@ -1755,6 +2096,7 @@ class TableStudioPlugin extends Plugin {
   }
 
   refreshAll() {
+    for (const tb of Array.from(this.tableWatch.keys())) if (!tb.isConnected) this.unwatchTable(tb);
     for (const win of this.windows) {
       win.document.querySelectorAll('table').forEach((tb) => {
         if (tb.closest('.markdown-rendered, .markdown-preview-view, .markdown-source-view')) {
@@ -1777,12 +2119,25 @@ class TableStudioPlugin extends Plugin {
     return null;
   }
 
+  /** 表格是否还保持着上次应用的样子（Obsidian 重新渲染或重置属性后会不一致）。 */
   stateIntact(table) {
+    const classes = this.tableState.get(table);
+    if (!classes) return false;
+    for (const c of classes) if (!table.classList.contains(c)) return false;
     if (table.classList.contains('tt-sized')) {
       const row = table.rows[0];
       if (row) for (const c of Array.from(row.cells)) if (!c.style.width) return false;
     }
-    for (const tr of Array.from(table.rows)) if (!tr.dataset.ttc) return false;
+    for (const tr of Array.from(table.rows)) {
+      if (!this.cellState.get(tr)) return false;
+      for (const c of Array.from(tr.cells)) {
+        const st = this.cellState.get(c);
+        if (!st) return false;
+        if ((c.getAttribute('data-tt-bg') || null) !== st.bg) return false;
+        if (isHex(st.bg) && c.style.getPropertyValue('--tt-cell-bg') !== st.bg) return false;
+        if ((c.getAttribute('data-tt-align') || null) !== st.align) return false;
+      }
+    }
     return true;
   }
 
@@ -1794,6 +2149,12 @@ class TableStudioPlugin extends Plugin {
       return;
     }
     if (!force && table.dataset.ttState === 'ok' && this.stateIntact(table)) return;
+    const now = Date.now();
+    const rate = this.decorateRate.get(table) || { t: now, n: 0 };
+    if (now - rate.t > 1000) { rate.t = now; rate.n = 0; }
+    rate.n++;
+    this.decorateRate.set(table, rate);
+    if (rate.n > 30 && !force) { this.unwatchTable(table); return; }
     const r = this.resolve(table);
     const entry = r ? this.store.find(r.path, r.t, r.tables) : null;
     this.decorate(table, entry, r);
@@ -1820,6 +2181,8 @@ class TableStudioPlugin extends Plugin {
     cl.toggle('tt-hcol', !!this.effective(entry, 'headerCol', s.headerColDefault));
     const style = this.effective(entry, 'style', s.style);
     STYLES.forEach((x) => cl.toggle('tt-st-' + x, x !== 'default' && style === x));
+    const place = this.effective(entry, 'place', s.place);
+    PLACES.forEach((x) => cl.toggle('tt-place-' + x, x !== 'auto' && place === x));
     const adjusted = !!entry;
     cl.toggle('tt-adjusted', adjusted);
     const dens = adjusted ? (entry.density || s.density) : null;
@@ -1834,36 +2197,116 @@ class TableStudioPlugin extends Plugin {
     else if (cl.contains('tt-sized')) this.clearWidths(table);
     const sized = cl.contains('tt-sized');
 
-    // 按列：换行 / 背景色 → data 属性里的列号 token
+    // 按列换行 → data 属性里的列号 token
     const names = r ? r.t.names : [];
-    const nCols = Math.min(MAX_COLS, table.rows[0] ? table.rows[0].cells.length : 0);
+    const ckeys = r ? colKeys(r.t) : [];
+    const nCols = table.rows[0] ? table.rows[0].cells.length : 0;
     const nw = [];
-    const colTok = {};
-    for (let i = 0; i < nCols; i++) {
-      const name = names[i];
-      if (!this.colWraps(entry, name, sized)) nw.push('c' + (i + 1));
-      const c = entry && entry.colColors && name != null ? entry.colColors[name] : null;
-      if (c && COLORS.indexOf(c) !== -1) (colTok[c] = colTok[c] || []).push('c' + (i + 1));
+    for (let i = 0; i < Math.min(MAX_COLS, nCols); i++) {
+      if (!this.colWraps(entry, ckeys[i], sized)) nw.push('c' + (i + 1));
     }
     setAttr(table, 'data-tt-nw', nw.join(' '));
-    let hasColor = false;
-    for (const c of COLORS) {
-      const v = (colTok[c] || []).join(' ');
-      setAttr(table, 'data-tt-c-' + c, v);
-      if (v) hasColor = true;
-    }
+    for (const c of COLORS) table.removeAttribute('data-tt-c-' + c); // 旧版本留下的属性
 
-    // 按行：对齐 / 背景色
+    // 每个单元格的背景色 / 对齐 = 列、行、单元格三层设置里最后设置的那个
     const keys = r ? tableRowKeys(r.t) : [];
+    const aligns = r ? r.t.aligns || [] : [];
+    const e = entry || {};
+    const colRec = (field, j) => {
+      const m = e[field];
+      const n = ckeys[j];
+      const x = m && n != null ? m[n] : null;
+      if (x == null) return null;
+      // 列对齐记录只在 Markdown 里还是这个对齐时有效（在别处改过就以 Markdown 为准）
+      if (field === 'colAlign' && aligns[j] !== recVal(x)) return null;
+      return x;
+    };
+    let hasColor = false;
     Array.from(table.rows).forEach((tr, i) => {
-      const a = entry ? rowFieldFor(entry, 'rowAlign', keys, i) : null;
-      const c = entry ? rowFieldFor(entry, 'rowColors', keys, i) : null;
-      setAttr(tr, 'data-tt-align', a);
-      setAttr(tr, 'data-tt-color', c);
-      if (c) hasColor = true;
-      tr.dataset.ttc = '1';
+      const rowColor = rowRecordFor(e.rowColors, keys, i);
+      const rowAlign = rowRecordFor(e.rowAlign, keys, i);
+      setAttr(tr, 'data-tt-align', null); // 旧版本留下的行属性
+      setAttr(tr, 'data-tt-color', null);
+      Array.from(tr.cells).forEach((cell, j) => {
+        let bg = entry ? latestValue([colRec('colColors', j), rowColor, cellRecordFor(e.cellColors, keys, ckeys, i, j)]) : null;
+        if (!paintOf(bg)) bg = null;
+        // 内置颜色只靠 data 属性（CSS 里取色），不怕 Obsidian 重置单元格的 style；自定义颜色才用行内变量
+        setAttr(cell, 'data-tt-bg', bg);
+        if (isHex(bg)) {
+          if (cell.style.getPropertyValue('--tt-cell-bg') !== bg) cell.style.setProperty('--tt-cell-bg', bg);
+        } else if (cell.style.getPropertyValue('--tt-cell-bg')) {
+          cell.style.removeProperty('--tt-cell-bg');
+        }
+        if (bg) hasColor = true;
+        let a = entry ? latestValue([colRec('colAlign', j), rowAlign, cellRecordFor(e.cellAlign, keys, ckeys, i, j)]) : null;
+        if (ALIGNS.indexOf(a) === -1) a = null;
+        setAttr(cell, 'data-tt-align', a);
+        this.cellState.set(cell, { bg, align: a });
+      });
+      this.cellState.set(tr, true);
     });
     cl.toggle('tt-has-color', hasColor);
+    this.tableState.set(table, Array.from(cl).filter((c) => c.startsWith('tt-')));
+    this.watchTable(table);
+    this.schedulePlace(table, place);
+  }
+
+  /** 监听表格自身的属性变化（Obsidian 重新渲染单元格时可能重置 class / style），发现被改动就重新应用。 */
+  watchTable(table) {
+    if (this.tableWatch.has(table)) return;
+    const win = table.ownerDocument.defaultView || window;
+    const mo = new win.MutationObserver(() => this.queue(table));
+    mo.observe(table, { attributes: true, subtree: true, attributeFilter: ['class', 'style', 'data-tt-bg', 'data-tt-align'] });
+    this.tableWatch.set(table, mo);
+  }
+
+  unwatchTable(table) {
+    const mo = this.tableWatch.get(table);
+    if (mo) { mo.disconnect(); this.tableWatch.delete(table); }
+  }
+
+  /* ---------------- 表格位置 ---------------- */
+
+  schedulePlace(table, place) {
+    const win = table.ownerDocument.defaultView || window;
+    win.requestAnimationFrame(() => this.fixPlace(table, place));
+  }
+
+  /**
+   * 表格位置：先只给表格加外边距；如果实际位置不对（外面包着按表格宽度收缩的容器），
+   * 就从里往外给这些容器也加上居中 / 靠右，直到表格位置正确。
+   */
+  fixPlace(table, place) {
+    const old = this.placeFrames.get(table) || [];
+    old.forEach((el) => el.classList.remove('tt-place-frame', 'tt-pf-left', 'tt-pf-center', 'tt-pf-right', 'tt-pf-block'));
+    this.placeFrames.delete(table);
+    if (!table.isConnected || !place || place === 'auto') return;
+    const host = table.closest('.cm-content, .markdown-preview-section, .markdown-preview-sizer, .callout-content, .markdown-embed-content')
+      || table.closest('.markdown-rendered, .markdown-source-view');
+    if (!host) return;
+    const win = table.ownerDocument.defaultView || window;
+    const fits = () => {
+      const hr = host.getBoundingClientRect();
+      const hs = win.getComputedStyle(host);
+      const left = hr.left + (parseFloat(hs.paddingLeft) || 0);
+      const right = hr.right - (parseFloat(hs.paddingRight) || 0);
+      const tr = table.getBoundingClientRect();
+      if (tr.width >= right - left - 2) return true; // 表格和页面一样宽，无所谓位置
+      const lg = tr.left - left;
+      const rg = right - tr.right;
+      if (place === 'center') return Math.abs(lg - rg) <= 2;
+      if (place === 'right') return rg <= 2;
+      return lg <= 2;
+    };
+    if (fits()) return;
+    const frames = [];
+    for (let el = table.parentElement; el && el !== host && host.contains(el); el = el.parentElement) {
+      el.classList.add('tt-place-frame', 'tt-pf-' + place);
+      if (/^inline/.test(win.getComputedStyle(el).display)) el.classList.add('tt-pf-block');
+      frames.push(el);
+      if (fits()) break;
+    }
+    this.placeFrames.set(table, frames);
   }
 
   /** 找出 DOM 表格对应的源码表格：{ path, t, tables } */
@@ -1975,16 +2418,25 @@ class TableStudioPlugin extends Plugin {
   }
 
   clearTable(table) {
+    this.unwatchTable(table);
+    this.fixPlace(table, 'auto');
+    this.tableState.delete(table);
     this.clearWidths(table);
     table.classList.remove('tt-managed', 'tt-hrow', 'tt-hcol', 'tt-adjusted', 'tt-va-middle', 'tt-va-top',
       'tt-frz-row', 'tt-frz-col', 'tt-has-color',
-      ...DENSITIES.map((d) => 'tt-d-' + d), ...STYLES.map((x) => 'tt-st-' + x));
+      ...DENSITIES.map((d) => 'tt-d-' + d), ...STYLES.map((x) => 'tt-st-' + x), ...PLACES.map((x) => 'tt-place-' + x));
     table.removeAttribute('data-tt-nw');
     for (const c of COLORS) table.removeAttribute('data-tt-c-' + c);
     for (const tr of Array.from(table.rows)) {
       tr.removeAttribute('data-tt-align');
       tr.removeAttribute('data-tt-color');
       delete tr.dataset.ttc;
+      for (const c of Array.from(tr.cells)) {
+        c.removeAttribute('data-tt-bg');
+        c.removeAttribute('data-tt-align');
+        c.style.removeProperty('--tt-cell-bg');
+        delete c.dataset.ttc;
+      }
     }
     table.dataset.ttState = '';
   }
@@ -2098,6 +2550,8 @@ class TableStudioPlugin extends Plugin {
   }
 
   onPointerDown(e) {
+    const tgt = e.target;
+    if (tgt && tgt.nodeType === 1 && !tgt.closest('.tt-color-pop')) this.hideColorPop();
     if (e.button !== 0 || e.pointerType === 'touch') return;
     const hit = this.hitTest(e);
     if (!hit) { this.rememberCell(e); return; }
@@ -2201,11 +2655,11 @@ class TableStudioPlugin extends Plugin {
     const menu = new Menu();
     menu.addItem((i) => i.setTitle(t('fitCol')).setIcon('arrow-left-right').onClick(() => this.fitColumns(table, [col])));
     if (r) {
-      const wraps = this.colWraps(entry, r.t.names[col], table.classList.contains('tt-sized'));
+      const wraps = this.colWraps(entry, colKeys(r.t)[col], table.classList.contains('tt-sized'));
       menu.addItem((i) => checked(i.setTitle(t('wrapThisCol')).setIcon('wrap-text'), wraps)
         .onClick(() => this.setColField(table, 'colWrap', [col], !wraps)));
       menu.addItem((i) => i.setTitle(t('colorThisCol')).setIcon('palette')
-        .onClick(() => this.sub(() => this.colorMenu(table, { kind: 'cols', idx: [col] }), pos)));
+        .onClick(() => setTimeout(() => this.openColorPop(table, { label: t('alignColN', { n: col + 1, name: this.shortName(table, col) }), kind: 'cols', idx: [col] }, pos), 0)));
     }
     menu.addSeparator();
     this.addWidthItems(menu, table);
@@ -2327,6 +2781,8 @@ class TableStudioPlugin extends Plugin {
       .onClick(() => this.sub(() => this.styleMenu(table, e), pos)));
     menu.addItem((i) => i.setTitle(t('densitySub')).setIcon('rows')
       .onClick(() => this.sub(() => this.densityMenu(table, e), pos)));
+    menu.addItem((i) => i.setTitle(t('placeMenu')).setIcon('align-center-horizontal')
+      .onClick(() => this.sub(() => this.placeMenu(table, e), pos)));
     menu.addSeparator();
     const fr = !!(e && e.freezeRow);
     const fc = !!(e && e.freezeCol);
@@ -2338,7 +2794,7 @@ class TableStudioPlugin extends Plugin {
     menu.addItem((i) => i.setTitle(t('alignMenu')).setIcon('align-left')
       .onClick(() => this.sub(() => this.alignMenu(table), pos)));
     menu.addItem((i) => i.setTitle(t('colorMenu')).setIcon('palette')
-      .onClick(() => this.sub(() => this.colorTargetMenu(table, pos), pos)));
+      .onClick(() => setTimeout(() => this.colorTargets(table, pos), 0)));
     menu.addItem((i) => i.setTitle(t('wrapMenu')).setIcon('wrap-text')
       .onClick(() => this.sub(() => this.wrapMenu(table), pos)));
     menu.addItem((i) => i.setTitle(t('transpose')).setIcon('repeat')
@@ -2367,6 +2823,19 @@ class TableStudioPlugin extends Plugin {
     return menu;
   }
 
+  placeMenu(table, e) {
+    const menu = new Menu();
+    const own = e && e.place;
+    menu.addItem((i) => checked(i.setTitle(t('stFollow', { v: placeName(this.settings.place) })), !own)
+      .onClick(() => this.patchTable(table, { place: undefined, touched: true })));
+    menu.addSeparator();
+    for (const x of ['left', 'center', 'right']) {
+      menu.addItem((i) => checked(i.setTitle(t(x)).setIcon('align-' + x), own === x)
+        .onClick(() => this.patchTable(table, { place: x, touched: true })));
+    }
+    return menu;
+  }
+
   densityMenu(table, e) {
     const menu = new Menu();
     const dens = e ? (e.density || this.settings.density) : 'd';
@@ -2383,8 +2852,8 @@ class TableStudioPlugin extends Plugin {
     const e = this.store.find(r.path, r.t, r.tables);
     const sized = table.classList.contains('tt-sized');
     const menu = new Menu();
-    r.t.names.forEach((name, i) => {
-      const wraps = this.colWraps(e, name, sized);
+    colKeys(r.t).forEach((key, i) => {
+      const wraps = this.colWraps(e, key, sized);
       menu.addItem((it) => checked(it.setTitle(t('alignColN', { n: i + 1, name: this.shortName(table, i) })), wraps)
         .onClick(() => this.setColField(table, 'colWrap', [i], !wraps)));
     });
@@ -2408,19 +2877,22 @@ class TableStudioPlugin extends Plugin {
 
   /* ---------------- 对齐 / 颜色的对象 ---------------- */
 
-  /** 选中的行 / 列（实时预览）和最后点击的单元格所在的行 / 列。 */
+  /** 对齐 / 颜色的对象：选中的行 / 列 / 单元格（实时预览），以及最后点击的单元格所在的列、行和它本身。 */
   cellTargets(table) {
     const out = [];
     const sel = this.selectedCells(table);
     if (sel.length >= 2) {
       const m = this.selectionMode(table, sel);
-      if (m.kind === 'cols') out.push({ label: t('alignSelCols', { n: m.idx.length }), kind: 'cols', idx: m.idx });
-      if (m.kind === 'rows') out.push({ label: t('alignSelRows', { n: m.idx.length }), kind: 'rows', idx: m.idx });
+      if (m.kind === 'cols') out.push({ label: t('alignSelCols', { n: m.idx.length }), kind: 'cols', idx: m.idx, fromSelection: true });
+      if (m.kind === 'rows') out.push({ label: t('alignSelRows', { n: m.idx.length }), kind: 'rows', idx: m.idx, fromSelection: true });
+      if (m.kind === 'cells') out.push({ label: t('alignSelCells', { n: m.cells.length }), kind: 'cells', cells: m.cells, fromSelection: true });
     }
     const cc = this.currentCell;
     if (cc && this.sameTable(cc, table)) {
+      const rowLabel = cc.row === 0 ? t('alignHeaderRow') : t('alignRowN', { n: cc.row });
       out.push({ label: t('alignColN', { n: cc.col + 1, name: this.shortName(table, cc.col) }), kind: 'cols', idx: [cc.col] });
-      out.push({ label: cc.row === 0 ? t('alignHeaderRow') : t('alignRowN', { n: cc.row }), kind: 'rows', idx: [cc.row] });
+      out.push({ label: rowLabel, kind: 'rows', idx: [cc.row] });
+      out.push({ label: t('cellLabel', { row: rowLabel, c: cc.col + 1 }), kind: 'cells', cells: [[cc.row, cc.col]] });
     }
     return out;
   }
@@ -2441,57 +2913,425 @@ class TableStudioPlugin extends Plugin {
         menu.addItem((i) => i.setTitle(t('targetAction', { target: tg.label, action: t(a) })).setIcon('align-' + a)
           .onClick(() => this.doAlign(table, tg, a)));
       }
-      if (tg.kind === 'rows') {
-        menu.addItem((i) => i.setTitle(t('targetAction', { target: tg.label, action: t('clearRowAlign') })).setIcon('eraser')
+      if (tg.kind === 'rows' || tg.kind === 'cells') {
+        menu.addItem((i) => i.setTitle(t('targetAction', { target: tg.label, action: t('clearAlign') })).setIcon('eraser')
           .onClick(() => this.doAlign(table, tg, null)));
       }
     });
     return menu;
   }
 
-  colorTargetMenu(table, pos) {
+  /** ⋯ 菜单里的「背景色…」：只有一个对象时直接打开调色板，否则先选对象。 */
+  colorTargets(table, pos) {
     const targets = this.cellTargets(table);
-    if (!targets.length) { new Notice(t('needCell')); return null; }
-    if (targets.length === 1) return this.colorMenu(table, targets[0]);
+    if (!targets.length) { new Notice(t('needCell')); return; }
+    if (targets.length === 1) { this.openColorPop(table, targets[0], pos); return; }
     const menu = new Menu();
+    const icons = { cols: 'columns', rows: 'rows', cells: 'square' };
     for (const tg of targets) {
-      menu.addItem((i) => i.setTitle(tg.label + '…').setIcon(tg.kind === 'cols' ? 'columns' : 'rows')
-        .onClick(() => this.sub(() => this.colorMenu(table, tg), pos)));
+      menu.addItem((i) => i.setTitle(tg.label + '…').setIcon(icons[tg.kind])
+        .onClick(() => setTimeout(() => this.openColorPop(table, tg, pos), 0)));
     }
-    return menu;
+    menu.showAtPosition(pos);
   }
 
-  colorMenu(table, tg) {
-    const menu = new Menu();
-    const field = tg.kind === 'cols' ? 'colColors' : 'rowColors';
-    for (const c of COLORS) {
-      menu.addItem((i) => i.setTitle(colorName(c)).setIcon('circle')
-        .onClick(() => this.applyColor(table, tg, field, c)));
+  /** 调色板：带色块的内置颜色、最近使用、自定义颜色、屏幕取色、无颜色。 */
+  openColorPop(table, tg, pos) {
+    if (!table || !table.isConnected) return;
+    const doc = table.ownerDocument;
+    const win = doc.defaultView || window;
+    const u = this.getUI(doc);
+    const pop = u.pop;
+    pop.textContent = '';
+    const apply = (v) => { this.hideColorPop(); this.applyColor(table, tg, v); };
+    const add = (parent, cls, text) => {
+      const el = doc.createElement(cls === 'input' ? 'input' : cls.startsWith('tt-swatch') ? 'span' : 'div');
+      if (cls !== 'input') el.className = cls;
+      if (text != null) el.textContent = text;
+      parent.appendChild(el);
+      return el;
+    };
+    const item = (label, onClick, paint, icon) => {
+      const row = add(pop, 'tt-pop-item');
+      row.setAttribute('role', 'button');
+      const sw = add(row, paint ? 'tt-swatch' : 'tt-swatch is-icon');
+      if (paint) sw.style.setProperty('--tt-sw', paint);
+      else if (icon && setIcon) setIcon(sw, icon);
+      add(row, 'tt-pop-label', label);
+      row.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); onClick(); });
+      return row;
+    };
+
+    add(pop, 'tt-pop-title', tg.label);
+    for (const c of COLORS) item(colorName(c), () => apply(c), paintOf(c)).dataset.color = c;
+
+    const recent = (this.data.recentColors || []).filter(isHex);
+    if (recent.length) {
+      const box = add(pop, 'tt-pop-recent');
+      for (const hex of recent) {
+        const sw = add(box, 'tt-swatch tt-recent');
+        sw.style.setProperty('--tt-sw', hex);
+        sw.setAttribute('aria-label', hex);
+        sw.setAttribute('role', 'button');
+        sw.dataset.color = hex;
+        sw.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); apply(hex); });
+      }
     }
-    menu.addSeparator();
-    menu.addItem((i) => i.setTitle(t('clearColor')).setIcon('eraser')
-      .onClick(() => this.applyColor(table, tg, field, null)));
-    return menu;
+    add(pop, 'tt-pop-sep');
+    item(t('eyedropper'), () => { this.hideColorPop(); this.startEyedropper(table, tg); }, null, 'pipette');
+    add(pop, 'tt-pop-sep');
+    item(t('clearColor'), () => apply(null), null, 'eraser');
+
+    pop.classList.add('is-visible');
+    const w = pop.offsetWidth;
+    const h = pop.offsetHeight;
+    const vw = win.innerWidth;
+    const vh = win.innerHeight;
+    pop.style.left = Math.round(Math.max(4, Math.min(pos.x, vw - w - 4))) + 'px';
+    pop.style.top = Math.round(Math.max(4, Math.min(pos.y, vh - h - 4))) + 'px';
   }
 
-  applyColor(table, tg, field, c) {
-    if (field === 'colColors') this.setColField(table, field, tg.idx, c);
-    else this.setRowField(table, field, tg.idx, c);
+  /* ---------------- 吸管取色（Photoshop 风格的取样环） ---------------- */
+
+  /** 当前对象（取第一个单元格）现在的背景色，用作取样环下半部分。 */
+  currentColorOf(table, tg) {
+    const win = table.ownerDocument.defaultView || window;
+    let cell = null;
+    if (tg.kind === 'cells' && tg.cells && tg.cells.length) cell = table.rows[tg.cells[0][0]] && table.rows[tg.cells[0][0]].cells[tg.cells[0][1]];
+    else if (tg.kind === 'rows' && tg.idx && tg.idx.length) cell = table.rows[tg.idx[0]] && table.rows[tg.idx[0]].cells[0];
+    else if (tg.kind === 'cols' && tg.idx && tg.idx.length) cell = table.rows[1] ? table.rows[1].cells[tg.idx[0]] : table.rows[0].cells[tg.idx[0]];
+    if (!cell) return 'transparent';
+    const c = this.sampleAt(cell.ownerDocument, ...this.centerOf(cell), []);
+    return c ? c.css : win.getComputedStyle(cell).backgroundColor;
+  }
+
+  centerOf(el) {
+    const r = el.getBoundingClientRect();
+    return [r.left + r.width / 2, r.top + r.height / 2];
+  }
+
+  /** 读取页面上某一点显示出来的颜色：图片取像素，其余按背景色 / 单色渐变逐层合成。 */
+  sampleAt(doc, x, y, skip) {
+    const win = doc.defaultView || window;
+    const els = doc.elementsFromPoint(x, y).filter((el) => skip.indexOf(el) === -1);
+    const layers = [];
+    const opaque = () => layers.length && layers[layers.length - 1].a >= 0.999;
+    for (const el of els) {
+      if (/^(IMG|CANVAS|VIDEO)$/.test(el.tagName)) {
+        const px = samplePixel(doc, el, x, y);
+        if (px) { layers.push(px); if (opaque()) break; }
+      }
+      const cs = win.getComputedStyle(el);
+      if (cs.backgroundImage && cs.backgroundImage !== 'none') {
+        const m = /^linear-gradient\((rgba?\([^)]*\))/.exec(cs.backgroundImage);
+        const c = m && parseColor(m[1]);
+        if (c && c.a > 0) { layers.push(c); if (opaque()) break; }
+      }
+      const bg = parseColor(cs.backgroundColor);
+      if (bg && bg.a > 0) { layers.push(bg); if (opaque()) break; }
+    }
+    let base = parseColor(win.getComputedStyle(doc.body).backgroundColor) || { r: 255, g: 255, b: 255, a: 1 };
+    if (base.a < 1) base = { r: 255, g: 255, b: 255, a: 1 };
+    for (let i = layers.length - 1; i >= 0; i--) {
+      const L = layers[i];
+      base = { r: L.r * L.a + base.r * (1 - L.a), g: L.g * L.a + base.g * (1 - L.a), b: L.b * L.a + base.b * (1 - L.a), a: 1 };
+    }
+    const hex = toHex(base);
+    return { hex, css: hex };
+  }
+
+  /** 吸管入口：桌面版优先全屏取色；macOS 没有屏幕录制权限时用系统取色器；都不行就在 Obsidian 窗口内取色。 */
+  startEyedropper(table, tg) {
+    this.cancelEyedropper();
+    if (!table || !table.isConnected) return;
+    const os = desktopOS();
+    const remote = os ? electronRemote() : null;
+    if (remote && remote.desktopCapturer && remote.BrowserWindow && remote.screen) {
+      let access = 'granted';
+      if (os === 'mac') {
+        try { access = remote.systemPreferences.getMediaAccessStatus('screen'); } catch (e) { access = 'granted'; }
+      }
+      if (access === 'granted') {
+        this.startScreenEyedropper(remote, os, table, tg).then((ok) => {
+          if (!ok && !this.eyedropper && table.isConnected) this.startDomEyedropper(table, tg);
+        });
+        return;
+      }
+      // macOS 还没给 Obsidian 屏幕录制权限：第一次顺便触发系统授权提示，本次先用系统取色器（它不需要这个权限）
+      if (access === 'not-determined') {
+        try { const p = remote.desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: 1, height: 1 } }); if (p && p.catch) p.catch(() => {}); } catch (e) { /* ignore */ }
+      }
+      if (!this.edPermissionNoticed) { this.edPermissionNoticed = true; new Notice(t('edPermission'), 10000); }
+      if (typeof window.EyeDropper === 'function') { this.startNativeEyedropper(table, tg); return; }
+    }
+    this.startDomEyedropper(table, tg);
+  }
+
+  /** 系统取色器（macOS 上可以取整个屏幕）。 */
+  startNativeEyedropper(table, tg) {
+    const ctrl = new AbortController();
+    const ed = { cleanup: () => ctrl.abort() };
+    this.eyedropper = ed;
+    let p;
+    try { p = new window.EyeDropper().open({ signal: ctrl.signal }); } catch (e) { this.eyedropper = null; this.startDomEyedropper(table, tg); return; }
+    p.then((res) => {
+      if (this.eyedropper !== ed) return;
+      this.eyedropper = null;
+      const c = parseColor(res && res.sRGBHex);
+      const hex = c ? toHex(c) : String(res && res.sRGBHex || '').toLowerCase();
+      if (isHex(hex)) { this.rememberColor(hex); this.applyColor(table, tg, hex); }
+    }, () => { if (this.eyedropper === ed) this.eyedropper = null; });
+  }
+
+  /**
+   * 全屏取色：截取每个显示器，再在每个显示器上盖一个无边框、置顶的窗口显示截图，
+   * 鼠标可以移到 Obsidian 窗口外任何地方。取色窗口把结果写进自己的标题，这里轮询读取。
+   * 返回 false 表示没法启动（调用方改用窗口内取色）。
+   */
+  async startScreenEyedropper(remote, os, table, tg) {
+    const fs = nodeModule('fs');
+    const path = nodeModule('path');
+    const osm = nodeModule('os');
+    if (!fs || typeof fs.writeFileSync !== 'function' || !path || typeof path.join !== 'function' || !osm || typeof osm.tmpdir !== 'function') return false;
+    const ed = { wins: [], files: [], timer: 0, done: false };
+    ed.cleanup = () => {
+      ed.done = true;
+      if (ed.timer) clearInterval(ed.timer);
+      for (const o of ed.wins) { try { if (!o.win.isDestroyed()) o.win.destroy(); } catch (e) { /* ignore */ } }
+      for (const f of ed.files) { try { fs.unlinkSync(f); } catch (e) { /* ignore */ } }
+      ed.wins = [];
+      ed.files = [];
+    };
+    this.eyedropper = ed;
+    const cur = this.currentColorOf(table, tg);
+    try {
+      // 等调色板从屏幕上消失再截图
+      const w0 = table.ownerDocument.defaultView || window;
+      await new Promise((res) => w0.requestAnimationFrame(() => w0.requestAnimationFrame(() => setTimeout(res, 30))));
+      if (ed.done) return true;
+      const displays = remote.screen.getAllDisplays();
+      let tw = 1, th = 1;
+      for (const d of displays) {
+        tw = Math.max(tw, Math.round(d.size.width * (d.scaleFactor || 1)));
+        th = Math.max(th, Math.round(d.size.height * (d.scaleFactor || 1)));
+      }
+      const sources = await remote.desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: tw, height: th } });
+      if (ed.done) return true;
+      const dir = path.join(osm.tmpdir(), 'table-studio-eyedropper');
+      try { fs.mkdirSync(dir, { recursive: true }); } catch (e) { /* exists */ }
+      const html = path.join(dir, 'picker.html');
+      fs.writeFileSync(html, PICKER_HTML);
+      const pt = remote.screen.getCursorScreenPoint();
+      const stamp = Date.now().toString(36);
+      displays.forEach((d, i) => {
+        let src = (sources || []).find((s) => s.display_id && String(s.display_id) === String(d.id));
+        if (!src && sources && sources.length === displays.length) src = sources[i];
+        if (!src || !src.thumbnail || src.thumbnail.isEmpty()) return;
+        // 截图以 data URL 交给取色页面：本地文件里的图片在 file:// 页面里算跨域，读不到像素
+        const name = 'shot-' + stamp + '-' + i + '.js';
+        const file = path.join(dir, name);
+        fs.writeFileSync(file, 'window.__tsShot(' + JSON.stringify(src.thumbnail.toDataURL()) + ');');
+        ed.files.push(file);
+        const b = d.bounds;
+        const inside = pt.x >= b.x && pt.x < b.x + b.width && pt.y >= b.y && pt.y < b.y + b.height;
+        const win = new remote.BrowserWindow({
+          x: b.x, y: b.y, width: b.width, height: b.height, show: false, frame: false, transparent: false,
+          backgroundColor: '#000000', resizable: false, movable: false, minimizable: false, maximizable: false,
+          fullscreenable: false, skipTaskbar: true, alwaysOnTop: true, hasShadow: false, enableLargerThanScreen: true,
+          roundedCorners: false, title: 'TS-WAIT',
+          webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true, devTools: false, backgroundThrottling: false },
+        });
+        ed.wins.push({ win, bounds: b, inside, ready: false });
+        const lp = win.loadFile(html, { query: { shot: name, cur, hint: t('edHint'), x: inside ? String(pt.x - b.x) : '-1', y: inside ? String(pt.y - b.y) : '-1' } });
+        if (lp && lp.catch) lp.catch(() => {});
+      });
+      if (!ed.wins.length) { this.cancelEyedropper(); return false; }
+    } catch (e) {
+      console.warn('[table-studio] full-screen eyedropper unavailable', e);
+      if (this.eyedropper === ed) this.cancelEyedropper();
+      return false;
+    }
+
+    const host = (() => { try { return remote.getCurrentWindow(); } catch (e) { return null; } })();
+    const started = Date.now();
+    let shown = false;
+    const show = () => {
+      shown = true;
+      for (const o of ed.wins) {
+        try {
+          o.win.setAlwaysOnTop(true, 'screen-saver');
+          if (os === 'mac' && o.win.setVisibleOnAllWorkspaces) o.win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+          o.win.setBounds(o.bounds);
+          o.win.show();
+          o.win.setBounds(o.bounds); // Windows 上不同缩放比例的多显示器需要再设一次
+        } catch (e) { /* ignore */ }
+      }
+      const main = ed.wins.find((o) => o.inside) || ed.wins[0];
+      try { main.win.focus(); if (main.win.webContents && main.win.webContents.focus) main.win.webContents.focus(); } catch (e) { /* ignore */ }
+    };
+    const finish = (hex) => {
+      if (this.eyedropper !== ed) return;
+      this.cancelEyedropper();
+      try { if (host && !host.isDestroyed()) host.focus(); } catch (e) { /* ignore */ }
+      if (isHex(hex)) { this.rememberColor(hex); this.applyColor(table, tg, hex); }
+    };
+    ed.timer = setInterval(() => {
+      if (ed.done) return;
+      try {
+        for (const o of ed.wins) {
+          if (o.win.isDestroyed()) { finish(null); return; }
+          const title = o.win.getTitle() || '';
+          if (title.startsWith('TS-PICK:')) { finish(title.slice(8).toLowerCase()); return; }
+          if (title === 'TS-CANCEL' || title === 'TS-ERROR') { finish(null); return; }
+          if (title === 'TS-READY') o.ready = true;
+        }
+        const age = Date.now() - started;
+        if (!shown && (ed.wins.every((o) => o.ready) || age > 2500)) show();
+        // 用户切回了 Obsidian 主窗口（比如 Alt+Tab）：取消，免得取色窗口挡着。
+        // 只在取色窗口确实拿到过焦点之后才这样判断，否则系统不让抢焦点时会被误取消。
+        if (shown && !ed.focused) ed.focused = ed.wins.some((o) => o.win.isFocused());
+        if (shown && ed.focused && age > 800 && host && host.isFocused && host.isFocused()) finish(null);
+      } catch (e) {
+        finish(null);
+      }
+    }, 40);
+    return true;
+  }
+
+  /** 窗口内取色：只能取 Obsidian 窗口里显示的颜色（手机版、Linux 等用这个）。 */
+  startDomEyedropper(table, tg) {
+    this.cancelEyedropper();
+    if (!table || !table.isConnected) return;
+    const doc = table.ownerDocument;
+    const win = doc.defaultView || window;
+    const shield = doc.createElement('div');
+    shield.className = 'tt-eyedropper';
+    const cursor = doc.createElement('div');
+    cursor.className = 'tt-ed-cursor';
+    const frame = doc.createElement('div');
+    frame.className = 'tt-ed-frame';
+    const ring = doc.createElement('div');
+    ring.className = 'tt-ed-ring';
+    const cross = doc.createElement('div');
+    cross.className = 'tt-ed-cross';
+    const label = doc.createElement('div');
+    label.className = 'tt-ed-label';
+    const hexEl = doc.createElement('span');
+    hexEl.className = 'tt-ed-hex';
+    const hint = doc.createElement('span');
+    hint.className = 'tt-ed-hint';
+    hint.textContent = t('edHint');
+    label.appendChild(hexEl);
+    label.appendChild(hint);
+    cursor.appendChild(frame);
+    cursor.appendChild(ring);
+    cursor.appendChild(cross);
+    cursor.appendChild(label);
+    ring.style.setProperty('--tt-ed-cur', this.currentColorOf(table, tg));
+    doc.body.appendChild(shield);
+    doc.body.appendChild(cursor);
+
+    const ed = { doc, shield, cursor, picked: null, raf: 0, x: 0, y: 0 };
+    const sample = () => {
+      ed.raf = 0;
+      cursor.style.transform = 'translate(' + Math.round(ed.x) + 'px, ' + Math.round(ed.y) + 'px)';
+      const c = this.sampleAt(doc, ed.x, ed.y, [shield, cursor]);
+      ed.picked = c;
+      ring.style.setProperty('--tt-ed-new', c.css);
+      hexEl.textContent = c.hex.toUpperCase();
+      cursor.classList.add('is-visible');
+    };
+    const move = (e) => {
+      ed.x = e.clientX;
+      ed.y = e.clientY;
+      if (!ed.raf) ed.raf = win.requestAnimationFrame(sample);
+    };
+    const down = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.button !== 0) { this.cancelEyedropper(); return; }
+      ed.x = e.clientX;
+      ed.y = e.clientY;
+      sample();
+      const hex = ed.picked && ed.picked.hex;
+      this.cancelEyedropper();
+      if (isHex(hex)) { this.rememberColor(hex); this.applyColor(table, tg, hex); }
+    };
+    const key = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.cancelEyedropper(); } };
+    const ctx = (e) => { e.preventDefault(); e.stopPropagation(); this.cancelEyedropper(); };
+    shield.addEventListener('pointermove', move);
+    shield.addEventListener('pointerdown', down);
+    shield.addEventListener('contextmenu', ctx);
+    win.addEventListener('keydown', key, true);
+    ed.cleanup = () => {
+      win.removeEventListener('keydown', key, true);
+      if (ed.raf) win.cancelAnimationFrame(ed.raf);
+      shield.remove();
+      cursor.remove();
+    };
+    this.eyedropper = ed;
+    // 先在当前单元格位置显示一次
+    const [cx, cy] = this.centerOfTarget(table, tg);
+    ed.x = cx;
+    ed.y = cy;
+    sample();
+  }
+
+  centerOfTarget(table, tg) {
+    const cell = (tg.kind === 'cells' && tg.cells && tg.cells.length && table.rows[tg.cells[0][0]])
+      ? table.rows[tg.cells[0][0]].cells[tg.cells[0][1]] : table.rows[0] && table.rows[0].cells[0];
+    return cell ? this.centerOf(cell) : [0, 0];
+  }
+
+  cancelEyedropper() {
+    const ed = this.eyedropper;
+    this.eyedropper = null;
+    if (ed && ed.cleanup) ed.cleanup();
+  }
+
+  hideColorPop() {
+    for (const u of this.ui.values()) u.pop.classList.remove('is-visible');
+  }
+
+  /** 设置背景色。v 为 null 表示「无颜色」：也作为一条最新的设置，覆盖交叉处更早的颜色。 */
+  /** 选中区域类的对象在真正应用时重新读取当前选区，避免用到过期的选区。 */
+  freshTarget(table, tg) {
+    if (!tg.fromSelection) return tg;
+    const sel = this.selectedCells(table);
+    if (sel.length < 2) return tg;
+    const m = this.selectionMode(table, sel);
+    return Object.assign({}, tg, { kind: m.kind, idx: m.idx, cells: m.cells });
+  }
+
+  applyColor(table, tg, v) {
+    tg = this.freshTarget(table, tg);
+    const val = v || 'none';
+    if (tg.kind === 'cols') this.setColField(table, 'colColors', tg.idx, val, true);
+    else if (tg.kind === 'rows') this.setRowField(table, 'rowColors', tg.idx, val);
+    else if (tg.kind === 'cells') this.setCellField(table, 'cellColors', tg.cells, val);
   }
 
   async doAlign(table, tg, a) {
+    tg = this.freshTarget(table, tg);
     const r = this.resolve(table);
     if (!r) { new Notice(t('unresolved')); return; }
     if (tg.kind === 'rows') { this.setRowField(table, 'rowAlign', tg.idx, a); return; }
+    if (tg.kind === 'cells') { this.setCellField(table, 'cellAlign', tg.cells, a); return; }
+    const align = a || 'left';
     const cols = tg.kind === 'table' ? r.t.header.map((_, i) => i) : tg.idx;
-    const fields = { touched: true };
-    if (tg.kind === 'table') fields.rowAlign = undefined;
+    const e = this.store.find(r.path, r.t, r.tables);
+    const colAlign = Object.assign({}, e && e.colAlign);
+    const seq = this.nextSeq();
+    const ckeys = colKeys(r.t);
+    for (const i of cols) if (ckeys[i] != null) colAlign[ckeys[i]] = { v: align, s: seq };
+    const fields = { colAlign, touched: true };
+    if (tg.kind === 'table') { fields.rowAlign = undefined; fields.cellAlign = undefined; }
     this.store.patch(r.path, r.t, r.tables, fields);
-    await this.editTable(r, alignTransform(cols, a || 'left'));
+    await this.editTable(r, alignTransform(cols, align));
     this.refreshAll();
   }
 
-  /** 行级设置：rowAlign / rowColors。v 为 null 时清除。 */
+  /** 行级设置：rowAlign / rowColors。v 为 null 时删除记录。 */
   setRowField(table, field, rows, v) {
     const r = this.resolve(table);
     if (!r) { new Notice(t('unresolved')); return; }
@@ -2499,24 +3339,49 @@ class TableStudioPlugin extends Plugin {
     const e = this.store.find(r.path, r.t, r.tables);
     let list = e && e[field] ? e[field].slice() : [];
     list = list.filter((x) => !rows.some((i) => x.k === keys[i] || x.i === i));
-    if (v) rows.forEach((i) => { if (keys[i] != null) list.push({ k: keys[i], i, v }); });
+    if (v) {
+      const seq = this.nextSeq();
+      rows.forEach((i) => { if (keys[i] != null) list.push({ k: keys[i], i, v, s: seq }); });
+    }
     this.store.patch(r.path, r.t, r.tables, { [field]: list.length ? list : undefined, touched: true });
     this.processTable(table, true);
     this.refreshAll();
   }
 
-  /** 列级设置：colWrap / colColors（以列名为键）。v 为 null 时清除。 */
-  setColField(table, field, cols, v) {
+  /** 列级设置（以列名为键）：colWrap（布尔值）/ colColors / colAlign（带序号）。v 为 null 时删除。 */
+  setColField(table, field, cols, v, withSeq) {
     const r = this.resolve(table);
     if (!r) { new Notice(t('unresolved')); return; }
     const e = this.store.find(r.path, r.t, r.tables);
     const obj = Object.assign({}, e && e[field]);
+    const seq = withSeq && v != null ? this.nextSeq() : 0;
+    const ckeys = colKeys(r.t);
     for (const i of cols) {
-      const n = r.t.names[i];
+      const n = ckeys[i];
       if (n == null) continue;
-      if (v == null) delete obj[n]; else obj[n] = v;
+      if (v == null) delete obj[n]; else obj[n] = withSeq ? { v, s: seq } : v;
     }
     this.store.patch(r.path, r.t, r.tables, { [field]: Object.keys(obj).length ? obj : undefined, touched: true });
+    this.processTable(table, true);
+    this.refreshAll();
+  }
+
+  /** 单元格设置：cellAlign / cellColors。cells 是 [行号, 列号] 列表；v 为 null 时删除记录。 */
+  setCellField(table, field, cells, v) {
+    const r = this.resolve(table);
+    if (!r) { new Notice(t('unresolved')); return; }
+    const keys = tableRowKeys(r.t);
+    const names = colKeys(r.t);
+    const e = this.store.find(r.path, r.t, r.tables);
+    let list = e && e[field] ? e[field].slice() : [];
+    list = list.filter((x) => !cells.some(([i, j]) => (x.k === keys[i] && x.c === names[j]) || (x.i === i && x.ci === j)));
+    if (v) {
+      const seq = this.nextSeq();
+      cells.forEach(([i, j]) => {
+        if (keys[i] != null && names[j] != null) list.push({ k: keys[i], i, c: names[j], ci: j, v, s: seq });
+      });
+    }
+    this.store.patch(r.path, r.t, r.tables, { [field]: list.length ? list : undefined, touched: true });
     this.processTable(table, true);
     this.refreshAll();
   }
@@ -2540,7 +3405,7 @@ class TableStudioPlugin extends Plugin {
     if (full && rows.size === nRows && cols.size === nCols) return { kind: 'table', idx: [] };
     if (full && rows.size === nRows) return { kind: 'cols', idx: sorted(cols) };
     if (full && cols.size === nCols) return { kind: 'rows', idx: sorted(rows) };
-    return { kind: 'cols', idx: sorted(cols) };
+    return { kind: 'cells', idx: [], cells: cells.map((c) => [c.parentElement.rowIndex, c.cellIndex]) };
   }
 
   scheduleSelCheck() {
@@ -2568,9 +3433,10 @@ class TableStudioPlugin extends Plugin {
     bar.textContent = '';
     const label = doc.createElement('span');
     label.className = 'tt-sel-label';
-    label.textContent = m.kind === 'table' ? t('tbTable') : t(m.kind === 'cols' ? 'tbCols' : 'tbRows', { n: m.idx.length });
+    const labels = { cols: 'tbCols', rows: 'tbRows', cells: 'tbCells' };
+    label.textContent = m.kind === 'table' ? t('tbTable') : t(labels[m.kind], { n: m.kind === 'cells' ? m.cells.length : m.idx.length });
     bar.appendChild(label);
-    const target = { kind: m.kind, idx: m.idx };
+    const target = { kind: m.kind, idx: m.idx, cells: m.cells, label: label.textContent, fromSelection: true };
     const addBtn = (icon, title, fn) => {
       const b = doc.createElement('button');
       b.className = 'tt-sel-btn clickable-icon';
@@ -2581,12 +3447,12 @@ class TableStudioPlugin extends Plugin {
       return b;
     };
     for (const a of ALIGNS) addBtn('align-' + a, t(a), () => { this.hideSelBar(); this.doAlign(table, target, a); });
-    if (m.kind === 'rows') addBtn('eraser', t('clearRowAlign'), () => { this.hideSelBar(); this.doAlign(table, target, null); });
+    if (m.kind === 'rows' || m.kind === 'cells') addBtn('eraser', t('clearAlign'), () => { this.hideSelBar(); this.doAlign(table, target, null); });
     if (m.kind !== 'table') {
       addBtn('palette', t('tbColor'), (b) => {
         const rc = b.getBoundingClientRect();
         this.hideSelBar();
-        this.sub(() => this.colorMenu(table, target), { x: Math.round(rc.left), y: Math.round(rc.bottom + 4) });
+        setTimeout(() => this.openColorPop(table, target, { x: Math.round(rc.left), y: Math.round(rc.bottom + 4) }), 0);
       });
     }
 
@@ -2718,7 +3584,7 @@ class TableStudioPlugin extends Plugin {
     const e = this.store.find(r.path, r.t, r.tables);
     const carry = {};
     if (e) {
-      for (const k of ['density', 'headerRow', 'headerCol', 'style', 'freezeRow', 'freezeCol']) {
+      for (const k of ['density', 'headerRow', 'headerCol', 'style', 'place', 'freezeRow', 'freezeCol']) {
         if (e[k] != null) carry[k] = e[k];
       }
       this.store.removeEntry(r.path, e);
@@ -2834,6 +3700,11 @@ class TableStudioSettingTab extends PluginSettingTab {
     new Setting(containerEl).setName(t('styleSet')).setDesc(t('styleSetDesc')).addDropdown((d) => {
       for (const x of STYLES) d.addOption(x, t(STYLE_KEYS[x]));
       d.setValue(s.style).onChange((v) => { s.style = v; save(); });
+    });
+
+    new Setting(containerEl).setName(t('placeSet')).setDesc(t('placeSetDesc')).addDropdown((d) => {
+      for (const x of PLACES) d.addOption(x, placeName(x));
+      d.setValue(s.place).onChange((v) => { s.place = v; save(); });
     });
 
     new Setting(containerEl).setName(t('headerRowSet')).setDesc(t('headerRowSetDesc')).addToggle((x) =>

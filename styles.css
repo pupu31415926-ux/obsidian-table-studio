@@ -130,7 +130,7 @@ table.tt-sized .table-cell-wrapper {
 /* =========================================================
    颜色变量（跟随主题配色）
    ========================================================= */
-table.tt-managed {
+:is(table.tt-managed, .tt-color-pop) {
   --tt-head-bg: var(--background-secondary);
   --tt-head-line: var(--background-modifier-border-hover, var(--background-modifier-border));
   --tt-zebra-bg: rgba(var(--mono-rgb-100, 128, 128, 128), 0.035);
@@ -218,6 +218,31 @@ table.tt-st-three.tt-frz-col > * > tr > :first-child {
   background-color: var(--background-primary) !important;
 }
 
+/* 仅上下线 / 仅左右线 */
+table:is(.tt-st-hlines, .tt-st-vlines) {
+  border: none !important;
+  --tt-frame: 1px solid var(--table-border-color, var(--background-modifier-border-hover, currentColor));
+}
+table:is(.tt-st-hlines, .tt-st-vlines) > * > tr > :is(th, td) { border: none !important; }
+table.tt-st-hlines > thead > tr:first-child > :is(th, td) { border-top: var(--tt-frame) !important; }
+table.tt-st-hlines > tbody > tr:last-child > :is(th, td),
+table.tt-st-hlines > thead:last-child > tr:last-child > :is(th, td) { border-bottom: var(--tt-frame) !important; }
+table.tt-st-vlines > * > tr > :first-child { border-left: var(--tt-frame) !important; }
+table.tt-st-vlines > * > tr > :last-child { border-right: var(--tt-frame) !important; }
+
+/* 无边框 */
+table.tt-st-borderless { border: none !important; }
+table.tt-st-borderless > * > tr > :is(th, td) { border: none !important; }
+
+/* 仅外框：最上、最下横线和最左、最右竖线，没有内部线 */
+table.tt-st-outline { border: none !important; --tt-frame: 1px solid var(--table-border-color, var(--background-modifier-border-hover, currentColor)); }
+table.tt-st-outline > * > tr > :is(th, td) { border: none !important; }
+table.tt-st-outline > thead > tr:first-child > :is(th, td) { border-top: var(--tt-frame) !important; }
+table.tt-st-outline > tbody > tr:last-child > :is(th, td),
+table.tt-st-outline > thead:last-child > tr:last-child > :is(th, td) { border-bottom: var(--tt-frame) !important; }
+table.tt-st-outline > * > tr > :first-child { border-left: var(--tt-frame) !important; }
+table.tt-st-outline > * > tr > :last-child { border-right: var(--tt-frame) !important; }
+
 /* =========================================================
    行距（只作用于调整过的表格）
    ========================================================= */
@@ -260,32 +285,212 @@ table.tt-adjusted.tt-va-top {
 table.tt-adjusted.tt-va-top > * > tr > :is(th, td) { vertical-align: top; }
 
 /* =========================================================
-   行对齐（覆盖列对齐）
+   单元格对齐（行 / 列 / 单元格里最后设置的那个，覆盖 Markdown 的列对齐）
    ========================================================= */
-table.tt-managed > * > tr[data-tt-align="left"] > :is(th, td),
-table.tt-managed > * > tr[data-tt-align="left"] > :is(th, td) .table-cell-wrapper {
+table.tt-managed > * > tr > [data-tt-align="left"],
+table.tt-managed > * > tr > [data-tt-align="left"] .table-cell-wrapper {
   text-align: left !important;
 }
-table.tt-managed > * > tr[data-tt-align="center"] > :is(th, td),
-table.tt-managed > * > tr[data-tt-align="center"] > :is(th, td) .table-cell-wrapper {
+table.tt-managed > * > tr > [data-tt-align="center"],
+table.tt-managed > * > tr > [data-tt-align="center"] .table-cell-wrapper {
   text-align: center !important;
 }
-table.tt-managed > * > tr[data-tt-align="right"] > :is(th, td),
-table.tt-managed > * > tr[data-tt-align="right"] > :is(th, td) .table-cell-wrapper {
+table.tt-managed > * > tr > [data-tt-align="right"],
+table.tt-managed > * > tr > [data-tt-align="right"] .table-cell-wrapper {
   text-align: right !important;
 }
 
 /* =========================================================
-   行 / 列背景色：叠在底色（高亮、斑马纹）之上
+   单元格背景色：只有一层（最后设置的那个），叠在高亮 / 斑马纹底色之上
    ========================================================= */
-table.tt-has-color > * > tr > :is(th, td) {
-  background-image:
-    linear-gradient(var(--tt-row-bg, transparent), var(--tt-row-bg, transparent)),
-    linear-gradient(var(--tt-col-bg, transparent), var(--tt-col-bg, transparent));
+table.tt-managed > * > tr > [data-tt-bg] {
+  background-image: linear-gradient(var(--tt-cell-bg), var(--tt-cell-bg));
+}
+table.tt-managed > * > tr > [data-tt-bg="gray"] { --tt-cell-bg: var(--tt-gray); }
+table.tt-managed > * > tr > [data-tt-bg="red"] { --tt-cell-bg: var(--tt-red); }
+table.tt-managed > * > tr > [data-tt-bg="orange"] { --tt-cell-bg: var(--tt-orange); }
+table.tt-managed > * > tr > [data-tt-bg="yellow"] { --tt-cell-bg: var(--tt-yellow); }
+table.tt-managed > * > tr > [data-tt-bg="green"] { --tt-cell-bg: var(--tt-green); }
+table.tt-managed > * > tr > [data-tt-bg="blue"] { --tt-cell-bg: var(--tt-blue); }
+table.tt-managed > * > tr > [data-tt-bg="purple"] { --tt-cell-bg: var(--tt-purple); }
+table.tt-managed > * > tr > [data-tt-bg="pink"] { --tt-cell-bg: var(--tt-pink); }
+
+/* =========================================================
+   表格位置（表格比页面窄时生效）
+   ========================================================= */
+table.tt-place-left { margin-left: 0 !important; margin-right: auto !important; }
+table.tt-place-center { margin-left: auto !important; margin-right: auto !important; }
+table.tt-place-right { margin-left: auto !important; margin-right: 0 !important; }
+table:is(.tt-place-left, .tt-place-center, .tt-place-right):not(.tt-sized) { width: fit-content; }
+.tt-place-frame { width: fit-content !important; max-width: 100% !important; }
+.tt-place-frame.tt-pf-block { display: block !important; }
+.tt-place-frame.tt-pf-left { margin-left: 0 !important; margin-right: auto !important; }
+.tt-place-frame.tt-pf-center { margin-left: auto !important; margin-right: auto !important; }
+.tt-place-frame.tt-pf-right { margin-left: auto !important; margin-right: 0 !important; }
+
+/* =========================================================
+   调色板
+   ========================================================= */
+.tt-color-pop {
+  position: fixed;
+  z-index: var(--layer-menu, 65);
+  display: none;
+  min-width: 190px;
+  padding: 6px;
+  font-size: var(--font-ui-small, 13px);
+  color: var(--text-normal);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+  box-shadow: var(--shadow-l, 0 6px 24px rgba(0, 0, 0, 0.2));
+}
+.tt-color-pop.is-visible { display: block; }
+.tt-color-pop .tt-pop-title {
+  padding: 2px 8px 6px;
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+.tt-color-pop .tt-pop-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border-radius: var(--radius-s, 4px);
+  cursor: pointer;
+}
+.tt-color-pop .tt-pop-item:hover { background: var(--background-modifier-hover); }
+.tt-color-pop .tt-swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(var(--tt-sw), var(--tt-sw)), var(--background-primary);
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border-hover, var(--background-modifier-border));
+}
+/* 内置颜色：色块外圈用实色，方便分辨；填充是单元格的实际颜色 */
+.tt-color-pop .tt-pop-item[data-color="gray"] .tt-swatch { box-shadow: inset 0 0 0 2px rgba(var(--mono-rgb-100, 128, 128, 128), 0.45); }
+.tt-color-pop .tt-pop-item[data-color="red"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-red-rgb, 233, 49, 71)); }
+.tt-color-pop .tt-pop-item[data-color="orange"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-orange-rgb, 236, 117, 0)); }
+.tt-color-pop .tt-pop-item[data-color="yellow"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-yellow-rgb, 224, 172, 0)); }
+.tt-color-pop .tt-pop-item[data-color="green"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-green-rgb, 8, 185, 78)); }
+.tt-color-pop .tt-pop-item[data-color="blue"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-blue-rgb, 8, 109, 221)); }
+.tt-color-pop .tt-pop-item[data-color="purple"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-purple-rgb, 120, 82, 238)); }
+.tt-color-pop .tt-pop-item[data-color="pink"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-pink-rgb, 213, 57, 132)); }
+.tt-color-pop .tt-swatch.is-icon {
+  background: none;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+.tt-color-pop .tt-swatch.is-icon svg { width: 15px; height: 15px; }
+.tt-color-pop .tt-pop-recent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px 2px;
+}
+.tt-color-pop .tt-pop-recent .tt-swatch { cursor: pointer; }
+.tt-color-pop .tt-pop-recent .tt-swatch:hover { outline: 2px solid var(--interactive-accent); outline-offset: 1px; }
+.tt-color-pop .tt-pop-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--background-modifier-border);
 }
 
 /* =========================================================
-   以下由 build.py 生成：按列的换行与背景色（最多 32 列）
+   吸管取色：Photoshop 风格的取样环（上半新颜色，下半当前颜色）
+   ========================================================= */
+.tt-eyedropper {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  cursor: none;
+  background: transparent;
+}
+.tt-ed-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  display: none;
+}
+.tt-ed-cursor.is-visible { display: block; }
+.tt-ed-frame,
+.tt-ed-ring {
+  position: absolute;
+  border-radius: 50%;
+}
+.tt-ed-frame {
+  left: -52px;
+  top: -52px;
+  width: 104px;
+  height: 104px;
+  background: #8c8c8c;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 4px 14px rgba(0, 0, 0, 0.35);
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 0 59%, #000 calc(59% + 0.5px));
+  mask-image: radial-gradient(circle closest-side, transparent 0 59%, #000 calc(59% + 0.5px));
+}
+.tt-ed-ring {
+  left: -46px;
+  top: -46px;
+  width: 92px;
+  height: 92px;
+  background: linear-gradient(to bottom, var(--tt-ed-new, #fff) 0 50%, var(--tt-ed-cur, #fff) 50% 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 0 66%, #000 calc(66% + 0.5px));
+  mask-image: radial-gradient(circle closest-side, transparent 0 66%, #000 calc(66% + 0.5px));
+}
+.tt-ed-cross {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+}
+.tt-ed-cross::before,
+.tt-ed-cross::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+.tt-ed-cross::before { left: 7px; top: 0; width: 2px; height: 16px; }
+.tt-ed-cross::after { left: 0; top: 7px; width: 16px; height: 2px; }
+.tt-ed-label {
+  position: absolute;
+  left: 0;
+  top: 60px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 8px;
+  white-space: nowrap;
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-normal);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 4px);
+  box-shadow: var(--shadow-s);
+}
+.tt-ed-hex {
+  font-family: var(--font-monospace, monospace);
+  font-variant-numeric: tabular-nums;
+}
+.tt-ed-hint { color: var(--text-muted); font-size: 11px; }
+
+/* =========================================================
+   以下由 build.py 生成：按列换行（最多 32 列）
    ========================================================= */
 
 /* 按列不换行：截断显示为省略号 */
@@ -477,288 +682,4 @@ table.tt-managed[data-tt-nw~="c32"] > * > tr > :nth-child(32):focus-within > .ta
 }
 table.tt-managed.tt-frz-col > * > tr > :first-child:focus-within {
   position: sticky;
-}
-
-/* 行背景色 */
-table.tt-managed > * > tr[data-tt-color="gray"] { --tt-row-bg: var(--tt-gray); }
-table.tt-managed > * > tr[data-tt-color="red"] { --tt-row-bg: var(--tt-red); }
-table.tt-managed > * > tr[data-tt-color="orange"] { --tt-row-bg: var(--tt-orange); }
-table.tt-managed > * > tr[data-tt-color="yellow"] { --tt-row-bg: var(--tt-yellow); }
-table.tt-managed > * > tr[data-tt-color="green"] { --tt-row-bg: var(--tt-green); }
-table.tt-managed > * > tr[data-tt-color="blue"] { --tt-row-bg: var(--tt-blue); }
-table.tt-managed > * > tr[data-tt-color="purple"] { --tt-row-bg: var(--tt-purple); }
-table.tt-managed > * > tr[data-tt-color="pink"] { --tt-row-bg: var(--tt-pink); }
-
-/* 列背景色 */
-table.tt-managed[data-tt-c-gray~="c1"] > * > tr > :nth-child(1),
-table.tt-managed[data-tt-c-gray~="c2"] > * > tr > :nth-child(2),
-table.tt-managed[data-tt-c-gray~="c3"] > * > tr > :nth-child(3),
-table.tt-managed[data-tt-c-gray~="c4"] > * > tr > :nth-child(4),
-table.tt-managed[data-tt-c-gray~="c5"] > * > tr > :nth-child(5),
-table.tt-managed[data-tt-c-gray~="c6"] > * > tr > :nth-child(6),
-table.tt-managed[data-tt-c-gray~="c7"] > * > tr > :nth-child(7),
-table.tt-managed[data-tt-c-gray~="c8"] > * > tr > :nth-child(8),
-table.tt-managed[data-tt-c-gray~="c9"] > * > tr > :nth-child(9),
-table.tt-managed[data-tt-c-gray~="c10"] > * > tr > :nth-child(10),
-table.tt-managed[data-tt-c-gray~="c11"] > * > tr > :nth-child(11),
-table.tt-managed[data-tt-c-gray~="c12"] > * > tr > :nth-child(12),
-table.tt-managed[data-tt-c-gray~="c13"] > * > tr > :nth-child(13),
-table.tt-managed[data-tt-c-gray~="c14"] > * > tr > :nth-child(14),
-table.tt-managed[data-tt-c-gray~="c15"] > * > tr > :nth-child(15),
-table.tt-managed[data-tt-c-gray~="c16"] > * > tr > :nth-child(16),
-table.tt-managed[data-tt-c-gray~="c17"] > * > tr > :nth-child(17),
-table.tt-managed[data-tt-c-gray~="c18"] > * > tr > :nth-child(18),
-table.tt-managed[data-tt-c-gray~="c19"] > * > tr > :nth-child(19),
-table.tt-managed[data-tt-c-gray~="c20"] > * > tr > :nth-child(20),
-table.tt-managed[data-tt-c-gray~="c21"] > * > tr > :nth-child(21),
-table.tt-managed[data-tt-c-gray~="c22"] > * > tr > :nth-child(22),
-table.tt-managed[data-tt-c-gray~="c23"] > * > tr > :nth-child(23),
-table.tt-managed[data-tt-c-gray~="c24"] > * > tr > :nth-child(24),
-table.tt-managed[data-tt-c-gray~="c25"] > * > tr > :nth-child(25),
-table.tt-managed[data-tt-c-gray~="c26"] > * > tr > :nth-child(26),
-table.tt-managed[data-tt-c-gray~="c27"] > * > tr > :nth-child(27),
-table.tt-managed[data-tt-c-gray~="c28"] > * > tr > :nth-child(28),
-table.tt-managed[data-tt-c-gray~="c29"] > * > tr > :nth-child(29),
-table.tt-managed[data-tt-c-gray~="c30"] > * > tr > :nth-child(30),
-table.tt-managed[data-tt-c-gray~="c31"] > * > tr > :nth-child(31),
-table.tt-managed[data-tt-c-gray~="c32"] > * > tr > :nth-child(32) {
-  --tt-col-bg: var(--tt-gray);
-}
-table.tt-managed[data-tt-c-red~="c1"] > * > tr > :nth-child(1),
-table.tt-managed[data-tt-c-red~="c2"] > * > tr > :nth-child(2),
-table.tt-managed[data-tt-c-red~="c3"] > * > tr > :nth-child(3),
-table.tt-managed[data-tt-c-red~="c4"] > * > tr > :nth-child(4),
-table.tt-managed[data-tt-c-red~="c5"] > * > tr > :nth-child(5),
-table.tt-managed[data-tt-c-red~="c6"] > * > tr > :nth-child(6),
-table.tt-managed[data-tt-c-red~="c7"] > * > tr > :nth-child(7),
-table.tt-managed[data-tt-c-red~="c8"] > * > tr > :nth-child(8),
-table.tt-managed[data-tt-c-red~="c9"] > * > tr > :nth-child(9),
-table.tt-managed[data-tt-c-red~="c10"] > * > tr > :nth-child(10),
-table.tt-managed[data-tt-c-red~="c11"] > * > tr > :nth-child(11),
-table.tt-managed[data-tt-c-red~="c12"] > * > tr > :nth-child(12),
-table.tt-managed[data-tt-c-red~="c13"] > * > tr > :nth-child(13),
-table.tt-managed[data-tt-c-red~="c14"] > * > tr > :nth-child(14),
-table.tt-managed[data-tt-c-red~="c15"] > * > tr > :nth-child(15),
-table.tt-managed[data-tt-c-red~="c16"] > * > tr > :nth-child(16),
-table.tt-managed[data-tt-c-red~="c17"] > * > tr > :nth-child(17),
-table.tt-managed[data-tt-c-red~="c18"] > * > tr > :nth-child(18),
-table.tt-managed[data-tt-c-red~="c19"] > * > tr > :nth-child(19),
-table.tt-managed[data-tt-c-red~="c20"] > * > tr > :nth-child(20),
-table.tt-managed[data-tt-c-red~="c21"] > * > tr > :nth-child(21),
-table.tt-managed[data-tt-c-red~="c22"] > * > tr > :nth-child(22),
-table.tt-managed[data-tt-c-red~="c23"] > * > tr > :nth-child(23),
-table.tt-managed[data-tt-c-red~="c24"] > * > tr > :nth-child(24),
-table.tt-managed[data-tt-c-red~="c25"] > * > tr > :nth-child(25),
-table.tt-managed[data-tt-c-red~="c26"] > * > tr > :nth-child(26),
-table.tt-managed[data-tt-c-red~="c27"] > * > tr > :nth-child(27),
-table.tt-managed[data-tt-c-red~="c28"] > * > tr > :nth-child(28),
-table.tt-managed[data-tt-c-red~="c29"] > * > tr > :nth-child(29),
-table.tt-managed[data-tt-c-red~="c30"] > * > tr > :nth-child(30),
-table.tt-managed[data-tt-c-red~="c31"] > * > tr > :nth-child(31),
-table.tt-managed[data-tt-c-red~="c32"] > * > tr > :nth-child(32) {
-  --tt-col-bg: var(--tt-red);
-}
-table.tt-managed[data-tt-c-orange~="c1"] > * > tr > :nth-child(1),
-table.tt-managed[data-tt-c-orange~="c2"] > * > tr > :nth-child(2),
-table.tt-managed[data-tt-c-orange~="c3"] > * > tr > :nth-child(3),
-table.tt-managed[data-tt-c-orange~="c4"] > * > tr > :nth-child(4),
-table.tt-managed[data-tt-c-orange~="c5"] > * > tr > :nth-child(5),
-table.tt-managed[data-tt-c-orange~="c6"] > * > tr > :nth-child(6),
-table.tt-managed[data-tt-c-orange~="c7"] > * > tr > :nth-child(7),
-table.tt-managed[data-tt-c-orange~="c8"] > * > tr > :nth-child(8),
-table.tt-managed[data-tt-c-orange~="c9"] > * > tr > :nth-child(9),
-table.tt-managed[data-tt-c-orange~="c10"] > * > tr > :nth-child(10),
-table.tt-managed[data-tt-c-orange~="c11"] > * > tr > :nth-child(11),
-table.tt-managed[data-tt-c-orange~="c12"] > * > tr > :nth-child(12),
-table.tt-managed[data-tt-c-orange~="c13"] > * > tr > :nth-child(13),
-table.tt-managed[data-tt-c-orange~="c14"] > * > tr > :nth-child(14),
-table.tt-managed[data-tt-c-orange~="c15"] > * > tr > :nth-child(15),
-table.tt-managed[data-tt-c-orange~="c16"] > * > tr > :nth-child(16),
-table.tt-managed[data-tt-c-orange~="c17"] > * > tr > :nth-child(17),
-table.tt-managed[data-tt-c-orange~="c18"] > * > tr > :nth-child(18),
-table.tt-managed[data-tt-c-orange~="c19"] > * > tr > :nth-child(19),
-table.tt-managed[data-tt-c-orange~="c20"] > * > tr > :nth-child(20),
-table.tt-managed[data-tt-c-orange~="c21"] > * > tr > :nth-child(21),
-table.tt-managed[data-tt-c-orange~="c22"] > * > tr > :nth-child(22),
-table.tt-managed[data-tt-c-orange~="c23"] > * > tr > :nth-child(23),
-table.tt-managed[data-tt-c-orange~="c24"] > * > tr > :nth-child(24),
-table.tt-managed[data-tt-c-orange~="c25"] > * > tr > :nth-child(25),
-table.tt-managed[data-tt-c-orange~="c26"] > * > tr > :nth-child(26),
-table.tt-managed[data-tt-c-orange~="c27"] > * > tr > :nth-child(27),
-table.tt-managed[data-tt-c-orange~="c28"] > * > tr > :nth-child(28),
-table.tt-managed[data-tt-c-orange~="c29"] > * > tr > :nth-child(29),
-table.tt-managed[data-tt-c-orange~="c30"] > * > tr > :nth-child(30),
-table.tt-managed[data-tt-c-orange~="c31"] > * > tr > :nth-child(31),
-table.tt-managed[data-tt-c-orange~="c32"] > * > tr > :nth-child(32) {
-  --tt-col-bg: var(--tt-orange);
-}
-table.tt-managed[data-tt-c-yellow~="c1"] > * > tr > :nth-child(1),
-table.tt-managed[data-tt-c-yellow~="c2"] > * > tr > :nth-child(2),
-table.tt-managed[data-tt-c-yellow~="c3"] > * > tr > :nth-child(3),
-table.tt-managed[data-tt-c-yellow~="c4"] > * > tr > :nth-child(4),
-table.tt-managed[data-tt-c-yellow~="c5"] > * > tr > :nth-child(5),
-table.tt-managed[data-tt-c-yellow~="c6"] > * > tr > :nth-child(6),
-table.tt-managed[data-tt-c-yellow~="c7"] > * > tr > :nth-child(7),
-table.tt-managed[data-tt-c-yellow~="c8"] > * > tr > :nth-child(8),
-table.tt-managed[data-tt-c-yellow~="c9"] > * > tr > :nth-child(9),
-table.tt-managed[data-tt-c-yellow~="c10"] > * > tr > :nth-child(10),
-table.tt-managed[data-tt-c-yellow~="c11"] > * > tr > :nth-child(11),
-table.tt-managed[data-tt-c-yellow~="c12"] > * > tr > :nth-child(12),
-table.tt-managed[data-tt-c-yellow~="c13"] > * > tr > :nth-child(13),
-table.tt-managed[data-tt-c-yellow~="c14"] > * > tr > :nth-child(14),
-table.tt-managed[data-tt-c-yellow~="c15"] > * > tr > :nth-child(15),
-table.tt-managed[data-tt-c-yellow~="c16"] > * > tr > :nth-child(16),
-table.tt-managed[data-tt-c-yellow~="c17"] > * > tr > :nth-child(17),
-table.tt-managed[data-tt-c-yellow~="c18"] > * > tr > :nth-child(18),
-table.tt-managed[data-tt-c-yellow~="c19"] > * > tr > :nth-child(19),
-table.tt-managed[data-tt-c-yellow~="c20"] > * > tr > :nth-child(20),
-table.tt-managed[data-tt-c-yellow~="c21"] > * > tr > :nth-child(21),
-table.tt-managed[data-tt-c-yellow~="c22"] > * > tr > :nth-child(22),
-table.tt-managed[data-tt-c-yellow~="c23"] > * > tr > :nth-child(23),
-table.tt-managed[data-tt-c-yellow~="c24"] > * > tr > :nth-child(24),
-table.tt-managed[data-tt-c-yellow~="c25"] > * > tr > :nth-child(25),
-table.tt-managed[data-tt-c-yellow~="c26"] > * > tr > :nth-child(26),
-table.tt-managed[data-tt-c-yellow~="c27"] > * > tr > :nth-child(27),
-table.tt-managed[data-tt-c-yellow~="c28"] > * > tr > :nth-child(28),
-table.tt-managed[data-tt-c-yellow~="c29"] > * > tr > :nth-child(29),
-table.tt-managed[data-tt-c-yellow~="c30"] > * > tr > :nth-child(30),
-table.tt-managed[data-tt-c-yellow~="c31"] > * > tr > :nth-child(31),
-table.tt-managed[data-tt-c-yellow~="c32"] > * > tr > :nth-child(32) {
-  --tt-col-bg: var(--tt-yellow);
-}
-table.tt-managed[data-tt-c-green~="c1"] > * > tr > :nth-child(1),
-table.tt-managed[data-tt-c-green~="c2"] > * > tr > :nth-child(2),
-table.tt-managed[data-tt-c-green~="c3"] > * > tr > :nth-child(3),
-table.tt-managed[data-tt-c-green~="c4"] > * > tr > :nth-child(4),
-table.tt-managed[data-tt-c-green~="c5"] > * > tr > :nth-child(5),
-table.tt-managed[data-tt-c-green~="c6"] > * > tr > :nth-child(6),
-table.tt-managed[data-tt-c-green~="c7"] > * > tr > :nth-child(7),
-table.tt-managed[data-tt-c-green~="c8"] > * > tr > :nth-child(8),
-table.tt-managed[data-tt-c-green~="c9"] > * > tr > :nth-child(9),
-table.tt-managed[data-tt-c-green~="c10"] > * > tr > :nth-child(10),
-table.tt-managed[data-tt-c-green~="c11"] > * > tr > :nth-child(11),
-table.tt-managed[data-tt-c-green~="c12"] > * > tr > :nth-child(12),
-table.tt-managed[data-tt-c-green~="c13"] > * > tr > :nth-child(13),
-table.tt-managed[data-tt-c-green~="c14"] > * > tr > :nth-child(14),
-table.tt-managed[data-tt-c-green~="c15"] > * > tr > :nth-child(15),
-table.tt-managed[data-tt-c-green~="c16"] > * > tr > :nth-child(16),
-table.tt-managed[data-tt-c-green~="c17"] > * > tr > :nth-child(17),
-table.tt-managed[data-tt-c-green~="c18"] > * > tr > :nth-child(18),
-table.tt-managed[data-tt-c-green~="c19"] > * > tr > :nth-child(19),
-table.tt-managed[data-tt-c-green~="c20"] > * > tr > :nth-child(20),
-table.tt-managed[data-tt-c-green~="c21"] > * > tr > :nth-child(21),
-table.tt-managed[data-tt-c-green~="c22"] > * > tr > :nth-child(22),
-table.tt-managed[data-tt-c-green~="c23"] > * > tr > :nth-child(23),
-table.tt-managed[data-tt-c-green~="c24"] > * > tr > :nth-child(24),
-table.tt-managed[data-tt-c-green~="c25"] > * > tr > :nth-child(25),
-table.tt-managed[data-tt-c-green~="c26"] > * > tr > :nth-child(26),
-table.tt-managed[data-tt-c-green~="c27"] > * > tr > :nth-child(27),
-table.tt-managed[data-tt-c-green~="c28"] > * > tr > :nth-child(28),
-table.tt-managed[data-tt-c-green~="c29"] > * > tr > :nth-child(29),
-table.tt-managed[data-tt-c-green~="c30"] > * > tr > :nth-child(30),
-table.tt-managed[data-tt-c-green~="c31"] > * > tr > :nth-child(31),
-table.tt-managed[data-tt-c-green~="c32"] > * > tr > :nth-child(32) {
-  --tt-col-bg: var(--tt-green);
-}
-table.tt-managed[data-tt-c-blue~="c1"] > * > tr > :nth-child(1),
-table.tt-managed[data-tt-c-blue~="c2"] > * > tr > :nth-child(2),
-table.tt-managed[data-tt-c-blue~="c3"] > * > tr > :nth-child(3),
-table.tt-managed[data-tt-c-blue~="c4"] > * > tr > :nth-child(4),
-table.tt-managed[data-tt-c-blue~="c5"] > * > tr > :nth-child(5),
-table.tt-managed[data-tt-c-blue~="c6"] > * > tr > :nth-child(6),
-table.tt-managed[data-tt-c-blue~="c7"] > * > tr > :nth-child(7),
-table.tt-managed[data-tt-c-blue~="c8"] > * > tr > :nth-child(8),
-table.tt-managed[data-tt-c-blue~="c9"] > * > tr > :nth-child(9),
-table.tt-managed[data-tt-c-blue~="c10"] > * > tr > :nth-child(10),
-table.tt-managed[data-tt-c-blue~="c11"] > * > tr > :nth-child(11),
-table.tt-managed[data-tt-c-blue~="c12"] > * > tr > :nth-child(12),
-table.tt-managed[data-tt-c-blue~="c13"] > * > tr > :nth-child(13),
-table.tt-managed[data-tt-c-blue~="c14"] > * > tr > :nth-child(14),
-table.tt-managed[data-tt-c-blue~="c15"] > * > tr > :nth-child(15),
-table.tt-managed[data-tt-c-blue~="c16"] > * > tr > :nth-child(16),
-table.tt-managed[data-tt-c-blue~="c17"] > * > tr > :nth-child(17),
-table.tt-managed[data-tt-c-blue~="c18"] > * > tr > :nth-child(18),
-table.tt-managed[data-tt-c-blue~="c19"] > * > tr > :nth-child(19),
-table.tt-managed[data-tt-c-blue~="c20"] > * > tr > :nth-child(20),
-table.tt-managed[data-tt-c-blue~="c21"] > * > tr > :nth-child(21),
-table.tt-managed[data-tt-c-blue~="c22"] > * > tr > :nth-child(22),
-table.tt-managed[data-tt-c-blue~="c23"] > * > tr > :nth-child(23),
-table.tt-managed[data-tt-c-blue~="c24"] > * > tr > :nth-child(24),
-table.tt-managed[data-tt-c-blue~="c25"] > * > tr > :nth-child(25),
-table.tt-managed[data-tt-c-blue~="c26"] > * > tr > :nth-child(26),
-table.tt-managed[data-tt-c-blue~="c27"] > * > tr > :nth-child(27),
-table.tt-managed[data-tt-c-blue~="c28"] > * > tr > :nth-child(28),
-table.tt-managed[data-tt-c-blue~="c29"] > * > tr > :nth-child(29),
-table.tt-managed[data-tt-c-blue~="c30"] > * > tr > :nth-child(30),
-table.tt-managed[data-tt-c-blue~="c31"] > * > tr > :nth-child(31),
-table.tt-managed[data-tt-c-blue~="c32"] > * > tr > :nth-child(32) {
-  --tt-col-bg: var(--tt-blue);
-}
-table.tt-managed[data-tt-c-purple~="c1"] > * > tr > :nth-child(1),
-table.tt-managed[data-tt-c-purple~="c2"] > * > tr > :nth-child(2),
-table.tt-managed[data-tt-c-purple~="c3"] > * > tr > :nth-child(3),
-table.tt-managed[data-tt-c-purple~="c4"] > * > tr > :nth-child(4),
-table.tt-managed[data-tt-c-purple~="c5"] > * > tr > :nth-child(5),
-table.tt-managed[data-tt-c-purple~="c6"] > * > tr > :nth-child(6),
-table.tt-managed[data-tt-c-purple~="c7"] > * > tr > :nth-child(7),
-table.tt-managed[data-tt-c-purple~="c8"] > * > tr > :nth-child(8),
-table.tt-managed[data-tt-c-purple~="c9"] > * > tr > :nth-child(9),
-table.tt-managed[data-tt-c-purple~="c10"] > * > tr > :nth-child(10),
-table.tt-managed[data-tt-c-purple~="c11"] > * > tr > :nth-child(11),
-table.tt-managed[data-tt-c-purple~="c12"] > * > tr > :nth-child(12),
-table.tt-managed[data-tt-c-purple~="c13"] > * > tr > :nth-child(13),
-table.tt-managed[data-tt-c-purple~="c14"] > * > tr > :nth-child(14),
-table.tt-managed[data-tt-c-purple~="c15"] > * > tr > :nth-child(15),
-table.tt-managed[data-tt-c-purple~="c16"] > * > tr > :nth-child(16),
-table.tt-managed[data-tt-c-purple~="c17"] > * > tr > :nth-child(17),
-table.tt-managed[data-tt-c-purple~="c18"] > * > tr > :nth-child(18),
-table.tt-managed[data-tt-c-purple~="c19"] > * > tr > :nth-child(19),
-table.tt-managed[data-tt-c-purple~="c20"] > * > tr > :nth-child(20),
-table.tt-managed[data-tt-c-purple~="c21"] > * > tr > :nth-child(21),
-table.tt-managed[data-tt-c-purple~="c22"] > * > tr > :nth-child(22),
-table.tt-managed[data-tt-c-purple~="c23"] > * > tr > :nth-child(23),
-table.tt-managed[data-tt-c-purple~="c24"] > * > tr > :nth-child(24),
-table.tt-managed[data-tt-c-purple~="c25"] > * > tr > :nth-child(25),
-table.tt-managed[data-tt-c-purple~="c26"] > * > tr > :nth-child(26),
-table.tt-managed[data-tt-c-purple~="c27"] > * > tr > :nth-child(27),
-table.tt-managed[data-tt-c-purple~="c28"] > * > tr > :nth-child(28),
-table.tt-managed[data-tt-c-purple~="c29"] > * > tr > :nth-child(29),
-table.tt-managed[data-tt-c-purple~="c30"] > * > tr > :nth-child(30),
-table.tt-managed[data-tt-c-purple~="c31"] > * > tr > :nth-child(31),
-table.tt-managed[data-tt-c-purple~="c32"] > * > tr > :nth-child(32) {
-  --tt-col-bg: var(--tt-purple);
-}
-table.tt-managed[data-tt-c-pink~="c1"] > * > tr > :nth-child(1),
-table.tt-managed[data-tt-c-pink~="c2"] > * > tr > :nth-child(2),
-table.tt-managed[data-tt-c-pink~="c3"] > * > tr > :nth-child(3),
-table.tt-managed[data-tt-c-pink~="c4"] > * > tr > :nth-child(4),
-table.tt-managed[data-tt-c-pink~="c5"] > * > tr > :nth-child(5),
-table.tt-managed[data-tt-c-pink~="c6"] > * > tr > :nth-child(6),
-table.tt-managed[data-tt-c-pink~="c7"] > * > tr > :nth-child(7),
-table.tt-managed[data-tt-c-pink~="c8"] > * > tr > :nth-child(8),
-table.tt-managed[data-tt-c-pink~="c9"] > * > tr > :nth-child(9),
-table.tt-managed[data-tt-c-pink~="c10"] > * > tr > :nth-child(10),
-table.tt-managed[data-tt-c-pink~="c11"] > * > tr > :nth-child(11),
-table.tt-managed[data-tt-c-pink~="c12"] > * > tr > :nth-child(12),
-table.tt-managed[data-tt-c-pink~="c13"] > * > tr > :nth-child(13),
-table.tt-managed[data-tt-c-pink~="c14"] > * > tr > :nth-child(14),
-table.tt-managed[data-tt-c-pink~="c15"] > * > tr > :nth-child(15),
-table.tt-managed[data-tt-c-pink~="c16"] > * > tr > :nth-child(16),
-table.tt-managed[data-tt-c-pink~="c17"] > * > tr > :nth-child(17),
-table.tt-managed[data-tt-c-pink~="c18"] > * > tr > :nth-child(18),
-table.tt-managed[data-tt-c-pink~="c19"] > * > tr > :nth-child(19),
-table.tt-managed[data-tt-c-pink~="c20"] > * > tr > :nth-child(20),
-table.tt-managed[data-tt-c-pink~="c21"] > * > tr > :nth-child(21),
-table.tt-managed[data-tt-c-pink~="c22"] > * > tr > :nth-child(22),
-table.tt-managed[data-tt-c-pink~="c23"] > * > tr > :nth-child(23),
-table.tt-managed[data-tt-c-pink~="c24"] > * > tr > :nth-child(24),
-table.tt-managed[data-tt-c-pink~="c25"] > * > tr > :nth-child(25),
-table.tt-managed[data-tt-c-pink~="c26"] > * > tr > :nth-child(26),
-table.tt-managed[data-tt-c-pink~="c27"] > * > tr > :nth-child(27),
-table.tt-managed[data-tt-c-pink~="c28"] > * > tr > :nth-child(28),
-table.tt-managed[data-tt-c-pink~="c29"] > * > tr > :nth-child(29),
-table.tt-managed[data-tt-c-pink~="c30"] > * > tr > :nth-child(30),
-table.tt-managed[data-tt-c-pink~="c31"] > * > tr > :nth-child(31),
-table.tt-managed[data-tt-c-pink~="c32"] > * > tr > :nth-child(32) {
-  --tt-col-bg: var(--tt-pink);
 }

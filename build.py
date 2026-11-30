@@ -16,7 +16,7 @@ def group(attr, tail):
 
 css = [(SRC / 'base.css').read_text().rstrip(), '',
        '/* =========================================================',
-       f'   以下由 build.py 生成：按列的换行与背景色（最多 {N} 列）',
+       f'   以下由 build.py 生成：按列换行（最多 {N} 列）',
        '   ========================================================= */', '',
        '/* 按列不换行：截断显示为省略号 */',
        group('data-tt-nw', ':not(:focus-within)') + ' {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}',
@@ -38,13 +38,6 @@ css = [(SRC / 'base.css').read_text().rstrip(), '',
   box-shadow: var(--shadow-s);
   border-radius: var(--radius-s, 4px);
 }''',
-       'table.tt-managed.tt-frz-col > * > tr > :first-child:focus-within {\n  position: sticky;\n}', '',
-       '/* 行背景色 */']
-for c in COLORS:
-    css.append(f'table.tt-managed > * > tr[data-tt-color="{c}"] {{ --tt-row-bg: var(--tt-{c}); }}')
-css.append('')
-css.append('/* 列背景色 */')
-for c in COLORS:
-    css.append(group(f'data-tt-c-{c}', '') + f' {{\n  --tt-col-bg: var(--tt-{c});\n}}')
+       'table.tt-managed.tt-frz-col > * > tr > :first-child:focus-within {\n  position: sticky;\n}']
 (OUT / 'styles.css').write_text('\n'.join(css) + '\n')
 print('built', len((OUT / 'main.js').read_text()), 'bytes js,', len((OUT / 'styles.css').read_text()), 'bytes css')
