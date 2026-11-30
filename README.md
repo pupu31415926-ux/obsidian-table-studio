@@ -129,37 +129,11 @@ The plugin makes no network requests and collects no data. The eyedropper's scre
 插件不联网，不收集任何数据。吸管的截图只在本机用来读取颜色，取色期间临时存放在系统临时文件夹，取色或取消后立即删除，不会上传或保留。
 
 ## ☕ Support Development
-If you find this plugin useful and would like to support its development, you can sponsor me via WeChat, Alipay or PayPal. Any amount is welcome, thank you!
+If you find this plugin useful and would like to support its development, you can sponsor me via WeChat or Alipay. Any amount is welcome, thank you!
 
 <div align="center">
   <table>
     <tr>
-      <td align="center">
-        <img src="images/PayPal.png" alt="PayPal" width="140"><br>
-        <b>PayPal</b>
-      </td>
-      <td align="center">
-        <img src="images/wechat-pay.png" alt="Wechat 微信" width="140"><br>
-        <b>微信 WeChat</b>
-      </td>
-      <td align="center">
-        <img src="images/alipay.png" alt="Alipay 支付宝" width="140"><br>
-        <b>支付宝 Alipay</b>
-      </td>
-    </tr>
-  </table>
-</div>
-
-## ☕ Support Development
-If you find this plugin useful and would like to support its development, you can sponsor me via WeChat, Alipay or PayPal. Any amount is welcome, thank you!
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center">
-        <img src="images/PayPal.png" alt="PayPal" width="140"><br>
-        <b>PayPal</b>
-      </td>
       <td align="center">
         <img src="images/wechat-pay.png" alt="Wechat 微信" width="140"><br>
         <b>微信 WeChat</b>
