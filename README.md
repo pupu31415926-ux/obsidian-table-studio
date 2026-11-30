@@ -1,8 +1,8 @@
 # Table Studio
 
-Make Markdown tables feel like Notion tables: drag column borders to resize, highlight headers, pick a table style, give rows more room, freeze the header row or first column, color rows and columns, align text, transpose, and copy tables as CSV, TSV, HTML or LaTeX. Your notes stay plain Markdown.
+Make Markdown tables feel like Notion tables: drag column borders to resize, highlight headers, pick from eight table styles, give rows more room, freeze the header row or first column, place the table left, center or right, color and align rows, columns or single cells (with an eyedropper that picks colors from anywhere on screen), transpose, and copy tables as CSV, TSV, HTML or LaTeX. Your notes stay plain Markdown.
 
-让 Markdown 表格拥有 Notion 表格般的体验：拖动列边框调整大小、突出显示表头、选择表格样式、为行留出更多空间、固定表头行或第一列、为行和列设置颜色、对齐文本、转置，以及将表格导出为 CSV、TSV、HTML 或 LaTeX 格式。笔记仍保持纯 Markdown 格式。
+让 Markdown 表格拥有 Notion 表格般的体验：拖动列边框调整列宽、突出显示表头、8 种表格样式、更从容的行距、冻结表头行或第一列、表格靠左 / 居中 / 靠右、为行 / 列 / 单个格子设置颜色和对齐（吸管可从整个屏幕取色）、行列互换，以及将表格复制为 CSV、TSV、HTML 或 LaTeX。笔记仍保持纯 Markdown 格式。
 
 Available in English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español, Português (Brasil) and Русский.
 
@@ -18,17 +18,27 @@ Available in English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch,
 ### Table menu (⋯)
 Hover a table and click the **⋯** button at its top-left corner:
 - **Highlight header row / first column**
-- **Style**: Default, Minimal (no vertical lines), Three-line (academic) or Striped rows
+- **Style**: Default, Minimal (no vertical lines), Three-line (academic), Striped rows, Borderless, Outline, Top and bottom lines, or Left and right lines
 - **Spacing**: Obsidian default, Comfortable or Spacious
+- **Table position**: left, center or right (or follow the default in settings)
 - **Freeze header row / first column**: long or wide tables scroll inside a box while the header row or first column stays in place
-- **Align text**: the column or row you last clicked, selected rows or columns, or the whole table
-- **Background color**: eight theme-aware colors for rows or columns
+- **Align text**: the cell, row or column you last clicked, the selected cells, rows or columns, or the whole table
+- **Background color**: the same targets as alignment, with eight theme-aware colors, your recently used colors and an eyedropper
 - **Wrap text**: per column; columns that don't wrap are cut off with an ellipsis, and the full text floats over the table while you edit
 - **Transpose**: swap rows and columns
 - **Copy as**: CSV, TSV (paste into Excel), HTML (paste into Word) or LaTeX (booktabs, formulas kept)
 
+When colors or alignments overlap (for example a colored row crossing a colored column), the one you set last wins.
+
 ### Selection toolbar (Live Preview)
-Select whole columns or rows with Obsidian's own table selection (click a row or column drag handle, or drag across cells). A small toolbar appears to align or color the selection.
+Select cells, rows or columns with Obsidian's own table selection (drag across cells, or click a row or column drag handle). A small toolbar appears to align or color exactly the selected cells.
+
+### Eyedropper
+Choose **Eyedropper** in the color menu. A Photoshop-style ring shows the color under the pointer (top half) next to the cell's current color (bottom half).
+- **Click** or press **Enter** to pick; **Esc** or right-click to cancel.
+- **Windows and macOS**: pick from anywhere on screen, including other apps, the desktop and other monitors. The plugin takes a screenshot of your displays when the eyedropper starts, shows it full-screen while you pick, and deletes it right after.
+- **macOS**: the first time, allow Obsidian in System Settings → Privacy & Security → Screen Recording (Screen & System Audio Recording), then restart Obsidian. Until then the system color picker is used, which also works across the whole screen.
+- **Mobile and Linux**: picks colors shown inside the Obsidian window.
 
 ### Spacing only where you want it
 Spacing and vertical alignment apply only to tables you've adjusted with this plugin (resized, or changed from the ⋯ menu). Other tables keep Obsidian's look.
@@ -38,9 +48,9 @@ Spacing and vertical alignment apply only to tables you've adjusted with this pl
 | Change | Stored in |
 | --- | --- |
 | Column alignment, transpose | Your note (standard Markdown, for example `:---:`) |
-| Everything else: widths, styles, highlighting, spacing, freezing, colors, wrapping, row alignment | The plugin's `data.json` (synced with your vault, notes untouched) |
+| Everything else: widths, styles, position, highlighting, spacing, freezing, colors, wrapping, row and cell alignment | The plugin's `data.json` (synced with your vault, notes untouched) |
 
-Markdown has no syntax for row alignment or colors, so those are only visible while this plugin is enabled.
+Markdown has no syntax for row or cell alignment or colors, so those are only visible while this plugin is enabled.
 
 Settings follow a table when you edit cells, add or delete rows, rename headers, add, remove or reorder columns, or rename or move the note.
 
@@ -55,7 +65,8 @@ Settings follow a table when you edit cells, add or delete rows, rename headers,
 
 - Tables generated by code blocks (for example Dataview) aren't supported.
 - Transposing resets column widths, alignment, colors and wrapping.
-- Per-column wrapping and colors support up to 32 columns.
+- Per-column text wrapping supports up to 32 columns.
+- Full-screen color picking is available on Windows and macOS only.
 - Translations other than English and Chinese were written without a native-speaker review. Corrections are welcome.
 
 ## Installation
@@ -74,13 +85,13 @@ python3 build.py
 
 - `src/core.js`: plugin code
 - `src/locales.js`: UI text for all languages (corrections welcome)
-- `src/base.css`: styles; per-column rules are generated by `build.py`
+- `src/base.css`: styles; per-column wrapping rules are generated by `build.py`
 
 No npm dependencies are needed.
 
 ## Privacy
 
-The plugin makes no network requests and collects no data.
+The plugin makes no network requests and collects no data. The eyedropper's screenshot is only used to read colors on your own computer: it is saved as a temporary file in the system's temp folder while you pick and deleted as soon as you pick or cancel. It is never uploaded or kept.
 
 *This plugin is not affiliated with or endorsed by Notion Labs, Inc.*
 
@@ -88,26 +99,56 @@ The plugin makes no network requests and collects no data.
 
 ## 中文说明
 
-让 Obsidian 的 Markdown 表格用起来像 Notion：拖动调整列宽、标题高亮、表格样式、更从容的行距、冻结标题行 / 首列、行列背景色、文字对齐、行列互换，以及复制为 CSV / TSV / HTML / LaTeX。笔记保持纯 Markdown。界面支持 10 种语言，默认跟随 Obsidian。
+让 Obsidian 的 Markdown 表格用起来像 Notion：拖动调整列宽、标题高亮、8 种表格样式、更从容的行距、冻结标题行 / 首列、表格位置、行 / 列 / 单元格的背景色和对齐、全屏吸管取色、行列互换，以及复制为 CSV / TSV / HTML / LaTeX。笔记保持纯 Markdown。界面支持 10 种语言，默认跟随 Obsidian。
 
 **列宽**：鼠标移到列的右边框，出现蓝色竖线后拖动；双击边框适应内容；右键边框可以设置这一列的换行和背景色。
 
 **表格菜单（⋯）**：鼠标悬停在表格上，点左上角的 ⋯ 按钮：
 - 标题行 / 标题列高亮
-- 样式：默认 / 极简（无竖线）/ 三线表 / 斑马纹
+- 样式：默认 / 极简（无竖线）/ 三线表 / 斑马纹 / 无框 / 仅外框 / 仅上下线 / 仅左右线
 - 行距：Obsidian 默认 / 舒适 / 宽松
+- 表格位置：靠左 / 居中 / 靠右（或跟随设置里的默认值）
 - 冻结标题行 / 首列：长表格或宽表格在框内滚动，标题行和首列保持不动
-- 文字对齐：最后点击的那一列、那一行、选中的行 / 列，或整个表格
-- 背景色：8 种跟随主题的颜色，用于行或列
+- 文字对齐：最后点击的单元格、行或列，选中的单元格、行或列，或整个表格
+- 背景色：对象同上；8 种跟随主题的颜色、最近使用的颜色和吸管取色
 - 自动换行：按列设置；不换行的列显示省略号，编辑时完整内容浮在表格上方
 - 行列互换（转置）
 - 复制为：CSV、TSV（可直接粘贴到 Excel）、HTML（可粘贴到 Word）、LaTeX（booktabs 三线表，保留公式）
 
-**选中工具条（实时预览）**：选中整列或整行后，旁边出现对齐和背景色按钮。
+颜色或对齐有重叠时（比如染色的行和染色的列交叉），以最后设置的为准。
 
-**保存位置**：列对齐和转置直接写进笔记（标准 Markdown）；其余设置保存在插件的 `data.json` 里，不改笔记。
+**选中工具条（实时预览）**：拖选单元格，或选中整行、整列后，旁边出现对齐和背景色按钮，只作用于选中的格子。
 
-插件不联网，不收集任何数据。
+**吸管取色**：在颜色菜单里选「吸管取色」，出现 Photoshop 风格的取色环：上半是鼠标下的颜色，下半是格子当前的颜色。单击或按 Enter 取色，Esc 或右键取消。
+- Windows 和 macOS：可以在整个屏幕上取色，包括其他软件、桌面和其他显示器。开始取色时插件会截取屏幕画面并全屏显示，取完立即删除。
+- macOS 第一次使用时，请在「系统设置 → 隐私与安全性 → 屏幕录制（或“屏幕与系统录音”）」中允许 Obsidian，然后重启 Obsidian；授权前会使用系统自带的取色器（同样可以全屏取色）。
+- 手机版和 Linux：只能取 Obsidian 窗口里的颜色。
+
+**保存位置**：列对齐和转置直接写进笔记（标准 Markdown）；其余设置（包括表格位置、单元格颜色和对齐）保存在插件的 `data.json` 里，不改笔记。
+
+插件不联网，不收集任何数据。吸管的截图只在本机用来读取颜色，取色期间临时存放在系统临时文件夹，取色或取消后立即删除，不会上传或保留。
+
+## ☕ Support Development
+If you find this plugin useful and would like to support its development, you can sponsor me via WeChat, Alipay or PayPal. Any amount is welcome, thank you!
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="images/PayPal.png" alt="PayPal" width="140"><br>
+        <b>PayPal</b>
+      </td>
+      <td align="center">
+        <img src="images/wechat-pay.png" alt="Wechat 微信" width="140"><br>
+        <b>微信 WeChat</b>
+      </td>
+      <td align="center">
+        <img src="images/alipay.png" alt="Alipay 支付宝" width="140"><br>
+        <b>支付宝 Alipay</b>
+      </td>
+    </tr>
+  </table>
+</div>
 
 ## ☕ Support Development
 If you find this plugin useful and would like to support its development, you can sponsor me via WeChat, Alipay or PayPal. Any amount is welcome, thank you!
