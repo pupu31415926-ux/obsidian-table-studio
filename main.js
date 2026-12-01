@@ -2111,7 +2111,8 @@ function cellText(s) { return cellPlain(s || '').replace(/\s+/g, ' ').trim(); }
 
 /** 数字：允许千分位、货币符号、正负号、百分号（按百分比算）、全角数字。 */
 function parseNumber(s) {
-  let x = s.replace(/[０-９．－＋，％]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\s+/g, '');
+  // 全角数字和符号（１２３，．％）转成半角
+  let x = s.normalize('NFKC').replace(/\s+/g, '');
   let pct = false;
   if (x.endsWith('%')) { pct = true; x = x.slice(0, -1); }
   x = x.replace(/^([+-]?)[¥$€£￥]/, '$1').replace(/^[¥$€£￥]/, '');
@@ -2619,11 +2620,11 @@ var d=ctx.getImageData(ix,iy,1,1).data;return '#'+[d[0],d[1],d[2]].map(function(
 function draw(){raf=0;if(x<0)return;var h=at(x,y);if(!h)return;
 c.style.transform='translate('+x+'px,'+y+'px)';ring.style.setProperty('--new',h);hex.textContent=h.toUpperCase();
 c.classList.toggle('up',y>innerHeight-110);c.style.display='block'}
-img.onload=function(){var cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;
-ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);draw();if(!done)document.title='TS-READY'};
-img.onerror=function(){finish('TS-ERROR')};
-window.__tsShot=function(u){img.src=u};
-if(q.get('shot')){var sc=document.createElement('script');sc.onerror=function(){finish('TS-ERROR')};sc.src=q.get('shot');document.body.appendChild(sc)}else finish('TS-ERROR');
+function ready(){var cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;
+ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);draw();if(!done)document.title='TS-READY'}
+if(!img.getAttribute('src'))finish('TS-ERROR');
+else if(img.complete&&img.naturalWidth)ready();
+else{img.onload=ready;img.onerror=function(){finish('TS-ERROR')}}
 addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(draw)});
 document.documentElement.addEventListener('mouseleave',function(){c.style.display='none';x=-1});
 addEventListener('mousedown',function(e){e.preventDefault();if(e.button!==0){finish('TS-CANCEL');return}
@@ -4096,18 +4097,16 @@ class TableStudioPlugin extends Plugin {
       if (ed.done) return true;
       const dir = path.join(osm.tmpdir(), 'table-studio-eyedropper');
       try { fs.mkdirSync(dir, { recursive: true }); } catch (e) { /* exists */ }
-      const html = path.join(dir, 'picker.html');
-      fs.writeFileSync(html, PICKER_HTML);
       const pt = remote.screen.getCursorScreenPoint();
       const stamp = Date.now().toString(36);
       displays.forEach((d, i) => {
         let src = (sources || []).find((s) => s.display_id && String(s.display_id) === String(d.id));
         if (!src && sources && sources.length === displays.length) src = sources[i];
         if (!src || !src.thumbnail || src.thumbnail.isEmpty()) return;
-        // 截图以 data URL 交给取色页面：本地文件里的图片在 file:// 页面里算跨域，读不到像素
-        const name = 'shot-' + stamp + '-' + i + '.js';
-        const file = path.join(dir, name);
-        fs.writeFileSync(file, 'window.__tsShot(' + JSON.stringify(src.thumbnail.toDataURL()) + ');');
+        // 截图以 data URL 直接写进这个显示器的取色页面（本地文件里的图片在 file:// 页面里算跨域，读不到像素）
+        const file = path.join(dir, 'picker-' + stamp + '-' + i + '.html');
+        const shot = String(src.thumbnail.toDataURL()).replace(/[^A-Za-z0-9+/=:;,.-]/g, '');
+        fs.writeFileSync(file, PICKER_HTML.replace('<img id="shot" alt="">', '<img id="shot" alt="" src="' + shot + '">'));
         ed.files.push(file);
         const b = d.bounds;
         const inside = pt.x >= b.x && pt.x < b.x + b.width && pt.y >= b.y && pt.y < b.y + b.height;
@@ -4119,7 +4118,7 @@ class TableStudioPlugin extends Plugin {
           webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true, devTools: false, backgroundThrottling: false },
         });
         ed.wins.push({ win, bounds: b, inside, ready: false });
-        const lp = win.loadFile(html, { query: { shot: name, cur, hint: t('edHint'), x: inside ? String(pt.x - b.x) : '-1', y: inside ? String(pt.y - b.y) : '-1' } });
+        const lp = win.loadFile(file, { query: { cur, hint: t('edHint'), x: inside ? String(pt.x - b.x) : '-1', y: inside ? String(pt.y - b.y) : '-1' } });
         if (lp && lp.catch) lp.catch(() => {});
       });
       if (!ed.wins.length) { this.cancelEyedropper(); return false; }
