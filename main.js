@@ -36,6 +36,8 @@ const DEFAULT_SETTINGS = {
   place: 'auto',
   density: 'c',
   valign: 'middle',
+  selStats: true,
+  crosshair: false,
 };
 
 const DENSITIES = ['d', 'c', 's'];
@@ -182,6 +184,47 @@ const STRINGS = {
     eyedropper: "Eyedropper",
     edHint: "Click to pick · Esc to cancel",
     edPermission: "To pick colors from the whole screen, allow Obsidian in System Settings → Privacy & Security → Screen Recording (Screen & System Audio Recording), then restart Obsidian. Using the system color picker for now.",
+    mergeCells: "Merge cells",
+    unmergeCells: "Unmerge cells",
+    mergeNotRect: "Only a rectangular range can be merged",
+    mergeHeader: "The header row can't be merged with rows below it",
+    mergeAsk: "Other cells in this range also have content:",
+    mergeKeepFirst: "Keep only the top-left content",
+    mergeJoin: "Combine all content",
+    merged: "Merged {n} cells",
+    unmerged: "Cells unmerged",
+    unmergeAll: "Unmerge all cells in this table",
+    sortMenu: "Sort…",
+    sortAscCol: "Ascending: column {n} ({name})",
+    sortDescCol: "Descending: column {n} ({name})",
+    sortByCol: "By column {n} ({name})…",
+    sortAsc: "Ascending (A→Z, smallest first)",
+    sortDesc: "Descending (Z→A, largest first)",
+    sortThisAsc: "Sort ascending by this column",
+    sortThisDesc: "Sort descending by this column",
+    sortedAsc: "Sorted by column {n}, ascending",
+    sortedDesc: "Sorted by column {n}, descending",
+    sortMerged: "This table has cells merged across rows, so it can't be sorted. Unmerge them first.",
+    dupRow: "Duplicate current row",
+    dupRowsN: "Duplicate selected rows ({n})",
+    dupHeader: "The header row can't be duplicated",
+    dupDone: "Duplicated {n} row(s)",
+    insertRows: "Insert rows below…",
+    insertRowsN: "Insert {n} row(s) below",
+    nRows: "{n} row(s)",
+    insertDone: "Inserted {n} row(s)",
+    diagHeader: "Diagonal header",
+    diagHint: "Write two labels in the top-left cell separated by / or \\, e.g. Item/Month: the left one goes bottom-left, the right one top-right.",
+    sCount: "Count",
+    sSum: "Sum",
+    sAvg: "Average",
+    sMin: "Min",
+    sMax: "Max",
+    secInteract: "Interaction",
+    selStatsSet: "Show statistics for selected cells",
+    selStatsDesc: "When several cells are selected in Live Preview, show count, sum, average, min and max on the toolbar.",
+    crosshairSet: "Crosshair highlight on hover",
+    crosshairDesc: "Lightly highlight the row and column under the mouse, to make large tables easier to read.",
     clearAlign: "Clear alignment",
   },
 
@@ -300,6 +343,47 @@ const STRINGS = {
     eyedropper: "吸管取色",
     edHint: "单击取色 · Esc 取消",
     edPermission: "要从整个屏幕取色并使用取色环，请在「系统设置 → 隐私与安全性 → 屏幕录制（或“屏幕与系统录音”）」中允许 Obsidian，然后重启 Obsidian。本次先使用系统取色器。",
+    mergeCells: "合并单元格",
+    unmergeCells: "取消合并",
+    mergeNotRect: "只能合并矩形区域",
+    mergeHeader: "标题行不能和下面的行合并",
+    mergeAsk: "这些格子里也有内容：",
+    mergeKeepFirst: "只保留左上角内容",
+    mergeJoin: "合并全部内容",
+    merged: "已合并 {n} 个单元格",
+    unmerged: "已取消合并",
+    unmergeAll: "取消此表格的所有合并",
+    sortMenu: "排序…",
+    sortAscCol: "升序：第 {n} 列「{name}」",
+    sortDescCol: "降序：第 {n} 列「{name}」",
+    sortByCol: "按第 {n} 列「{name}」排序…",
+    sortAsc: "升序（A→Z，从小到大）",
+    sortDesc: "降序（Z→A，从大到小）",
+    sortThisAsc: "按此列升序排列",
+    sortThisDesc: "按此列降序排列",
+    sortedAsc: "已按第 {n} 列升序排列",
+    sortedDesc: "已按第 {n} 列降序排列",
+    sortMerged: "表格里有跨行合并的单元格，无法排序，请先取消合并",
+    dupRow: "复制当前行",
+    dupRowsN: "复制所选的 {n} 行",
+    dupHeader: "标题行不能复制",
+    dupDone: "已复制 {n} 行",
+    insertRows: "在下方插入行…",
+    insertRowsN: "在下方插入 {n} 行",
+    nRows: "{n} 行",
+    insertDone: "已插入 {n} 行",
+    diagHeader: "斜线表头",
+    diagHint: "在左上角格子里用 / 或 \\ 分隔两个标题，例如：项目/月份（左边的显示在左下，右边的显示在右上）",
+    sCount: "计数",
+    sSum: "求和",
+    sAvg: "平均",
+    sMin: "最小",
+    sMax: "最大",
+    secInteract: "交互",
+    selStatsSet: "选中时显示统计",
+    selStatsDesc: "在实时预览中选中多个格子时，在工具条上显示计数、求和、平均值、最小值和最大值",
+    crosshairSet: "悬停十字高亮",
+    crosshairDesc: "鼠标所在的行和列同时淡淡高亮，方便看大表格",
     clearAlign: "清除对齐",
   },
 
@@ -418,6 +502,47 @@ const STRINGS = {
     eyedropper: "滴管取色",
     edHint: "按一下取色 · Esc 取消",
     edPermission: "若要從整個螢幕取色並使用取色環，請在「系統設定 → 隱私權與安全性 → 螢幕錄製（或「螢幕與系統錄音」）」中允許 Obsidian，然後重新啟動 Obsidian。這次先使用系統取色器。",
+    mergeCells: "合併儲存格",
+    unmergeCells: "取消合併",
+    mergeNotRect: "只能合併矩形範圍",
+    mergeHeader: "標題列不能和下面的列合併",
+    mergeAsk: "這些儲存格裡也有內容：",
+    mergeKeepFirst: "只保留左上角內容",
+    mergeJoin: "合併全部內容",
+    merged: "已合併 {n} 個儲存格",
+    unmerged: "已取消合併",
+    unmergeAll: "取消此表格的所有合併",
+    sortMenu: "排序…",
+    sortAscCol: "遞增：第 {n} 欄「{name}」",
+    sortDescCol: "遞減：第 {n} 欄「{name}」",
+    sortByCol: "依第 {n} 欄「{name}」排序…",
+    sortAsc: "遞增（A→Z，由小到大）",
+    sortDesc: "遞減（Z→A，由大到小）",
+    sortThisAsc: "依此欄遞增排序",
+    sortThisDesc: "依此欄遞減排序",
+    sortedAsc: "已依第 {n} 欄遞增排序",
+    sortedDesc: "已依第 {n} 欄遞減排序",
+    sortMerged: "表格中有跨列合併的儲存格，無法排序，請先取消合併",
+    dupRow: "複製目前這一列",
+    dupRowsN: "複製選取的 {n} 列",
+    dupHeader: "標題列不能複製",
+    dupDone: "已複製 {n} 列",
+    insertRows: "在下方插入列…",
+    insertRowsN: "在下方插入 {n} 列",
+    nRows: "{n} 列",
+    insertDone: "已插入 {n} 列",
+    diagHeader: "斜線表頭",
+    diagHint: "在左上角儲存格中用 / 或 \\ 分隔兩個標題，例如：項目/月份（左邊顯示在左下，右邊顯示在右上）",
+    sCount: "計數",
+    sSum: "加總",
+    sAvg: "平均",
+    sMin: "最小",
+    sMax: "最大",
+    secInteract: "互動",
+    selStatsSet: "選取時顯示統計",
+    selStatsDesc: "在即時預覽中選取多個儲存格時，在工具列上顯示計數、加總、平均、最小值與最大值",
+    crosshairSet: "滑鼠十字醒目提示",
+    crosshairDesc: "淡淡標示滑鼠所在的列與欄，方便閱讀大型表格",
     clearAlign: "清除對齊",
   },
 
@@ -536,6 +661,47 @@ const STRINGS = {
     eyedropper: "スポイト",
     edHint: "クリックで取得 · Esc でキャンセル",
     edPermission: "画面全体から色を取得するには、「システム設定 → プライバシーとセキュリティ → 画面収録（画面とシステムオーディオの録音）」で Obsidian を許可し、Obsidian を再起動してください。今回はシステムのカラーピッカーを使います。",
+    mergeCells: "セルを結合",
+    unmergeCells: "結合を解除",
+    mergeNotRect: "結合できるのは長方形の範囲だけです",
+    mergeHeader: "見出し行は下の行と結合できません",
+    mergeAsk: "他のセルにも内容があります：",
+    mergeKeepFirst: "左上の内容だけ残す",
+    mergeJoin: "すべての内容をまとめる",
+    merged: "{n} 個のセルを結合しました",
+    unmerged: "結合を解除しました",
+    unmergeAll: "この表のすべての結合を解除",
+    sortMenu: "並べ替え…",
+    sortAscCol: "昇順：{n} 列目（{name}）",
+    sortDescCol: "降順：{n} 列目（{name}）",
+    sortByCol: "{n} 列目（{name}）で並べ替え…",
+    sortAsc: "昇順（A→Z、小さい順）",
+    sortDesc: "降順（Z→A、大きい順）",
+    sortThisAsc: "この列で昇順に並べ替え",
+    sortThisDesc: "この列で降順に並べ替え",
+    sortedAsc: "{n} 列目で昇順に並べ替えました",
+    sortedDesc: "{n} 列目で降順に並べ替えました",
+    sortMerged: "行をまたいで結合されたセルがあるため並べ替えできません。先に結合を解除してください。",
+    dupRow: "現在の行を複製",
+    dupRowsN: "選択した {n} 行を複製",
+    dupHeader: "見出し行は複製できません",
+    dupDone: "{n} 行を複製しました",
+    insertRows: "下に行を挿入…",
+    insertRowsN: "下に {n} 行挿入",
+    nRows: "{n} 行",
+    insertDone: "{n} 行を挿入しました",
+    diagHeader: "斜線見出し",
+    diagHint: "左上のセルに / または \\ で区切って 2 つの見出しを書きます（例：項目/月）。左側が左下、右側が右上に表示されます。",
+    sCount: "個数",
+    sSum: "合計",
+    sAvg: "平均",
+    sMin: "最小",
+    sMax: "最大",
+    secInteract: "操作",
+    selStatsSet: "選択時に統計を表示",
+    selStatsDesc: "ライブプレビューで複数のセルを選択したとき、ツールバーに個数・合計・平均・最小・最大を表示します",
+    crosshairSet: "マウス位置の十字ハイライト",
+    crosshairDesc: "マウスのある行と列を薄くハイライトして、大きな表を読みやすくします",
     clearAlign: "配置を解除",
   },
 
@@ -654,6 +820,47 @@ const STRINGS = {
     eyedropper: "스포이트",
     edHint: "클릭하여 선택 · Esc 취소",
     edPermission: "화면 전체에서 색을 추출하려면 「시스템 설정 → 개인정보 보호 및 보안 → 화면 기록(화면 및 시스템 오디오 녹음)」에서 Obsidian을 허용한 뒤 Obsidian을 다시 시작하세요. 이번에는 시스템 색상 선택기를 사용합니다.",
+    mergeCells: "셀 병합",
+    unmergeCells: "병합 해제",
+    mergeNotRect: "직사각형 범위만 병합할 수 있습니다",
+    mergeHeader: "머리글 행은 아래 행과 병합할 수 없습니다",
+    mergeAsk: "다른 셀에도 내용이 있습니다:",
+    mergeKeepFirst: "왼쪽 위 내용만 유지",
+    mergeJoin: "모든 내용 합치기",
+    merged: "셀 {n}개를 병합했습니다",
+    unmerged: "병합을 해제했습니다",
+    unmergeAll: "이 표의 모든 병합 해제",
+    sortMenu: "정렬…",
+    sortAscCol: "오름차순: {n}열 ({name})",
+    sortDescCol: "내림차순: {n}열 ({name})",
+    sortByCol: "{n}열 ({name}) 기준 정렬…",
+    sortAsc: "오름차순 (A→Z, 작은 값부터)",
+    sortDesc: "내림차순 (Z→A, 큰 값부터)",
+    sortThisAsc: "이 열 기준 오름차순 정렬",
+    sortThisDesc: "이 열 기준 내림차순 정렬",
+    sortedAsc: "{n}열 기준 오름차순으로 정렬했습니다",
+    sortedDesc: "{n}열 기준 내림차순으로 정렬했습니다",
+    sortMerged: "행을 걸쳐 병합된 셀이 있어 정렬할 수 없습니다. 먼저 병합을 해제하세요.",
+    dupRow: "현재 행 복제",
+    dupRowsN: "선택한 {n}개 행 복제",
+    dupHeader: "머리글 행은 복제할 수 없습니다",
+    dupDone: "{n}개 행을 복제했습니다",
+    insertRows: "아래에 행 삽입…",
+    insertRowsN: "아래에 {n}개 행 삽입",
+    nRows: "{n}개 행",
+    insertDone: "{n}개 행을 삽입했습니다",
+    diagHeader: "대각선 머리글",
+    diagHint: "왼쪽 위 셀에 / 또는 \\ 로 두 제목을 구분해 쓰세요 (예: 항목/월). 왼쪽은 왼쪽 아래, 오른쪽은 오른쪽 위에 표시됩니다.",
+    sCount: "개수",
+    sSum: "합계",
+    sAvg: "평균",
+    sMin: "최소",
+    sMax: "최대",
+    secInteract: "상호작용",
+    selStatsSet: "선택 시 통계 표시",
+    selStatsDesc: "라이브 미리보기에서 여러 셀을 선택하면 도구 모음에 개수, 합계, 평균, 최소값, 최대값을 표시합니다",
+    crosshairSet: "마우스 십자 강조",
+    crosshairDesc: "마우스가 있는 행과 열을 옅게 강조해 큰 표를 읽기 쉽게 합니다",
     clearAlign: "정렬 지우기",
   },
 
@@ -772,6 +979,47 @@ const STRINGS = {
     eyedropper: "Pipette",
     edHint: "Klicken zum Aufnehmen · Esc bricht ab",
     edPermission: "Um Farben vom gesamten Bildschirm aufzunehmen, erlaube Obsidian unter Systemeinstellungen → Datenschutz & Sicherheit → Bildschirmaufnahme (Bildschirm- & Systemaudioaufnahme) und starte Obsidian neu. Vorerst wird die Farbauswahl des Systems verwendet.",
+    mergeCells: "Zellen verbinden",
+    unmergeCells: "Verbindung aufheben",
+    mergeNotRect: "Nur ein rechteckiger Bereich kann verbunden werden",
+    mergeHeader: "Die Kopfzeile kann nicht mit Zeilen darunter verbunden werden",
+    mergeAsk: "Auch andere Zellen in diesem Bereich haben Inhalt:",
+    mergeKeepFirst: "Nur den Inhalt oben links behalten",
+    mergeJoin: "Alle Inhalte zusammenführen",
+    merged: "{n} Zellen verbunden",
+    unmerged: "Verbindung aufgehoben",
+    unmergeAll: "Alle Verbindungen in dieser Tabelle aufheben",
+    sortMenu: "Sortieren…",
+    sortAscCol: "Aufsteigend: Spalte {n} ({name})",
+    sortDescCol: "Absteigend: Spalte {n} ({name})",
+    sortByCol: "Nach Spalte {n} ({name})…",
+    sortAsc: "Aufsteigend (A→Z, kleinste zuerst)",
+    sortDesc: "Absteigend (Z→A, größte zuerst)",
+    sortThisAsc: "Nach dieser Spalte aufsteigend sortieren",
+    sortThisDesc: "Nach dieser Spalte absteigend sortieren",
+    sortedAsc: "Nach Spalte {n} aufsteigend sortiert",
+    sortedDesc: "Nach Spalte {n} absteigend sortiert",
+    sortMerged: "Die Tabelle enthält über Zeilen verbundene Zellen und kann nicht sortiert werden. Hebe die Verbindung zuerst auf.",
+    dupRow: "Aktuelle Zeile duplizieren",
+    dupRowsN: "Ausgewählte Zeilen duplizieren ({n})",
+    dupHeader: "Die Kopfzeile kann nicht dupliziert werden",
+    dupDone: "{n} Zeile(n) dupliziert",
+    insertRows: "Zeilen darunter einfügen…",
+    insertRowsN: "{n} Zeile(n) darunter einfügen",
+    nRows: "{n} Zeile(n)",
+    insertDone: "{n} Zeile(n) eingefügt",
+    diagHeader: "Diagonale Kopfzelle",
+    diagHint: "Schreibe zwei Beschriftungen in die Zelle oben links, getrennt durch / oder \\, z. B. Posten/Monat: die linke erscheint unten links, die rechte oben rechts.",
+    sCount: "Anzahl",
+    sSum: "Summe",
+    sAvg: "Mittelwert",
+    sMin: "Min",
+    sMax: "Max",
+    secInteract: "Bedienung",
+    selStatsSet: "Statistik für ausgewählte Zellen anzeigen",
+    selStatsDesc: "Wenn in der Live-Vorschau mehrere Zellen ausgewählt sind, zeigt die Leiste Anzahl, Summe, Mittelwert, Minimum und Maximum.",
+    crosshairSet: "Fadenkreuz-Hervorhebung",
+    crosshairDesc: "Zeile und Spalte unter der Maus leicht hervorheben, damit große Tabellen leichter lesbar sind.",
     clearAlign: "Ausrichtung entfernen",
   },
 
@@ -890,6 +1138,47 @@ const STRINGS = {
     eyedropper: "Pipette",
     edHint: "Cliquez pour prélever · Échap pour annuler",
     edPermission: "Pour prélever des couleurs sur tout l’écran, autorisez Obsidian dans Réglages Système → Confidentialité et sécurité → Enregistrement de l’écran (Enregistrement de l’écran et de l’audio du système), puis redémarrez Obsidian. Le sélecteur de couleur du système est utilisé pour l’instant.",
+    mergeCells: "Fusionner les cellules",
+    unmergeCells: "Annuler la fusion",
+    mergeNotRect: "Seule une plage rectangulaire peut être fusionnée",
+    mergeHeader: "La ligne d’en-tête ne peut pas être fusionnée avec les lignes en dessous",
+    mergeAsk: "D’autres cellules de cette plage ont aussi du contenu :",
+    mergeKeepFirst: "Garder seulement le contenu en haut à gauche",
+    mergeJoin: "Combiner tout le contenu",
+    merged: "{n} cellules fusionnées",
+    unmerged: "Fusion annulée",
+    unmergeAll: "Annuler toutes les fusions de ce tableau",
+    sortMenu: "Trier…",
+    sortAscCol: "Croissant : colonne {n} ({name})",
+    sortDescCol: "Décroissant : colonne {n} ({name})",
+    sortByCol: "Par la colonne {n} ({name})…",
+    sortAsc: "Croissant (A→Z, du plus petit au plus grand)",
+    sortDesc: "Décroissant (Z→A, du plus grand au plus petit)",
+    sortThisAsc: "Trier par cette colonne (croissant)",
+    sortThisDesc: "Trier par cette colonne (décroissant)",
+    sortedAsc: "Trié par la colonne {n}, ordre croissant",
+    sortedDesc: "Trié par la colonne {n}, ordre décroissant",
+    sortMerged: "Ce tableau contient des cellules fusionnées sur plusieurs lignes et ne peut pas être trié. Annulez d’abord la fusion.",
+    dupRow: "Dupliquer la ligne actuelle",
+    dupRowsN: "Dupliquer les lignes sélectionnées ({n})",
+    dupHeader: "La ligne d’en-tête ne peut pas être dupliquée",
+    dupDone: "{n} ligne(s) dupliquée(s)",
+    insertRows: "Insérer des lignes en dessous…",
+    insertRowsN: "Insérer {n} ligne(s) en dessous",
+    nRows: "{n} ligne(s)",
+    insertDone: "{n} ligne(s) insérée(s)",
+    diagHeader: "En-tête diagonal",
+    diagHint: "Écrivez deux libellés dans la cellule en haut à gauche, séparés par / ou \\, p. ex. Poste/Mois : celui de gauche s’affiche en bas à gauche, celui de droite en haut à droite.",
+    sCount: "Nombre",
+    sSum: "Somme",
+    sAvg: "Moyenne",
+    sMin: "Min",
+    sMax: "Max",
+    secInteract: "Interaction",
+    selStatsSet: "Afficher les statistiques de la sélection",
+    selStatsDesc: "Quand plusieurs cellules sont sélectionnées en aperçu en direct, la barre affiche le nombre, la somme, la moyenne, le minimum et le maximum.",
+    crosshairSet: "Surbrillance en croix au survol",
+    crosshairDesc: "Met légèrement en évidence la ligne et la colonne sous la souris pour faciliter la lecture des grands tableaux.",
     clearAlign: "Effacer l’alignement",
   },
 
@@ -1008,6 +1297,47 @@ const STRINGS = {
     eyedropper: "Cuentagotas",
     edHint: "Haz clic para tomar · Esc para cancelar",
     edPermission: "Para tomar colores de toda la pantalla, permite Obsidian en Ajustes del Sistema → Privacidad y seguridad → Grabación de pantalla (Grabación de pantalla y audio del sistema) y reinicia Obsidian. Por ahora se usa el selector de color del sistema.",
+    mergeCells: "Combinar celdas",
+    unmergeCells: "Separar celdas",
+    mergeNotRect: "Solo se puede combinar un rango rectangular",
+    mergeHeader: "La fila de encabezado no se puede combinar con las filas de abajo",
+    mergeAsk: "Otras celdas de este rango también tienen contenido:",
+    mergeKeepFirst: "Conservar solo el contenido de arriba a la izquierda",
+    mergeJoin: "Unir todo el contenido",
+    merged: "{n} celdas combinadas",
+    unmerged: "Celdas separadas",
+    unmergeAll: "Separar todas las celdas combinadas de esta tabla",
+    sortMenu: "Ordenar…",
+    sortAscCol: "Ascendente: columna {n} ({name})",
+    sortDescCol: "Descendente: columna {n} ({name})",
+    sortByCol: "Por la columna {n} ({name})…",
+    sortAsc: "Ascendente (A→Z, de menor a mayor)",
+    sortDesc: "Descendente (Z→A, de mayor a menor)",
+    sortThisAsc: "Ordenar por esta columna (ascendente)",
+    sortThisDesc: "Ordenar por esta columna (descendente)",
+    sortedAsc: "Ordenado por la columna {n}, ascendente",
+    sortedDesc: "Ordenado por la columna {n}, descendente",
+    sortMerged: "Esta tabla tiene celdas combinadas entre filas y no se puede ordenar. Sepáralas primero.",
+    dupRow: "Duplicar la fila actual",
+    dupRowsN: "Duplicar las filas seleccionadas ({n})",
+    dupHeader: "La fila de encabezado no se puede duplicar",
+    dupDone: "{n} fila(s) duplicada(s)",
+    insertRows: "Insertar filas debajo…",
+    insertRowsN: "Insertar {n} fila(s) debajo",
+    nRows: "{n} fila(s)",
+    insertDone: "{n} fila(s) insertada(s)",
+    diagHeader: "Encabezado diagonal",
+    diagHint: "Escribe dos títulos en la celda superior izquierda separados por / o \\, p. ej. Concepto/Mes: el de la izquierda aparece abajo a la izquierda y el de la derecha arriba a la derecha.",
+    sCount: "Recuento",
+    sSum: "Suma",
+    sAvg: "Promedio",
+    sMin: "Mín",
+    sMax: "Máx",
+    secInteract: "Interacción",
+    selStatsSet: "Mostrar estadísticas de la selección",
+    selStatsDesc: "Al seleccionar varias celdas en la vista previa en vivo, la barra muestra recuento, suma, promedio, mínimo y máximo.",
+    crosshairSet: "Resaltado en cruz al pasar el ratón",
+    crosshairDesc: "Resalta suavemente la fila y la columna bajo el ratón para leer mejor las tablas grandes.",
     clearAlign: "Quitar alineación",
   },
 
@@ -1126,6 +1456,47 @@ const STRINGS = {
     eyedropper: "Conta-gotas",
     edHint: "Clique para capturar · Esc para cancelar",
     edPermission: "Para capturar cores da tela inteira, permita o Obsidian em Ajustes do Sistema → Privacidade e Segurança → Gravação de Tela (Gravação de Tela e Áudio do Sistema) e reinicie o Obsidian. Por enquanto, será usado o seletor de cores do sistema.",
+    mergeCells: "Mesclar células",
+    unmergeCells: "Desfazer mesclagem",
+    mergeNotRect: "Só é possível mesclar um intervalo retangular",
+    mergeHeader: "A linha de cabeçalho não pode ser mesclada com as linhas abaixo",
+    mergeAsk: "Outras células deste intervalo também têm conteúdo:",
+    mergeKeepFirst: "Manter só o conteúdo do canto superior esquerdo",
+    mergeJoin: "Juntar todo o conteúdo",
+    merged: "{n} células mescladas",
+    unmerged: "Mesclagem desfeita",
+    unmergeAll: "Desfazer todas as mesclagens desta tabela",
+    sortMenu: "Ordenar…",
+    sortAscCol: "Crescente: coluna {n} ({name})",
+    sortDescCol: "Decrescente: coluna {n} ({name})",
+    sortByCol: "Pela coluna {n} ({name})…",
+    sortAsc: "Crescente (A→Z, do menor para o maior)",
+    sortDesc: "Decrescente (Z→A, do maior para o menor)",
+    sortThisAsc: "Ordenar por esta coluna (crescente)",
+    sortThisDesc: "Ordenar por esta coluna (decrescente)",
+    sortedAsc: "Ordenado pela coluna {n}, crescente",
+    sortedDesc: "Ordenado pela coluna {n}, decrescente",
+    sortMerged: "Esta tabela tem células mescladas entre linhas e não pode ser ordenada. Desfaça a mesclagem primeiro.",
+    dupRow: "Duplicar a linha atual",
+    dupRowsN: "Duplicar as linhas selecionadas ({n})",
+    dupHeader: "A linha de cabeçalho não pode ser duplicada",
+    dupDone: "{n} linha(s) duplicada(s)",
+    insertRows: "Inserir linhas abaixo…",
+    insertRowsN: "Inserir {n} linha(s) abaixo",
+    nRows: "{n} linha(s)",
+    insertDone: "{n} linha(s) inserida(s)",
+    diagHeader: "Cabeçalho diagonal",
+    diagHint: "Escreva dois rótulos na célula superior esquerda separados por / ou \\, por ex. Item/Mês: o da esquerda aparece embaixo à esquerda e o da direita em cima à direita.",
+    sCount: "Contagem",
+    sSum: "Soma",
+    sAvg: "Média",
+    sMin: "Mín",
+    sMax: "Máx",
+    secInteract: "Interação",
+    selStatsSet: "Mostrar estatísticas da seleção",
+    selStatsDesc: "Ao selecionar várias células na visualização ao vivo, a barra mostra contagem, soma, média, mínimo e máximo.",
+    crosshairSet: "Destaque em cruz ao passar o mouse",
+    crosshairDesc: "Destaca levemente a linha e a coluna sob o mouse para facilitar a leitura de tabelas grandes.",
     clearAlign: "Limpar alinhamento",
   },
 
@@ -1244,6 +1615,47 @@ const STRINGS = {
     eyedropper: "Пипетка",
     edHint: "Щёлкните, чтобы взять цвет · Esc — отмена",
     edPermission: "Чтобы брать цвета со всего экрана, разрешите Obsidian в «Системные настройки → Конфиденциальность и безопасность → Запись экрана (Запись экрана и системного звука)» и перезапустите Obsidian. Пока используется системная пипетка.",
+    mergeCells: "Объединить ячейки",
+    unmergeCells: "Разъединить ячейки",
+    mergeNotRect: "Объединить можно только прямоугольный диапазон",
+    mergeHeader: "Строку заголовка нельзя объединить со строками ниже",
+    mergeAsk: "В других ячейках диапазона тоже есть содержимое:",
+    mergeKeepFirst: "Оставить только содержимое левой верхней ячейки",
+    mergeJoin: "Объединить всё содержимое",
+    merged: "Объединено ячеек: {n}",
+    unmerged: "Ячейки разъединены",
+    unmergeAll: "Разъединить все ячейки этой таблицы",
+    sortMenu: "Сортировка…",
+    sortAscCol: "По возрастанию: столбец {n} ({name})",
+    sortDescCol: "По убыванию: столбец {n} ({name})",
+    sortByCol: "По столбцу {n} ({name})…",
+    sortAsc: "По возрастанию (А→Я, от меньшего)",
+    sortDesc: "По убыванию (Я→А, от большего)",
+    sortThisAsc: "Сортировать по этому столбцу по возрастанию",
+    sortThisDesc: "Сортировать по этому столбцу по убыванию",
+    sortedAsc: "Отсортировано по столбцу {n} по возрастанию",
+    sortedDesc: "Отсортировано по столбцу {n} по убыванию",
+    sortMerged: "В таблице есть ячейки, объединённые по строкам, поэтому сортировка невозможна. Сначала разъедините их.",
+    dupRow: "Дублировать текущую строку",
+    dupRowsN: "Дублировать выбранные строки ({n})",
+    dupHeader: "Строку заголовка нельзя дублировать",
+    dupDone: "Продублировано строк: {n}",
+    insertRows: "Вставить строки ниже…",
+    insertRowsN: "Вставить строк ниже: {n}",
+    nRows: "Строк: {n}",
+    insertDone: "Вставлено строк: {n}",
+    diagHeader: "Диагональный заголовок",
+    diagHint: "Напишите в левой верхней ячейке две подписи через / или \\, например Статья/Месяц: левая появится внизу слева, правая — вверху справа.",
+    sCount: "Количество",
+    sSum: "Сумма",
+    sAvg: "Среднее",
+    sMin: "Мин.",
+    sMax: "Макс.",
+    secInteract: "Взаимодействие",
+    selStatsSet: "Показывать статистику выделения",
+    selStatsDesc: "При выделении нескольких ячеек в режиме живого просмотра панель показывает количество, сумму, среднее, минимум и максимум.",
+    crosshairSet: "Перекрестная подсветка при наведении",
+    crosshairDesc: "Слегка подсвечивать строку и столбец под мышью, чтобы было удобнее читать большие таблицы.",
     clearAlign: "Сбросить выравнивание",
   },
 };
@@ -1263,8 +1675,7 @@ function uiLang() {
   if (LANG_SETTING && LANG_SETTING !== 'auto' && STRINGS[LANG_SETTING]) return LANG_SETTING;
   let lang = '';
   try {
-    lang = (typeof obsidian.getLanguage === 'function' ? obsidian.getLanguage() : '')
-      || window.localStorage.getItem('language') || '';
+    lang = typeof obsidian.getLanguage === 'function' ? obsidian.getLanguage() : '';
   } catch (e) { lang = ''; }
   return mapLang(lang);
 }
@@ -1439,8 +1850,17 @@ function transposeTransform(body, tb) {
     while (x.length < n) x.push('');
     return x;
   });
+  // 合并标记跟着转置：< ↔ ^。转置后会跨进标题行的 ^ 改成空格子（标题行不能和下面合并）
+  const swap = (v) => {
+    const x = v.trim();
+    if (x === '<') return '^';
+    if (x === '^') return '<';
+    return v;
+  };
   const cols = [];
-  for (let j = 0; j < n; j++) cols.push(grid.map((r) => escCell(r[j])));
+  for (let j = 0; j < n; j++) cols.push(grid.map((r) => escCell(swap(r[j]))));
+  // 新的第一行数据里的 ^ 会并进标题行（原来跨进标题行的横向合并），改成空格子
+  if (cols[1]) cols[1] = cols[1].map((v) => (v.trim() === '^' ? '' : v));
   const lines = [buildRow(cols[0]), buildRow(cols[0].map(() => '---'))];
   for (let j = 1; j < n; j++) lines.push(buildRow(cols[j]));
   return lines;
@@ -1470,9 +1890,15 @@ function cellPlain(s) {
   return mdToPlain(s.replace(/<br\s*\/?>/gi, '\n')).replace(/\*\*|__|~~|==/g, '').replace(/`/g, '').trim();
 }
 
+/** 导出用的文字网格；被合并盖住的格子是空字符串。 */
 function tableGrid(tb) {
-  const pad = (r) => { const x = r.slice(0, tb.cols); while (x.length < tb.cols) x.push(''); return x; };
-  return [pad(tb.header)].concat(tb.rows.map(pad)).map((r) => r.map(cellPlain));
+  const raw = rawGrid(tb);
+  const model = mergeModel(raw);
+  return raw.map((r, i) => r.map((c, j) => { const a = model.at(i, j); return a && a.covered ? '' : cellPlain(c); }));
+}
+
+function tableSpans(tb) {
+  return mergeModel(rawGrid(tb));
 }
 
 function toCSV(grid) {
@@ -1487,13 +1913,21 @@ function escHTML(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function toHTML(grid, aligns) {
-  const cell = (tag, c, i) => {
-    const a = aligns[i] ? ' style="text-align: ' + aligns[i] + '"' : '';
-    return '<' + tag + a + '>' + escHTML(c).replace(/\n/g, '<br>') + '</' + tag + '>';
-  };
-  const head = '<thead><tr>' + grid[0].map((c, i) => cell('th', c, i)).join('') + '</tr></thead>';
-  const body = '<tbody>' + grid.slice(1).map((r) => '<tr>' + r.map((c, i) => cell('td', c, i)).join('') + '</tr>').join('') + '</tbody>';
+function toHTML(grid, aligns, model) {
+  const row = (r, i, tag) => '<tr>' + r.map((c, j) => {
+    const m = model ? model.at(i, j) : null;
+    if (m && m.covered) return '';
+    let attrs = aligns[j] ? ' style="text-align: ' + aligns[j] + '"' : '';
+    if (m) {
+      const cs = m.reg.c1 - m.reg.c0 + 1;
+      const rs = m.reg.r1 - m.reg.r0 + 1;
+      if (cs > 1) attrs += ' colspan="' + cs + '"';
+      if (rs > 1) attrs += ' rowspan="' + rs + '"';
+    }
+    return '<' + tag + attrs + '>' + escHTML(c).replace(/\n/g, '<br>') + '</' + tag + '>';
+  }).join('') + '</tr>';
+  const head = '<thead>' + row(grid[0], 0, 'th') + '</thead>';
+  const body = '<tbody>' + grid.slice(1).map((r, k) => row(r, k + 1, 'td')).join('') + '</tbody>';
   return '<table>' + head + body + '</table>';
 }
 
@@ -1509,18 +1943,34 @@ function latexCell(s) {
   )).join('');
 }
 
-function toLaTeX(grid, aligns) {
-  const spec = grid[0].map((_, i) => (aligns[i] === 'center' ? 'c' : aligns[i] === 'right' ? 'r' : 'l')).join('');
-  const row = (r) => '    ' + r.map(latexCell).join(' & ') + ' \\\\';
+function toLaTeX(grid, aligns, model) {
+  const col = (i) => (aligns[i] === 'center' ? 'c' : aligns[i] === 'right' ? 'r' : 'l');
+  const spec = grid[0].map((_, i) => col(i)).join('');
+  let multirow = false;
+  const row = (r, i) => '    ' + r.map((c, j) => {
+    const m = model ? model.at(i, j) : null;
+    if (!m) return latexCell(c);
+    const g = m.reg;
+    const cs = g.c1 - g.c0 + 1;
+    if (j !== g.c0) return null; // 横向被盖住：由 \multicolumn 占位
+    let inner = '';
+    if (m.owner) {
+      inner = latexCell(c);
+      if (g.r1 > g.r0) { inner = '\\multirow{' + (g.r1 - g.r0 + 1) + '}{*}{' + inner + '}'; multirow = true; }
+    }
+    return cs > 1 ? '\\multicolumn{' + cs + '}{' + (cs > 1 ? 'c' : col(j)) + '}{' + inner + '}' : inner;
+  }).filter((x) => x !== null).join(' & ') + ' \\\\';
+  const body = grid.slice(1).map((r, k) => row(r, k + 1));
+  const head = row(grid[0], 0);
   return [
-    '% \\usepackage{booktabs}',
+    '% \\usepackage{booktabs}' + (multirow ? '\n% \\usepackage{multirow}' : ''),
     '\\begin{table}[htbp]',
     '  \\centering',
     '  \\begin{tabular}{' + spec + '}',
     '    \\toprule',
-    row(grid[0]),
+    head,
     '    \\midrule',
-  ].concat(grid.slice(1).map(row), [
+  ].concat(body, [
     '    \\bottomrule',
     '  \\end{tabular}',
     '\\end{table}',
@@ -1530,6 +1980,346 @@ function toLaTeX(grid, aligns) {
 /* ---------- 设置记录的辅助函数 ---------- */
 
 /** 按列名把旧宽度映射到新的列顺序上（处理增删列、拖动换列、改表头）。 */
+/* ---------- 合并单元格（Sheets Extended 写法：格子里只写 < 与左边合并，只写 ^ 与上面合并） ---------- */
+
+const MERGE_LEFT = '<';
+const MERGE_UP = '^';
+
+/** 表头 + 各行的原始文字（补齐到列数）。 */
+function rawGrid(tb) {
+  const pad = (r) => { const x = r.slice(0, tb.cols); while (x.length < tb.cols) x.push(''); return x; };
+  return [pad(tb.header)].concat(tb.rows.map(pad));
+}
+
+/**
+ * 解析合并区域。返回 { regions, at(i, j) }：at 给出这个格子所在的区域（左上角是 owner，其余是被盖住的格子）。
+ * 规则：< 不能在第一列；^ 不能在标题行，也不能把第一行数据并进标题行（HTML 里不能跨 thead / tbody）。
+ * 拼不成完整矩形的标记按普通文字处理。
+ */
+function mergeModel(grid) {
+  const nR = grid.length;
+  const nC = nR ? grid[0].length : 0;
+  const owner = grid.map((row) => row.map(() => null));
+  for (let i = 0; i < nR; i++) {
+    for (let j = 0; j < nC; j++) {
+      const v = (grid[i][j] || '').trim();
+      if (v === MERGE_LEFT && j > 0) owner[i][j] = owner[i][j - 1];
+      else if (v === MERGE_UP && i > 1) owner[i][j] = owner[i - 1][j];
+      else owner[i][j] = [i, j];
+    }
+  }
+  const groups = new Map();
+  for (let i = 0; i < nR; i++) {
+    for (let j = 0; j < nC; j++) {
+      const o = owner[i][j];
+      const k = o[0] + ',' + o[1];
+      let g = groups.get(k);
+      if (!g) { g = { o, cells: [] }; groups.set(k, g); }
+      g.cells.push([i, j]);
+    }
+  }
+  const regions = [];
+  const map = new Map();
+  for (const g of groups.values()) {
+    if (g.cells.length < 2) continue;
+    let r0 = Infinity, c0 = Infinity, r1 = -1, c1 = -1;
+    for (const [i, j] of g.cells) { r0 = Math.min(r0, i); c0 = Math.min(c0, j); r1 = Math.max(r1, i); c1 = Math.max(c1, j); }
+    const area = (r1 - r0 + 1) * (c1 - c0 + 1);
+    if (area !== g.cells.length || g.o[0] !== r0 || g.o[1] !== c0) continue; // 不是完整矩形：当普通文字
+    const reg = { r0, c0, r1, c1 };
+    regions.push(reg);
+    for (const [i, j] of g.cells) map.set(i + ',' + j, reg);
+  }
+  return {
+    regions,
+    at(i, j) {
+      const reg = map.get(i + ',' + j);
+      if (!reg) return null;
+      return { reg, owner: i === reg.r0 && j === reg.c0, covered: !(i === reg.r0 && j === reg.c0) };
+    },
+  };
+}
+
+/** 把矩形扩大到完整包含与它相交的合并区域。 */
+function growRect(model, rect) {
+  const r = Object.assign({}, rect);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const g of model.regions) {
+      if (g.r1 < r.r0 || g.r0 > r.r1 || g.c1 < r.c0 || g.c0 > r.c1) continue;
+      const n = { r0: Math.min(r.r0, g.r0), c0: Math.min(r.c0, g.c0), r1: Math.max(r.r1, g.r1), c1: Math.max(r.c1, g.c1) };
+      if (n.r0 !== r.r0 || n.c0 !== r.c0 || n.r1 !== r.r1 || n.c1 !== r.c1) { Object.assign(r, n); changed = true; }
+    }
+  }
+  return r;
+}
+
+function gridFromBody(body, tb) {
+  const n = tb.cols;
+  return [splitRow(body[0])].concat(body.slice(2).map(splitRow)).map((r) => {
+    const x = r.slice(0, n);
+    while (x.length < n) x.push('');
+    return x;
+  });
+}
+
+function bodyFromGrid(grid, sepLine) {
+  return [buildRow(grid[0].map(escCell)), sepLine].concat(grid.slice(1).map((r) => buildRow(r.map(escCell))));
+}
+
+/** 合并矩形 rect（表格坐标，0 是标题行）。mode: 'keep' 只保留左上角；'join' 把内容用空格连起来。 */
+function mergeTransform(rect, mode) {
+  return (body, tb) => {
+    const grid = gridFromBody(body, tb);
+    const model = mergeModel(grid);
+    const isMark = (i, j) => { const a = model.at(i, j); return a && a.covered; };
+    const parts = [];
+    for (let i = rect.r0; i <= rect.r1; i++) {
+      for (let j = rect.c0; j <= rect.c1; j++) {
+        const v = grid[i][j].trim();
+        if (v && !isMark(i, j)) parts.push(v);
+      }
+    }
+    for (let i = rect.r0; i <= rect.r1; i++) {
+      for (let j = rect.c0; j <= rect.c1; j++) {
+        if (i === rect.r0 && j === rect.c0) continue;
+        grid[i][j] = i === rect.r0 ? MERGE_LEFT : MERGE_UP;
+      }
+    }
+    grid[rect.r0][rect.c0] = mode === 'join' ? parts.join(' ') : (isMark(rect.r0, rect.c0) ? '' : grid[rect.r0][rect.c0]);
+    return bodyFromGrid(grid, body[1]);
+  };
+}
+
+/** 取消与 rect 相交的所有合并：被盖住的格子清空。rect 为 null 时取消整张表的合并。 */
+function unmergeTransform(rect) {
+  return (body, tb) => {
+    const grid = gridFromBody(body, tb);
+    const model = mergeModel(grid);
+    for (const g of model.regions) {
+      if (rect && (g.r1 < rect.r0 || g.r0 > rect.r1 || g.c1 < rect.c0 || g.c0 > rect.c1)) continue;
+      for (let i = g.r0; i <= g.r1; i++) for (let j = g.c0; j <= g.c1; j++) if (i !== g.r0 || j !== g.c0) grid[i][j] = '';
+    }
+    return bodyFromGrid(grid, body[1]);
+  };
+}
+
+/* ---------- 数值识别（排序 / 统计共用） ---------- */
+
+function cellText(s) { return cellPlain(s || '').replace(/\s+/g, ' ').trim(); }
+
+/** 数字：允许千分位、货币符号、正负号、百分号（按百分比算）、全角数字。 */
+function parseNumber(s) {
+  let x = s.replace(/[０-９．－＋，％]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\s+/g, '');
+  let pct = false;
+  if (x.endsWith('%')) { pct = true; x = x.slice(0, -1); }
+  x = x.replace(/^([+-]?)[¥$€£￥]/, '$1').replace(/^[¥$€£￥]/, '');
+  if (!/^[+-]?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$|^[+-]?\.\d+$/.test(x)) return null;
+  const n = parseFloat(x.replace(/,/g, ''));
+  if (!isFinite(n)) return null;
+  return { n: pct ? n / 100 : n, pct };
+}
+
+/** 日期：2024-03-05、2024/3/5、2024.3.5、2024年3月5日（可带时间 HH:MM）。 */
+function parseDate(s) {
+  const m = /^(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/.exec(s.trim());
+  if (!m) return null;
+  const d = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+  return isNaN(d) ? null : d;
+}
+
+let collator = null;
+function textCompare(a, b) {
+  if (!collator) {
+    try { collator = new Intl.Collator(['zh-Hans-CN-u-co-pinyin', 'en'], { numeric: true, sensitivity: 'base' }); }
+    catch (e) { collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }); }
+  }
+  return collator.compare(a, b);
+}
+
+/** 排序键：空格子永远排最后；数字 < 日期 < 文字（同类之间才比较大小）。 */
+function sortKey(raw) {
+  const s = cellText(raw);
+  if (!s) return { k: 3 };
+  const n = parseNumber(s);
+  if (n) return { k: 0, v: n.n };
+  const d = parseDate(s);
+  if (d != null) return { k: 1, v: d };
+  return { k: 2, v: s };
+}
+
+function compareKeys(a, b, dir) {
+  if (a.k === 3 || b.k === 3) return (a.k === 3 ? 1 : 0) - (b.k === 3 ? 1 : 0);
+  let c = a.k - b.k;
+  if (!c) c = a.k === 2 ? textCompare(a.v, b.v) : (a.v < b.v ? -1 : a.v > b.v ? 1 : 0);
+  return dir === 'desc' ? -c : c;
+}
+
+/** 按第 col 列排序（只排数据行，标题行不动）。返回的 transform 会把新顺序写进 order（新位置 → 原数据行号）。 */
+function sortTransform(col, dir, order) {
+  return (body, tb) => {
+    const grid = gridFromBody(body, tb);
+    const rows = grid.slice(1).map((r, k) => ({ r, k, key: sortKey(r[col]) }));
+    rows.sort((x, y) => compareKeys(x.key, y.key, dir) || x.k - y.k);
+    if (order) rows.forEach((x, n) => { order[n] = x.k; });
+    return bodyFromGrid([grid[0]].concat(rows.map((x) => x.r)), body[1]);
+  };
+}
+
+function hasVerticalMerge(tb) {
+  return mergeModel(rawGrid(tb)).regions.some((g) => g.r1 > g.r0);
+}
+
+/**
+ * 在数据行后面插入若干行（after 是表格坐标：0 = 标题行之后）。
+ * 插入点落在跨行合并区域中间时，往下挪到区域结束，避免把合并拆开。
+ * newRows：要插入的行（文字数组）；返回的 transform 把实际插入位置写进 info.at（表格坐标）。
+ */
+function insertRowsTransform(after, newRows, info) {
+  return (body, tb) => {
+    const grid = gridFromBody(body, tb);
+    let at = Math.max(0, Math.min(after, grid.length - 1));
+    while (at + 1 < grid.length && grid[at + 1].some((v) => v.trim() === MERGE_UP)) at++;
+    const add = newRows.map((r) => {
+      const x = r.slice(0, tb.cols);
+      while (x.length < tb.cols) x.push('');
+      return x;
+    });
+    // 复制过来的行如果以 ^ 开头，会并进上面的行：改成空格子
+    if (add.length) add[0] = add[0].map((v) => (v.trim() === MERGE_UP ? '' : v));
+    if (info) info.at = at;
+    grid.splice(at + 1, 0, ...add);
+    return bodyFromGrid(grid, body[1]);
+  };
+}
+
+/** 斜线表头：「左下 / 右上」，用 / 或 \ 分隔（也认全角）。 */
+function diagParts(raw) {
+  const s = cellText(raw);
+  const m = /^(.*?)\s*[/\\／＼]\s*(.*)$/.exec(s);
+  if (!m) return { a: '', b: s };
+  return { a: m[1], b: m[2] };
+}
+
+/** 选中格子的统计：计数（非空格子）、数字的求和 / 平均 / 最小 / 最大。 */
+function statsOf(texts) {
+  let count = 0, nums = 0, sum = 0, min = Infinity, max = -Infinity, pct = 0;
+  for (const raw of texts) {
+    const s = (raw || '').replace(/\s+/g, ' ').trim();
+    if (!s) continue;
+    count++;
+    const n = parseNumber(s);
+    if (!n) continue;
+    nums++; sum += n.n; min = Math.min(min, n.n); max = Math.max(max, n.n);
+    if (n.pct) pct++;
+  }
+  return { count, nums, sum, avg: nums ? sum / nums : 0, min, max, pct: nums > 0 && pct === nums };
+}
+
+function fmtNum(n, pct) {
+  const v = pct ? n * 100 : n;
+  const r = Math.abs(v) >= 1e15 ? v.toExponential(4) : (Math.round(v * 1e6) / 1e6).toLocaleString(undefined, { maximumFractionDigits: 6 });
+  return pct ? r + '%' : r;
+}
+
+/**
+ * 表格内容改写（合并、排序、插行…）之后，把这张表的设置搬到新表格上：
+ * 行级 / 单元格级记录按 map（新行号 → 旧行号，表格坐标，-1 表示新插入的空行）对应，列按位置对应。
+ * 复制出来的行会带上原行的颜色和对齐（像 Excel 复制行连格式一起复制）。
+ */
+function migrateEntry(e, oldT, newT, map) {
+  const oldKeys = tableRowKeys(oldT);
+  const newKeys = tableRowKeys(newT);
+  const oldC = colKeys(oldT);
+  const newC = colKeys(newT);
+  const oldRow = (x) => {
+    let oi = oldKeys.indexOf(x.k);
+    if (oi === -1 && x.i != null && x.i < oldKeys.length) oi = x.i;
+    return oi;
+  };
+  const oldCol = (x) => {
+    let cj = oldC.indexOf(x.c);
+    if (cj === -1 && x.ci != null && x.ci < oldC.length) cj = x.ci;
+    return cj;
+  };
+  const rows = (list, cells) => {
+    if (!Array.isArray(list)) return list;
+    const out = [];
+    for (const x of list) {
+      const oi = oldRow(x);
+      if (oi < 0) continue;
+      const cj = cells ? oldCol(x) : 0;
+      if (cells && (cj < 0 || cj >= newC.length)) continue;
+      map.forEach((o, n) => {
+        if (o !== oi || newKeys[n] == null) return;
+        const y = Object.assign({}, x, { k: newKeys[n], i: n });
+        if (cells) Object.assign(y, { c: newC[cj], ci: cj });
+        out.push(y);
+      });
+    }
+    return out.length ? out : undefined;
+  };
+  const cols = (obj) => {
+    if (!obj) return obj;
+    const out = {};
+    oldC.forEach((k, j) => { if (k in obj && newC[j] != null) out[newC[j]] = obj[k]; });
+    return Object.keys(out).length ? out : undefined;
+  };
+  const set = (k, v) => { if (v === undefined) delete e[k]; else e[k] = v; };
+  set('rowColors', rows(e.rowColors, false));
+  set('rowAlign', rows(e.rowAlign, false));
+  set('cellColors', rows(e.cellColors, true));
+  set('cellAlign', rows(e.cellAlign, true));
+  set('colColors', cols(e.colColors));
+  set('colAlign', cols(e.colAlign));
+  set('colWrap', cols(e.colWrap));
+  Object.assign(e, { names: newT.names.slice(), sig: newT.sig, occ: newT.occ, dups: newT.dups, ord: newT.ord });
+  if (e.widths) while (e.names.length < e.widths.length) e.names.push('');
+  return e;
+}
+
+function identityRows(tb) { return [0].concat(tb.rows.map((_, k) => k + 1)); }
+
+/** 插行后的行对应：after 之前不变，接着是新行（srcs：来源行号或 -1），后面的行顺延。 */
+function insertRowMap(oldLen, at, srcs) {
+  const out = [];
+  for (let n = 0; n <= at; n++) out.push(n);
+  for (const s of srcs) out.push(s);
+  for (let n = at + 1; n < oldLen; n++) out.push(n);
+  return out;
+}
+
+/** 光标所在的格子：表格坐标（行 0 = 标题行）。分隔行返回 null。 */
+function cellIndexAt(line, ch) {
+  const m = QUOTE_RE.exec(line);
+  let k = m ? m[0].length : 0;
+  while (k < line.length && /\s/.test(line[k])) k++;
+  const lead = line[k] === '|';
+  let n = 0;
+  for (let p = k; p < Math.min(ch, line.length); p++) {
+    if (line[p] === '\\' && line[p + 1] === '|') { p++; continue; }
+    if (line[p] === '|') n++;
+  }
+  return Math.max(0, lead ? n - 1 : n);
+}
+
+/** 第 j 个格子内容开始的位置（跳过前面的空格）。 */
+function cellStartCh(line, j) {
+  const m = QUOTE_RE.exec(line);
+  let k = m ? m[0].length : 0;
+  while (k < line.length && /\s/.test(line[k])) k++;
+  let need = line[k] === '|' ? j + 1 : j;
+  let p = k;
+  while (need > 0 && p < line.length) {
+    if (line[p] === '\\' && line[p + 1] === '|') { p += 2; continue; }
+    if (line[p] === '|') need--;
+    p++;
+  }
+  while (p < line.length && line[p] === ' ') p++;
+  return p;
+}
+
 function mapWidths(oldNames, oldWidths, newNames) {
   const used = new Array(oldNames.length).fill(false);
   const out = new Array(newNames.length).fill(null);
@@ -1615,7 +2405,7 @@ function isEmptyEntry(e) {
   const has = (o) => !!(o && (Array.isArray(o) ? o.length : Object.keys(o).length));
   return !(e.widths && e.widths.some((w) => w != null))
     && e.headerRow == null && e.headerCol == null && !e.density && !e.style && !e.place
-    && !e.freezeRow && !e.freezeCol
+    && !e.freezeRow && !e.freezeCol && !e.diag
     && !has(e.rowAlign) && !has(e.rowColors) && !has(e.colWrap) && !has(e.colColors)
     && !has(e.colAlign) && !has(e.cellAlign) && !has(e.cellColors)
     && !e.touched;
@@ -1721,6 +2511,17 @@ class TableStore {
   count() {
     return Object.values(this.map).reduce((a, l) => a + l.length, 0);
   }
+}
+
+/** 选第一个 Obsidian 有的图标（不同版本自带的 Lucide 图标不一样）。 */
+function pickIcon(names) {
+  try {
+    const ids = typeof obsidian.getIconIds === 'function' ? obsidian.getIconIds() : null;
+    if (ids && ids.length) {
+      for (const n of names) if (ids.indexOf(n) !== -1 || ids.indexOf('lucide-' + n) !== -1) return n;
+    }
+  } catch (e) { /* ignore */ }
+  return names[names.length - 1];
 }
 
 /** 菜单项打勾（兼容没有 setChecked 的旧版本）。 */
@@ -1868,6 +2669,9 @@ class TableStudioPlugin extends Plugin {
     this.currentCell = null;
     this.cellState = new WeakMap();
     this.tableState = new WeakMap();
+    this.mergeModels = new WeakMap();
+    this.diagState = new WeakMap();
+    this.xh = null;
     this.tableWatch = new Map();
     this.placeFrames = new WeakMap();
     this.decorateRate = new WeakMap();
@@ -1991,6 +2795,8 @@ class TableStudioPlugin extends Plugin {
       this.hideColorPop();
     }, cap);
     this.registerDomEvent(win, 'keyup', () => this.scheduleSelCheck(), cap);
+    this.registerDomEvent(win, 'keydown', (e) => this.onNavKey(e), cap);
+    this.registerDomEvent(doc, 'pointerleave', () => this.clearCrosshair(), { passive: true });
     this.registerDomEvent(doc, 'scroll', () => {
       if (!this.drag) this.hideHover();
       if (this.btnTable) this.positionBtn();
@@ -2045,6 +2851,9 @@ class TableStudioPlugin extends Plugin {
     const tbls = el.querySelectorAll('table');
     if (!tbls.length) return;
     const info = ctx.getSectionInfo(el);
+    // 导出 PDF：Obsidian 在一个还没放进页面的容器里渲染整篇笔记，getSectionInfo 总是 null，
+    // 等所有后处理器返回的 Promise 完成后就打印。所以这里要当场把样式加好，并返回 Promise 让它等。
+    if (!info && !el.isConnected) return this.decorateOffscreen(tbls, ctx);
     let inSection = [];
     if (info) {
       inSection = getTables(info.text).filter((x) => x.start >= info.lineStart && x.start <= info.lineEnd);
@@ -2057,6 +2866,35 @@ class TableStudioPlugin extends Plugin {
         : { path: ctx.sourcePath, text: null, line: -1 });
       this.queue(tb);
     });
+  }
+
+  /** 给不在页面上的表格（PDF 导出）直接应用设置：读笔记原文，按表头匹配到对应表格。 */
+  async decorateOffscreen(tbls, ctx) {
+    if (!this.settings.enableReading) return;
+    const list = Array.from(tbls).filter((tb) => !isForeignTable(tb) && tb.rows[0]);
+    if (!list.length) return;
+    const f = this.app.vault.getAbstractFileByPath(ctx.sourcePath);
+    if (!(f instanceof TFile)) return;
+    let text;
+    try { text = await this.app.vault.cachedRead(f); } catch (e) { return; }
+    const tables = parseTables(text);
+    const used = new Set();
+    for (const tb of list) {
+      try {
+        const loose = Array.from(tb.rows[0].cells).map((c) => looseText(c.textContent || '')).join('|');
+        // 表头相同的表格按出现顺序依次对应
+        const t = tables.find((x) => x.loose === loose && !used.has(x)) || null;
+        if (t) used.add(t);
+        const r = t ? { path: ctx.sourcePath, t, tables } : null;
+        const entry = r ? this.store.find(r.path, r.t, r.tables) : null;
+        this.ppInfo.set(tb, { path: ctx.sourcePath, text, line: t ? t.start : -1 });
+        this.decorate(tb, entry, r);
+        this.unwatchTable(tb); // 导出用的副本用完就丢，不需要持续监视
+        if (r) tb.dataset.ttState = 'ok';
+      } catch (e) {
+        console.warn('[table-studio] could not style a table for export', e);
+      }
+    }
   }
 
   onMutations(recs) {
@@ -2125,9 +2963,13 @@ class TableStudioPlugin extends Plugin {
     if (!classes) return false;
     for (const c of classes) if (!table.classList.contains(c)) return false;
     if (table.classList.contains('tt-sized')) {
-      const row = table.rows[0];
+      const row = this.widthRowOf(table);
       if (row) for (const c of Array.from(row.cells)) if (!c.style.width) return false;
     }
+    const d = this.diagState.get(table) || null;
+    const c00 = table.rows[0] && table.rows[0].cells[0];
+    if (c00 && (c00.getAttribute('data-tt-diag') || null) !== (d ? '1' : null)) return false;
+    if (d && c00 && (c00.getAttribute('data-tt-da') !== d.a || c00.getAttribute('data-tt-db') !== d.b)) return false;
     for (const tr of Array.from(table.rows)) {
       if (!this.cellState.get(tr)) return false;
       for (const c of Array.from(tr.cells)) {
@@ -2136,6 +2978,12 @@ class TableStudioPlugin extends Plugin {
         if ((c.getAttribute('data-tt-bg') || null) !== st.bg) return false;
         if (isHex(st.bg) && c.style.getPropertyValue('--tt-cell-bg') !== st.bg) return false;
         if ((c.getAttribute('data-tt-align') || null) !== st.align) return false;
+        if ((c.getAttribute('data-tt-span') || null) !== (st.span || null)) return false;
+        if ((c.getAttribute('data-tt-mh') || null) !== (st.mh || null)) return false;
+        if (st.span) {
+          const [rs, cs] = st.span.split('x').map(Number);
+          if (c.rowSpan !== rs || c.colSpan !== cs) return false;
+        }
       }
     }
     return true;
@@ -2192,6 +3040,10 @@ class TableStudioPlugin extends Plugin {
     cl.toggle('tt-frz-row', !!(entry && entry.freezeRow));
     cl.toggle('tt-frz-col', !!(entry && entry.freezeCol));
 
+    // 合并单元格要在设置列宽之前（列宽要选一行没有合并的行来设）
+    const model = r ? mergeModel(rawGrid(r.t)) : null;
+    this.applyMerges(table, model);
+
     const ws = entry && r ? this.store.widthsFor(entry, r.t) : null;
     if (ws) this.applyWidths(table, ws);
     else if (cl.contains('tt-sized')) this.clearWidths(table);
@@ -2241,11 +3093,13 @@ class TableStudioPlugin extends Plugin {
         let a = entry ? latestValue([colRec('colAlign', j), rowAlign, cellRecordFor(e.cellAlign, keys, ckeys, i, j)]) : null;
         if (ALIGNS.indexOf(a) === -1) a = null;
         setAttr(cell, 'data-tt-align', a);
-        this.cellState.set(cell, { bg, align: a });
+        this.cellState.set(cell, { bg, align: a, span: cell.getAttribute('data-tt-span'), mh: cell.getAttribute('data-tt-mh') });
       });
       this.cellState.set(tr, true);
     });
     cl.toggle('tt-has-color', hasColor);
+    this.applyDiag(table, entry && entry.diag && r ? diagParts(r.t.header[0] || '') : null);
+    this.syncWrap(table);
     this.tableState.set(table, Array.from(cl).filter((c) => c.startsWith('tt-')));
     this.watchTable(table);
     this.schedulePlace(table, place);
@@ -2256,7 +3110,7 @@ class TableStudioPlugin extends Plugin {
     if (this.tableWatch.has(table)) return;
     const win = table.ownerDocument.defaultView || window;
     const mo = new win.MutationObserver(() => this.queue(table));
-    mo.observe(table, { attributes: true, subtree: true, attributeFilter: ['class', 'style', 'data-tt-bg', 'data-tt-align'] });
+    mo.observe(table, { attributes: true, subtree: true, attributeFilter: ['class', 'style', 'data-tt-bg', 'data-tt-align', 'colspan', 'rowspan', 'data-tt-mh', 'data-tt-span', 'data-tt-diag'] });
     this.tableWatch.set(table, mo);
   }
 
@@ -2381,14 +3235,43 @@ class TableStudioPlugin extends Plugin {
   }
 
   measure(table) {
-    const row = table.rows[0];
+    const row = this.widthRowOf(table);
     if (!row) return [];
-    return Array.from(row.cells).map((c) => Math.round(c.getBoundingClientRect().width));
+    const cells = Array.from(row.cells);
+    const out = cells.map((c) => Math.round(c.getBoundingClientRect().width));
+    // 没有不含合并的行时：合并格子的宽度平分给它跨过的列
+    cells.forEach((c, j) => {
+      if (c.hasAttribute('data-tt-mh')) out[j] = null;
+      else if (c.colSpan > 1) { const w = Math.round(out[j] / c.colSpan); for (let k = 0; k < c.colSpan; k++) out[j + k] = w; }
+    });
+    return out.map((w) => (w == null ? this.settings.defaultWidth : w));
+  }
+
+  /**
+   * 设列宽用的行：浏览器的固定列宽只看第一行，第一行没有合并就用它；
+   * 第一行有合并时改用第一行没有合并的行，并让表格按内容排版（每列的最小 / 最大宽度锁死，效果一样）。
+   */
+  widthRowOf(table) {
+    const rows = Array.from(table.rows);
+    if (!rows.length) return null;
+    const clean = (row) => Array.from(row.cells).every((c) => !c.hasAttribute('data-tt-mh') && !c.hasAttribute('data-tt-span'));
+    if (clean(rows[0])) return rows[0];
+    const n = Math.max(...rows.map((x) => x.cells.length));
+    return rows.find((x) => x.cells.length === n && clean(x)) || rows[0];
   }
 
   applyWidths(table, widths) {
-    const row = table.rows[0];
+    const row = this.widthRowOf(table);
     if (!row) return;
+    // 别的行上次设过的宽度清掉（合并改变后设宽度的行可能换了）
+    for (const tr of Array.from(table.rows)) {
+      if (tr === row) continue;
+      for (const c of Array.from(tr.cells)) {
+        if (!c.style.width) continue;
+        ['width', 'min-width', 'max-width', '--tt-pct'].forEach((p) => c.style.removeProperty(p));
+      }
+    }
+    table.classList.toggle('tt-layout-auto', row !== table.rows[0]);
     const cells = row.cells;
     let total = 0;
     for (let i = 0; i < cells.length; i++) {
@@ -2399,22 +3282,79 @@ class TableStudioPlugin extends Plugin {
       if (st.width !== px) { st.width = px; st.minWidth = px; st.maxWidth = px; }
       total += w;
     }
+    // 打印时如果比纸宽，按这些比例缩到纸张宽度（见 styles 里的 @media print）
+    for (let i = 0; i < cells.length; i++) {
+      const w = Math.max(16, Math.round(widths[i] == null ? this.settings.defaultWidth : widths[i]));
+      const pct = (w / total * 100).toFixed(4) + '%';
+      if (cells[i].style.getPropertyValue('--tt-pct') !== pct) cells[i].style.setProperty('--tt-pct', pct);
+    }
+    if (table.style.getPropertyValue('--tt-total') !== total + 'px') table.style.setProperty('--tt-total', total + 'px');
     table.classList.add('tt-sized');
     table.style.width = total + 'px';
     table.style.minWidth = total + 'px';
+    this.syncWrap(table);
+  }
+
+  /**
+   * 阅读视图里表格外面那层 .el-table 的样式（横向滚动、冻结滚动框、宽松行距的上下间距）
+   * 由这里加的 class 控制，代替 CSS 的 :has()。
+   */
+  syncWrap(table) {
+    const w = table.parentElement;
+    if (!w || !w.classList || !w.classList.contains('el-table')) return;
+    const cl = table.classList;
+    w.classList.toggle('tt-wrap-sized', cl.contains('tt-sized'));
+    w.classList.toggle('tt-wrap-frz', cl.contains('tt-frz-row') || cl.contains('tt-frz-col'));
+    w.classList.toggle('tt-wrap-roomy', cl.contains('tt-adjusted') && (cl.contains('tt-d-c') || cl.contains('tt-d-s')));
   }
 
   clearWidths(table) {
-    table.classList.remove('tt-sized');
-    ['width', 'min-width'].forEach((p) => table.style.removeProperty(p));
-    const row = table.rows[0];
-    if (row) {
-      for (const c of Array.from(row.cells)) {
+    table.classList.remove('tt-sized', 'tt-layout-auto');
+    this.syncWrap(table);
+    ['width', 'min-width', '--tt-total'].forEach((p) => table.style.removeProperty(p));
+    for (const tr of Array.from(table.rows)) {
+      for (const c of Array.from(tr.cells)) {
+        if (!c.style.width && !c.style.getPropertyValue('--tt-pct')) continue;
         c.style.removeProperty('width');
         c.style.removeProperty('min-width');
         c.style.removeProperty('max-width');
+        c.style.removeProperty('--tt-pct');
       }
     }
+  }
+
+  /** 合并单元格：左上角的格子设 rowspan / colspan，被盖住的格子隐藏（文字不动，仍兼容 Obsidian 的编辑）。 */
+  applyMerges(table, model) {
+    this.mergeModels.set(table, model && model.regions.length ? model : null);
+    Array.from(table.rows).forEach((tr, i) => {
+      Array.from(tr.cells).forEach((cell, j) => {
+        const m = model ? model.at(i, j) : null;
+        const span = m && m.owner ? (m.reg.r1 - m.reg.r0 + 1) + 'x' + (m.reg.c1 - m.reg.c0 + 1) : null;
+        if (span) {
+          const rs = m.reg.r1 - m.reg.r0 + 1;
+          const cs = m.reg.c1 - m.reg.c0 + 1;
+          if (cell.rowSpan !== rs) cell.rowSpan = rs;
+          if (cell.colSpan !== cs) cell.colSpan = cs;
+          setAttr(cell, 'data-tt-span', span);
+        } else if (cell.hasAttribute('data-tt-span')) {
+          cell.removeAttribute('rowspan');
+          cell.removeAttribute('colspan');
+          cell.removeAttribute('data-tt-span');
+        }
+        setAttr(cell, 'data-tt-mh', m && m.covered ? '1' : null);
+      });
+    });
+    table.classList.toggle('tt-merged', !!(model && model.regions.length));
+  }
+
+  /** 斜线表头：左上角格子画斜线，左下 / 右上各显示一段标题（编辑时恢复原文）。 */
+  applyDiag(table, d) {
+    const c = table.rows[0] && table.rows[0].cells[0];
+    this.diagState.set(table, d);
+    if (!c) return;
+    setAttr(c, 'data-tt-diag', d ? '1' : null);
+    setAttr(c, 'data-tt-da', d ? d.a : null);
+    setAttr(c, 'data-tt-db', d ? d.b : null);
   }
 
   clearTable(table) {
@@ -2422,9 +3362,12 @@ class TableStudioPlugin extends Plugin {
     this.fixPlace(table, 'auto');
     this.tableState.delete(table);
     this.clearWidths(table);
+    this.applyMerges(table, null);
+    this.applyDiag(table, null);
     table.classList.remove('tt-managed', 'tt-hrow', 'tt-hcol', 'tt-adjusted', 'tt-va-middle', 'tt-va-top',
-      'tt-frz-row', 'tt-frz-col', 'tt-has-color',
+      'tt-frz-row', 'tt-frz-col', 'tt-has-color', 'tt-merged',
       ...DENSITIES.map((d) => 'tt-d-' + d), ...STYLES.map((x) => 'tt-st-' + x), ...PLACES.map((x) => 'tt-place-' + x));
+    this.syncWrap(table);
     table.removeAttribute('data-tt-nw');
     for (const c of COLORS) table.removeAttribute('data-tt-c-' + c);
     for (const tr of Array.from(table.rows)) {
@@ -2451,7 +3394,7 @@ class TableStudioPlugin extends Plugin {
     let max = 0;
     for (const row of Array.from(table.rows)) {
       const cell = row.cells[col];
-      if (!cell) continue;
+      if (!cell || cell.hasAttribute('data-tt-mh') || cell.colSpan > 1) continue;
       const cs = win.getComputedStyle(cell);
       const wrap = doc.createElement('div');
       wrap.style.font = cs.font;
@@ -2483,20 +3426,22 @@ class TableStudioPlugin extends Plugin {
       table = wrap && wrap.querySelector('table');
     }
     if (!table || !this.contextOf(table)) return null;
-    const row = table.rows[0];
+    const row = this.widthRowOf(table);
     if (!row) return null;
     const tr = table.getBoundingClientRect();
     if (e.clientY < tr.top - 2 || e.clientY > tr.bottom + 2) return null;
     const cells = row.cells;
     for (let i = 0; i < cells.length; i++) {
+      if (cells[i].hasAttribute('data-tt-mh')) continue;
       const r = cells[i].getBoundingClientRect();
-      if (Math.abs(e.clientX - r.right) <= HIT_ZONE) return { table, col: i, x: r.right };
+      if (Math.abs(e.clientX - r.right) <= HIT_ZONE) return { table, col: i + Math.max(1, cells[i].colSpan) - 1, x: r.right };
     }
     return null;
   }
 
   onPointerMove(e) {
     if (this.drag) { this.onDragMove(e); return; }
+    if (this.settings.crosshair || this.xh) this.updateCrosshair(e);
     if (e.pointerType === 'touch' || e.buttons) { this.hideHover(); return; }
     const hit = this.hitTest(e);
     if (!hit) this.hideHover();
@@ -2660,6 +3605,9 @@ class TableStudioPlugin extends Plugin {
         .onClick(() => this.setColField(table, 'colWrap', [col], !wraps)));
       menu.addItem((i) => i.setTitle(t('colorThisCol')).setIcon('palette')
         .onClick(() => setTimeout(() => this.openColorPop(table, { label: t('alignColN', { n: col + 1, name: this.shortName(table, col) }), kind: 'cols', idx: [col] }, pos), 0)));
+      menu.addSeparator();
+      menu.addItem((i) => i.setTitle(t('sortThisAsc')).setIcon('arrow-up-narrow-wide').onClick(() => this.sortTable(table, col, 'asc')));
+      menu.addItem((i) => i.setTitle(t('sortThisDesc')).setIcon('arrow-down-wide-narrow').onClick(() => this.sortTable(table, col, 'desc')));
     }
     menu.addSeparator();
     this.addWidthItems(menu, table);
@@ -2771,12 +3719,19 @@ class TableStudioPlugin extends Plugin {
     const hrow = !!this.effective(e, 'headerRow', s.headerRow);
     const hcol = !!this.effective(e, 'headerCol', s.headerColDefault);
     const pos = { x: Math.round(at.left), y: Math.round(at.bottom + 4) };
+    this.lastMenuPos = pos;
+    const diag = !!(e && e.diag);
 
     const menu = new Menu();
     menu.addItem((i) => checked(i.setTitle(t('headerRow')).setIcon('panel-top'), hrow)
       .onClick(() => this.patchTable(table, { headerRow: !hrow })));
     menu.addItem((i) => checked(i.setTitle(t('headerCol')).setIcon('panel-left'), hcol)
       .onClick(() => this.patchTable(table, { headerCol: !hcol })));
+    menu.addItem((i) => checked(i.setTitle(t('diagHeader')).setIcon('slash'), diag)
+      .onClick(() => {
+        this.patchTable(table, { diag: diag ? undefined : true, touched: true });
+        if (!diag && !/[/\\／＼]/.test(r.t.header[0] || '')) new Notice(t('diagHint'), 8000);
+      }));
     menu.addItem((i) => i.setTitle(t('styleMenu')).setIcon('paintbrush')
       .onClick(() => this.sub(() => this.styleMenu(table, e), pos)));
     menu.addItem((i) => i.setTitle(t('densitySub')).setIcon('rows')
@@ -2797,8 +3752,30 @@ class TableStudioPlugin extends Plugin {
       .onClick(() => setTimeout(() => this.colorTargets(table, pos), 0)));
     menu.addItem((i) => i.setTitle(t('wrapMenu')).setIcon('wrap-text')
       .onClick(() => this.sub(() => this.wrapMenu(table), pos)));
+    menu.addItem((i) => i.setTitle(t('sortMenu')).setIcon('arrow-up-down')
+      .onClick(() => this.sub(() => this.sortMenu(table, r), pos)));
     menu.addItem((i) => i.setTitle(t('transpose')).setIcon('repeat')
       .onClick(() => this.transposeTable(table)));
+    // 行：复制当前行 / 选中的行，在下方插入多行
+    const selRows = (() => {
+      const sel = this.selectedCells(table);
+      const m = sel.length >= 2 ? this.selectionMode(table, sel) : null;
+      return m && m.kind === 'rows' ? m.idx : null;
+    })();
+    const cc = this.currentCell && this.sameTable(this.currentCell, table) ? this.currentCell : null;
+    const rowsFor = selRows || (cc ? [cc.row] : []);
+    const dataRows = rowsFor.filter((x) => x >= 1);
+    menu.addItem((i) => {
+      i.setTitle(selRows ? t('dupRowsN', { n: dataRows.length }) : t('dupRow')).setIcon('copy-plus')
+        .onClick(() => this.duplicateRows(table, dataRows));
+      if (!dataRows.length && typeof i.setDisabled === 'function') i.setDisabled(true);
+    });
+    menu.addItem((i) => i.setTitle(t('insertRows')).setIcon('list-plus')
+      .onClick(() => this.sub(() => this.rowsMenu(table, rowsFor), pos)));
+    if (mergeModel(rawGrid(r.t)).regions.length) {
+      menu.addItem((i) => i.setTitle(t('unmergeAll')).setIcon('ungroup')
+        .onClick(() => this.unmergeCells(table, null)));
+    }
     menu.addItem((i) => i.setTitle(t('copyMenu')).setIcon('copy')
       .onClick(() => this.sub(() => this.copyMenu(table), pos)));
     menu.addSeparator();
@@ -3455,6 +4432,41 @@ class TableStudioPlugin extends Plugin {
         setTimeout(() => this.openColorPop(table, target, { x: Math.round(rc.left), y: Math.round(rc.bottom + 4) }), 0);
       });
     }
+    // 合并 / 取消合并
+    const plan = this.mergePlan(table, cells);
+    if (plan && (plan.canMerge || plan.reason)) {
+      const b = addBtn(pickIcon(['table-cells-merge', 'merge', 'combine']), plan.canMerge ? t('mergeCells') : plan.reason, (btn) => {
+        if (!plan.canMerge) return;
+        const rc = btn.getBoundingClientRect();
+        this.hideSelBar();
+        this.mergeCells(table, plan, null, { x: Math.round(rc.left), y: Math.round(rc.bottom + 4) });
+      });
+      b.classList.add('tt-sel-merge');
+      if (!plan.canMerge) { b.classList.add('is-disabled'); b.setAttribute('aria-disabled', 'true'); }
+    }
+    if (plan && plan.canUnmerge) {
+      addBtn(pickIcon(['table-cells-split', 'split', 'ungroup']), t('unmergeCells'), () => { this.hideSelBar(); this.unmergeCells(table, plan.rect); });
+    }
+    // 整行选中：复制这些行 / 在下方插入同样多的空行
+    if (m.kind === 'rows') {
+      const data = m.idx.filter((x) => x >= 1);
+      if (data.length) addBtn('copy-plus', t('dupRowsN', { n: data.length }), () => { this.hideSelBar(); this.duplicateRows(table, data); });
+      addBtn('list-plus', t('insertRowsN', { n: m.idx.length }), () => { this.hideSelBar(); this.insertRows(table, Math.max(...m.idx), m.idx.length); });
+    }
+    // 统计（可在设置里关闭）
+    if (this.settings.selStats) {
+      const texts = cells.filter((c) => !c.hasAttribute('data-tt-mh')).map((c) => c.textContent || '');
+      const st = statsOf(texts);
+      const box = doc.createElement('span');
+      box.className = 'tt-sel-stats';
+      const parts = [t('sCount') + ' ' + st.count];
+      if (st.nums) {
+        parts.push(t('sSum') + ' ' + fmtNum(st.sum, st.pct), t('sAvg') + ' ' + fmtNum(st.avg, st.pct),
+          t('sMin') + ' ' + fmtNum(st.min, st.pct), t('sMax') + ' ' + fmtNum(st.max, st.pct));
+      }
+      box.textContent = parts.join(' · ');
+      bar.appendChild(box);
+    }
 
     let top = Infinity; let bottom = -Infinity; let left = Infinity; let right = -Infinity;
     for (const c of cells) {
@@ -3528,14 +4540,15 @@ class TableStudioPlugin extends Plugin {
     const r = this.resolve(table);
     if (!r) { new Notice(t('unresolved')); return; }
     const grid = tableGrid(r.t);
+    const model = tableSpans(r.t);
     const aligns = r.t.aligns || [];
     const labels = { csv: 'CSV', tsv: 'TSV', html: 'HTML', latex: 'LaTeX' };
     let text = '';
     let html = null;
     if (fmt === 'csv') text = toCSV(grid);
     else if (fmt === 'tsv') text = toTSV(grid);
-    else if (fmt === 'latex') text = toLaTeX(grid, aligns);
-    else { html = toHTML(grid, aligns); text = html; }
+    else if (fmt === 'latex') text = toLaTeX(grid, aligns, model);
+    else { html = toHTML(grid, aligns, model); text = html; }
     const win = table.ownerDocument.defaultView || window;
     const nav = win.navigator;
     try {
@@ -3584,7 +4597,7 @@ class TableStudioPlugin extends Plugin {
     const e = this.store.find(r.path, r.t, r.tables);
     const carry = {};
     if (e) {
-      for (const k of ['density', 'headerRow', 'headerCol', 'style', 'place', 'freezeRow', 'freezeCol']) {
+      for (const k of ['density', 'headerRow', 'headerCol', 'style', 'place', 'freezeRow', 'freezeCol', 'diag']) {
         if (e[k] != null) carry[k] = e[k];
       }
       this.store.removeEntry(r.path, e);
@@ -3596,6 +4609,270 @@ class TableStudioPlugin extends Plugin {
     if (nt) this.store.patch(r.path, nt, tabs, Object.assign({ widths: null, touched: true }, carry));
     new Notice(t('transposed'));
     this.refreshAll();
+  }
+
+  /* ---------------- 改写行 / 格子内容：合并、排序、插入行 ---------------- */
+
+  async currentText(r) {
+    const view = this.editingViewFor(r.path);
+    if (view) return view.editor.getValue();
+    const f = this.app.vault.getAbstractFileByPath(r.path);
+    if (!(f instanceof TFile)) return null;
+    try { return await this.app.vault.cachedRead(f); } catch (e) { return null; }
+  }
+
+  /**
+   * 先算出改写后的表格，把这张表的设置迁移过去（行按 rowMap 对应，列按位置对应），再写进笔记。
+   * 这样内容变了以后颜色、对齐、列宽仍然跟着原来的行和列。rowMap(旧表, 新表) 返回「新行号 → 旧行号」。
+   */
+  async editRows(table, transform, rowMap) {
+    const r = this.resolve(table);
+    if (!r) { new Notice(t('unresolved')); return null; }
+    const text = await this.currentText(r);
+    const pre = text == null ? null : applyTableEdit(text, r.t, transform);
+    if (!pre) { new Notice(t('editFailed')); return null; }
+    if (pre.newText === text) return pre;
+    const tabs = parseTables(pre.newText);
+    const nt = tabs.find((x) => x.start === pre.start);
+    const e = this.store.find(r.path, pre.t, parseTables(text));
+    let backup = null;
+    if (e && nt) {
+      backup = JSON.parse(JSON.stringify(e));
+      migrateEntry(e, pre.t, nt, rowMap(pre.t, nt));
+      this.requestSave();
+    }
+    const res = await this.editTable(r, transform);
+    if (!res && e && backup) {
+      for (const k of Object.keys(e)) delete e[k];
+      Object.assign(e, backup);
+      this.requestSave();
+    }
+    this.refreshAll();
+    return res;
+  }
+
+  /** 选中的格子能不能合并 / 取消合并：返回 { rect, canMerge, reason, canUnmerge, hasOther }。 */
+  mergePlan(table, cells) {
+    const r = this.resolve(table);
+    if (!r || !cells.length) return null;
+    const grid = rawGrid(r.t);
+    const model = mergeModel(grid);
+    const sel = new Set();
+    let rect = null;
+    for (const c of cells) {
+      const i = c.parentElement.rowIndex;
+      const j = c.cellIndex;
+      if (i >= grid.length || j >= r.t.cols) continue;
+      sel.add(i + ',' + j);
+      const m = model.at(i, j);
+      const g = m ? m.reg : { r0: i, c0: j, r1: i, c1: j };
+      rect = rect ? { r0: Math.min(rect.r0, g.r0), c0: Math.min(rect.c0, g.c0), r1: Math.max(rect.r1, g.r1), c1: Math.max(rect.c1, g.c1) } : Object.assign({}, g);
+    }
+    if (!rect) return null;
+    rect = growRect(model, rect);
+    const touched = model.regions.filter((g) => !(g.r1 < rect.r0 || g.r0 > rect.r1 || g.c1 < rect.c0 || g.c0 > rect.c1));
+    const plan = { rect, canMerge: false, reason: null, canUnmerge: touched.length > 0, hasOther: false };
+    const single = touched.length === 1 && touched[0].r0 === rect.r0 && touched[0].c0 === rect.c0 && touched[0].r1 === rect.r1 && touched[0].c1 === rect.c1;
+    if (single) return plan; // 选中的就是一个已合并的格子
+    if (rect.r0 === rect.r1 && rect.c0 === rect.c1) return plan;
+    // 每个格子要么被选中，要么属于一个有格子被选中的合并区域：否则不是矩形
+    for (let i = rect.r0; i <= rect.r1; i++) {
+      for (let j = rect.c0; j <= rect.c1; j++) {
+        if (sel.has(i + ',' + j)) continue;
+        const m = model.at(i, j);
+        const g = m && m.reg;
+        let ok = false;
+        if (g) for (let a = g.r0; a <= g.r1 && !ok; a++) for (let b = g.c0; b <= g.c1 && !ok; b++) ok = sel.has(a + ',' + b);
+        if (!ok) { plan.reason = t('mergeNotRect'); return plan; }
+      }
+    }
+    if (rect.r0 === 0 && rect.r1 > 0) { plan.reason = t('mergeHeader'); return plan; }
+    plan.canMerge = true;
+    for (let i = rect.r0; i <= rect.r1; i++) {
+      for (let j = rect.c0; j <= rect.c1; j++) {
+        if (i === rect.r0 && j === rect.c0) continue;
+        const m = model.at(i, j);
+        if (m && m.covered) continue;
+        if ((grid[i][j] || '').trim()) plan.hasOther = true;
+      }
+    }
+    return plan;
+  }
+
+  async mergeCells(table, plan, mode, pos) {
+    if (!plan || !plan.canMerge) return;
+    if (plan.hasOther && !mode) {
+      const menu = new Menu();
+      menu.addItem((i) => { i.setTitle(t('mergeAsk')); if (typeof i.setDisabled === 'function') i.setDisabled(true); });
+      menu.addItem((i) => i.setTitle(t('mergeKeepFirst')).setIcon('square').onClick(() => this.mergeCells(table, plan, 'keep')));
+      menu.addItem((i) => i.setTitle(t('mergeJoin')).setIcon('text').onClick(() => this.mergeCells(table, plan, 'join')));
+      menu.showAtPosition(pos);
+      return;
+    }
+    const { rect } = plan;
+    const res = await this.editRows(table, mergeTransform(rect, mode || 'keep'), (o, n) => identityRows(n));
+    if (res) new Notice(t('merged', { n: (rect.r1 - rect.r0 + 1) * (rect.c1 - rect.c0 + 1) }));
+  }
+
+  async unmergeCells(table, rect) {
+    const res = await this.editRows(table, unmergeTransform(rect), (o, n) => identityRows(n));
+    if (res) new Notice(t('unmerged'));
+  }
+
+  async sortTable(table, col, dir) {
+    const r = this.resolve(table);
+    if (!r) { new Notice(t('unresolved')); return; }
+    if (hasVerticalMerge(r.t)) { new Notice(t('sortMerged')); return; }
+    if (r.t.rows.length < 2) return;
+    const order = [];
+    const res = await this.editRows(table, sortTransform(col, dir, order), () => [0].concat(order.map((k) => k + 1)));
+    if (res) new Notice(t(dir === 'desc' ? 'sortedDesc' : 'sortedAsc', { n: col + 1 }));
+  }
+
+  /** 复制若干数据行（表格坐标），插在最后一行下面；颜色、对齐一起复制。 */
+  async duplicateRows(table, rows) {
+    const r = this.resolve(table);
+    if (!r) { new Notice(t('unresolved')); return; }
+    const list = rows.filter((i) => i >= 1 && i <= r.t.rows.length).sort((a, b) => a - b);
+    if (!list.length) { new Notice(t('dupHeader')); return; }
+    const grid = rawGrid(r.t);
+    const info = {};
+    const res = await this.editRows(table, insertRowsTransform(list[list.length - 1], list.map((i) => grid[i]), info),
+      (o) => insertRowMap(o.rows.length + 1, info.at, list));
+    if (res) new Notice(t('dupDone', { n: list.length }));
+  }
+
+  /** 在 after 行（表格坐标，0 = 标题行）下面插入 n 个空行。 */
+  async insertRows(table, after, n) {
+    const r = this.resolve(table);
+    if (!r) { new Notice(t('unresolved')); return; }
+    const info = {};
+    const blank = [];
+    for (let k = 0; k < n; k++) blank.push(new Array(r.t.cols).fill(''));
+    const res = await this.editRows(table, insertRowsTransform(after, blank, info),
+      (o) => insertRowMap(o.rows.length + 1, info.at, blank.map(() => -1)));
+    if (res) new Notice(t('insertDone', { n }));
+  }
+
+  rowsMenu(table, rows) {
+    const menu = new Menu();
+    const after = rows.length ? Math.max(...rows) : (table.rows.length - 1);
+    for (const n of [1, 2, 3, 5, 10]) {
+      menu.addItem((i) => i.setTitle(t('nRows', { n })).onClick(() => this.insertRows(table, after, n)));
+    }
+    return menu;
+  }
+
+  sortMenu(table, r) {
+    const menu = new Menu();
+    const cc = this.currentCell;
+    const col = cc && this.sameTable(cc, table) ? cc.col : 0;
+    const name = this.shortName(table, col);
+    menu.addItem((i) => i.setTitle(t('sortAscCol', { n: col + 1, name })).setIcon('arrow-up-narrow-wide').onClick(() => this.sortTable(table, col, 'asc')));
+    menu.addItem((i) => i.setTitle(t('sortDescCol', { n: col + 1, name })).setIcon('arrow-down-wide-narrow').onClick(() => this.sortTable(table, col, 'desc')));
+    if (r && r.t.cols > 1) {
+      menu.addSeparator();
+      for (let j = 0; j < r.t.cols; j++) {
+        if (j === col) continue;
+        menu.addItem((i) => i.setTitle(t('sortByCol', { n: j + 1, name: this.shortName(table, j) }))
+          .onClick(() => this.sub(() => {
+            const m = new Menu();
+            m.addItem((x) => x.setTitle(t('sortAsc')).setIcon('arrow-up-narrow-wide').onClick(() => this.sortTable(table, j, 'asc')));
+            m.addItem((x) => x.setTitle(t('sortDesc')).setIcon('arrow-down-wide-narrow').onClick(() => this.sortTable(table, j, 'desc')));
+            return m;
+          }, this.lastMenuPos)));
+      }
+    }
+    return menu;
+  }
+
+  /* ---------------- 悬停十字高亮 ---------------- */
+
+  updateCrosshair(e) {
+    const tgt = e.target;
+    const cell = tgt && tgt.nodeType === 1 && tgt.closest ? tgt.closest('td, th') : null;
+    const table = cell && cell.closest('table');
+    if (!this.settings.crosshair || !table || !table.classList.contains('tt-managed') || !this.contextOf(table) || e.buttons) {
+      this.clearCrosshair();
+      return;
+    }
+    if (this.xh && this.xh.cell === cell) return;
+    if (this.xh && this.xh.table !== table) this.clearCrosshair();
+    const model = this.mergeModels.get(table);
+    const box = (c) => {
+      const i = c.parentElement.rowIndex;
+      const j = c.cellIndex;
+      const m = model ? model.at(i, j) : null;
+      return m ? m.reg : { r0: i, c0: j, r1: i, c1: j };
+    };
+    const h = box(cell);
+    for (const tr of Array.from(table.rows)) {
+      for (const c of Array.from(tr.cells)) {
+        if (c.hasAttribute('data-tt-mh')) { setAttr(c, 'data-tt-xh', null); continue; }
+        const p = box(c);
+        const inRow = p.r0 <= h.r1 && p.r1 >= h.r0;
+        const inCol = p.c0 <= h.c1 && p.c1 >= h.c0;
+        setAttr(c, 'data-tt-xh', c === cell ? '2' : (inRow || inCol) ? '1' : null);
+      }
+    }
+    this.xh = { table, cell };
+  }
+
+  clearCrosshair() {
+    if (!this.xh) return;
+    for (const c of Array.from(this.xh.table.querySelectorAll('[data-tt-xh]'))) c.removeAttribute('data-tt-xh');
+    this.xh = null;
+  }
+
+  /* ---------------- 实时预览：光标不进被合并盖住的格子 ---------------- */
+
+  onNavKey(e) {
+    if (['Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter'].indexOf(e.key) === -1) return;
+    const tgt = e.target;
+    if (!tgt || tgt.nodeType !== 1 || !tgt.closest || !tgt.closest('.markdown-source-view.is-live-preview')) return;
+    const view = this.app.workspace.getActiveViewOfType(MarkdownView);
+    if (!view || !view.editor) return;
+    const before = this.cursorCell(view);
+    if (!before) return;
+    const forward = (e.key === 'Tab' && !e.shiftKey) || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'Enter';
+    const vertical = e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter';
+    setTimeout(() => this.fixCursor(view, before, forward, vertical), 0);
+  }
+
+  cursorCell(view) {
+    try {
+      const ed = view.editor;
+      const cur = ed.getCursor();
+      const tb = findTableAtLine(getTables(ed.getValue()), cur.line);
+      if (!tb || cur.line === tb.start + 1) return null;
+      const i = cur.line === tb.start ? 0 : cur.line - tb.start - 1;
+      return { tb, i, j: Math.min(tb.cols - 1, cellIndexAt(ed.getLine(cur.line), cur.ch)) };
+    } catch (e) { return null; }
+  }
+
+  fixCursor(view, before, forward, vertical) {
+    const now = this.cursorCell(view);
+    if (!now) return;
+    const model = mergeModel(rawGrid(now.tb));
+    const m = model.at(now.i, now.j);
+    if (!m || !m.covered) return;
+    const g = m.reg;
+    const sameTable = before.tb.start === now.tb.start;
+    const fromInside = sameTable && before.i >= g.r0 && before.i <= g.r1 && before.j >= g.c0 && before.j <= g.c1;
+    let ti = g.r0;
+    let tj = g.c0;
+    if (forward && fromInside) {
+      // 从合并格子往前走：跳过整个合并区域
+      if (vertical) { ti = g.r1 + 1; tj = now.j; } else { ti = now.i; tj = g.c1 + 1; }
+      const nR = now.tb.rows.length + 1;
+      if (!vertical && tj >= now.tb.cols) { ti = now.i + 1; tj = 0; }
+      if (ti >= nR) { ti = g.r0; tj = g.c0; }
+      const m2 = model.at(ti, tj);
+      if (m2 && m2.covered) { ti = m2.reg.r0; tj = m2.reg.c0; }
+    }
+    const line = ti === 0 ? now.tb.start : now.tb.start + 1 + ti;
+    const ed = view.editor;
+    ed.setCursor({ line, ch: cellStartCh(ed.getLine(line), tj) });
   }
 
   /* ---------------- 命令 ---------------- */
@@ -3726,6 +5003,14 @@ class TableStudioSettingTab extends PluginSettingTab {
 
     new Setting(containerEl).setName(t('wrap')).setDesc(t('wrapDesc')).addToggle((x) =>
       x.setValue(s.wrap).onChange((v) => { s.wrap = v; save(); }));
+
+    new Setting(containerEl).setName(t('secInteract')).setHeading();
+
+    new Setting(containerEl).setName(t('selStatsSet')).setDesc(t('selStatsDesc')).addToggle((x) =>
+      x.setValue(s.selStats).onChange((v) => { s.selStats = v; save(); }));
+
+    new Setting(containerEl).setName(t('crosshairSet')).setDesc(t('crosshairDesc')).addToggle((x) =>
+      x.setValue(s.crosshair).onChange((v) => { s.crosshair = v; if (!v) p.clearCrosshair(); save(); }));
 
     new Setting(containerEl).setName(t('secWidth')).setHeading();
 

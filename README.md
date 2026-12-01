@@ -1,8 +1,8 @@
 # Table Studio
 
-Make Markdown tables feel like Notion tables: drag column borders to resize, highlight headers, pick from eight table styles, give rows more room, freeze the header row or first column, place the table left, center or right, color and align rows, columns or single cells (with an eyedropper that picks colors from anywhere on screen), transpose, and copy tables as CSV, TSV, HTML or LaTeX. Your notes stay plain Markdown.
+Make Markdown tables feel like Notion tables: drag column borders to resize, merge cells, sort by any column, highlight headers, pick from eight table styles, give rows more room, freeze the header row or first column, place the table left, center or right, color and align rows, columns or single cells (with an eyedropper that picks colors from anywhere on screen), add a diagonal header, duplicate or insert rows, transpose, and copy tables as CSV, TSV, HTML or LaTeX. Your notes stay plain Markdown.
 
-让 Markdown 表格拥有 Notion 表格般的体验：拖动列边框调整列宽、突出显示表头、8 种表格样式、更从容的行距、冻结表头行或第一列、表格靠左 / 居中 / 靠右、为行 / 列 / 单个格子设置颜色和对齐（吸管可从整个屏幕取色）、行列互换，以及将表格复制为 CSV、TSV、HTML 或 LaTeX。笔记仍保持纯 Markdown 格式。
+让 Markdown 表格拥有 Notion 表格般的体验：拖动列边框调整列宽、合并单元格、按列排序、突出显示表头、8 种表格样式、更从容的行距、冻结表头行或第一列、表格靠左 / 居中 / 靠右、为行 / 列 / 单个格子设置颜色和对齐（吸管可从整个屏幕取色）、斜线表头、复制和插入行、行列互换，以及将表格复制为 CSV、TSV、HTML 或 LaTeX。笔记仍保持纯 Markdown 格式。
 
 Available in English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français, Español, Português (Brasil) and Русский.
 
@@ -13,11 +13,12 @@ Available in English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch,
 ### Column width
 - **Drag to resize**: hover the right border of a column until a blue line appears, then drag. Only that column changes, like in Notion. Press Esc to cancel.
 - **Fit to content**: double-click a border. Shift + double-click fits every column.
-- **Border menu**: right-click a border to fit columns, toggle text wrapping or set a background color for that column, distribute widths evenly, or reset.
+- **Border menu**: right-click a border to fit columns, toggle text wrapping, set a background color for that column, sort by it, distribute widths evenly, or reset.
 
 ### Table menu (⋯)
 Hover a table and click the **⋯** button at its top-left corner:
 - **Highlight header row / first column**
+- **Diagonal header**: draws a diagonal line in the top-left cell. Write two labels there separated by `/` or `\`, for example `Item/Month`: the left one appears bottom-left, the right one top-right
 - **Style**: Default, Minimal (no vertical lines), Three-line (academic), Striped rows, Borderless, Outline, Top and bottom lines, or Left and right lines
 - **Spacing**: Obsidian default, Comfortable or Spacious
 - **Table position**: left, center or right (or follow the default in settings)
@@ -25,13 +26,37 @@ Hover a table and click the **⋯** button at its top-left corner:
 - **Align text**: the cell, row or column you last clicked, the selected cells, rows or columns, or the whole table
 - **Background color**: the same targets as alignment, with eight theme-aware colors, your recently used colors and an eyedropper
 - **Wrap text**: per column; columns that don't wrap are cut off with an ellipsis, and the full text floats over the table while you edit
+- **Sort**: by the column you last clicked or any other column, ascending or descending. Numbers sort by value (thousands separators, currency and percentages understood), dates by time, Chinese by pinyin; empty cells always go last
+- **Duplicate row / Insert rows below**: copy the current or selected rows (colors and alignment included), or insert 1–10 empty rows
 - **Transpose**: swap rows and columns
-- **Copy as**: CSV, TSV (paste into Excel), HTML (paste into Word) or LaTeX (booktabs, formulas kept)
+- **Copy as**: CSV, TSV (paste into Excel), HTML (paste into Word, merged cells kept) or LaTeX (booktabs, formulas kept, merged cells as `\multicolumn` / `\multirow`)
+- **Unmerge all cells** (when the table has merged cells)
 
 When colors or alignments overlap (for example a colored row crossing a colored column), the one you set last wins.
 
 ### Selection toolbar (Live Preview)
-Select cells, rows or columns with Obsidian's own table selection (drag across cells, or click a row or column drag handle). A small toolbar appears to align or color exactly the selected cells.
+Select cells, rows or columns with Obsidian's own table selection (drag across cells, or click a row or column drag handle). A small toolbar appears to:
+- align or color exactly the selected cells
+- **merge** the selected cells, or **unmerge** a merged cell
+- duplicate the selected rows or insert as many empty rows below
+- show the **count, sum, average, min and max** of the selected cells, like Excel's status bar (can be turned off in settings)
+
+### Merged cells
+Select a rectangular range in Live Preview and click **Merge cells**. If other cells in the range have content, you choose whether to keep only the top-left content or combine everything.
+
+Merges are written into the note with the same syntax as the Sheets Extended plugin: a cell containing only `<` merges with the cell to its left, and a cell containing only `^` merges with the cell above.
+
+```
+| Region | Jan | Feb |
+| ------ | --- | --- |
+| North  | 120 | <   |
+| ^      | 90  | 60  |
+```
+
+Merged cells work in Live Preview, Reading view and PDF export, can be colored and aligned like any other cell, and are kept when copying as HTML or LaTeX. In Live Preview, the cursor skips over the hidden cells when you move with Tab or the arrow keys. The header row can be merged horizontally but not with the rows below it.
+
+### Crosshair highlight
+Turn on **Crosshair highlight on hover** in settings to lightly highlight the row and column under the mouse, which makes large tables easier to read.
 
 ### Eyedropper
 Choose **Eyedropper** in the color menu. A Photoshop-style ring shows the color under the pointer (top half) next to the cell's current color (bottom half).
@@ -47,10 +72,10 @@ Spacing and vertical alignment apply only to tables you've adjusted with this pl
 
 | Change | Stored in |
 | --- | --- |
-| Column alignment, transpose | Your note (standard Markdown, for example `:---:`) |
+| Column alignment, transpose, sorting, merged cells, duplicated or inserted rows | Your note (standard Markdown, for example `:---:`; merges as `<` / `^`) |
 | Everything else: widths, styles, position, highlighting, spacing, freezing, colors, wrapping, row and cell alignment | The plugin's `data.json` (synced with your vault, notes untouched) |
 
-Markdown has no syntax for row or cell alignment or colors, so those are only visible while this plugin is enabled.
+Markdown has no syntax for row or cell alignment or colors, so those are only visible while this plugin is enabled. Without this plugin (or Sheets Extended), merged cells show their `<` and `^` markers.
 
 Settings follow a table when you edit cells, add or delete rows, rename headers, add, remove or reorder columns, or rename or move the note.
 
@@ -65,11 +90,16 @@ Settings follow a table when you edit cells, add or delete rows, rename headers,
 
 - Tables generated by code blocks (for example Dataview) aren't supported.
 - Transposing resets column widths, alignment, colors and wrapping.
+- Tables with cells merged across rows can't be sorted; unmerge them first.
+- Columns under a merged header cell share its width evenly when no row without merges exists.
+- When sorting, English text comes after Chinese.
 - Per-column text wrapping supports up to 32 columns.
 - Full-screen color picking is available on Windows and macOS only.
 - Translations other than English and Chinese were written without a native-speaker review. Corrections are welcome.
 
 ## Installation
+
+Requires Obsidian 1.8.7 or later.
 
 **From Community plugins:** Settings → Community plugins → Browse → search "Table Studio" → Install → Enable.
 
@@ -99,12 +129,13 @@ The plugin makes no network requests and collects no data. The eyedropper's scre
 
 ## 中文说明
 
-让 Obsidian 的 Markdown 表格用起来像 Notion：拖动调整列宽、标题高亮、8 种表格样式、更从容的行距、冻结标题行 / 首列、表格位置、行 / 列 / 单元格的背景色和对齐、全屏吸管取色、行列互换，以及复制为 CSV / TSV / HTML / LaTeX。笔记保持纯 Markdown。界面支持 10 种语言，默认跟随 Obsidian。
+让 Obsidian 的 Markdown 表格用起来像 Notion：拖动调整列宽、合并单元格、按列排序、标题高亮、8 种表格样式、更从容的行距、冻结标题行 / 首列、表格位置、行 / 列 / 单元格的背景色和对齐、全屏吸管取色、斜线表头、复制和插入行、行列互换，以及复制为 CSV / TSV / HTML / LaTeX。笔记保持纯 Markdown。界面支持 10 种语言，默认跟随 Obsidian。需要 Obsidian 1.8.7 或更新版本。
 
-**列宽**：鼠标移到列的右边框，出现蓝色竖线后拖动；双击边框适应内容；右键边框可以设置这一列的换行和背景色。
+**列宽**：鼠标移到列的右边框，出现蓝色竖线后拖动；双击边框适应内容；右键边框可以设置这一列的换行和背景色，或按这一列排序。
 
 **表格菜单（⋯）**：鼠标悬停在表格上，点左上角的 ⋯ 按钮：
 - 标题行 / 标题列高亮
+- 斜线表头：左上角格子画一条斜线。在格子里用 `/` 或 `\` 分隔两个标题，例如 `项目/月份`：左边的显示在左下，右边的显示在右上
 - 样式：默认 / 极简（无竖线）/ 三线表 / 斑马纹 / 无框 / 仅外框 / 仅上下线 / 仅左右线
 - 行距：Obsidian 默认 / 舒适 / 宽松
 - 表格位置：靠左 / 居中 / 靠右（或跟随设置里的默认值）
@@ -112,19 +143,30 @@ The plugin makes no network requests and collects no data. The eyedropper's scre
 - 文字对齐：最后点击的单元格、行或列，选中的单元格、行或列，或整个表格
 - 背景色：对象同上；8 种跟随主题的颜色、最近使用的颜色和吸管取色
 - 自动换行：按列设置；不换行的列显示省略号，编辑时完整内容浮在表格上方
+- 排序：按最后点击的列或任意一列升序 / 降序。数字按大小（认千分位、货币符号和百分号），日期按时间，中文按拼音，空格子始终排最后
+- 复制当前行 / 在下方插入行：复制当前行或选中的行（颜色和对齐一起复制），或一次插入 1～10 个空行
 - 行列互换（转置）
-- 复制为：CSV、TSV（可直接粘贴到 Excel）、HTML（可粘贴到 Word）、LaTeX（booktabs 三线表，保留公式）
+- 复制为：CSV、TSV（可直接粘贴到 Excel）、HTML（可粘贴到 Word，保留合并单元格）、LaTeX（booktabs 三线表，保留公式，合并单元格用 `\multicolumn` / `\multirow`）
+- 取消此表格的所有合并（表格里有合并单元格时显示）
 
 颜色或对齐有重叠时（比如染色的行和染色的列交叉），以最后设置的为准。
 
-**选中工具条（实时预览）**：拖选单元格，或选中整行、整列后，旁边出现对齐和背景色按钮，只作用于选中的格子。
+**选中工具条（实时预览）**：拖选单元格，或选中整行、整列后，旁边出现工具条：
+- 对齐和背景色，只作用于选中的格子
+- **合并单元格** / **取消合并**
+- 选中整行时：复制这些行，或在下方插入同样多的空行
+- 像 Excel 状态栏一样显示选中格子的**计数、求和、平均、最小、最大**（可在设置里关闭）
+
+**合并单元格**：在实时预览里选中一块矩形区域，点工具条上的「合并单元格」。如果其他格子里也有内容，可以选择只保留左上角内容，或者把内容合并到一起。合并信息用和 Sheets Extended 插件相同的写法存进笔记：格子里只写 `<` 表示和左边合并，只写 `^` 表示和上面合并。合并后的格子在实时预览、阅读视图和导出 PDF 中都会显示，可以照常染色和对齐；复制为 HTML / LaTeX 时也会保留。实时预览里用 Tab 或方向键移动时，光标会跳过被合并盖住的格子。标题行可以横向合并，但不能和下面的行合并；有跨行合并时不能排序。
+
+**悬停十字高亮**：在设置里开启后，鼠标所在的行和列会淡淡高亮，方便看大表格。
 
 **吸管取色**：在颜色菜单里选「吸管取色」，出现 Photoshop 风格的取色环：上半是鼠标下的颜色，下半是格子当前的颜色。单击或按 Enter 取色，Esc 或右键取消。
 - Windows 和 macOS：可以在整个屏幕上取色，包括其他软件、桌面和其他显示器。开始取色时插件会截取屏幕画面并全屏显示，取完立即删除。
 - macOS 第一次使用时，请在「系统设置 → 隐私与安全性 → 屏幕录制（或“屏幕与系统录音”）」中允许 Obsidian，然后重启 Obsidian；授权前会使用系统自带的取色器（同样可以全屏取色）。
 - 手机版和 Linux：只能取 Obsidian 窗口里的颜色。
 
-**保存位置**：列对齐和转置直接写进笔记（标准 Markdown）；其余设置（包括表格位置、单元格颜色和对齐）保存在插件的 `data.json` 里，不改笔记。
+**保存位置**：列对齐、转置、排序、合并单元格、复制和插入的行直接写进笔记（标准 Markdown，合并写成 `<` / `^`）；其余设置（包括表格位置、斜线表头、单元格颜色和对齐）保存在插件的 `data.json` 里，不改笔记。
 
 插件不联网，不收集任何数据。吸管的截图只在本机用来读取颜色，取色期间临时存放在系统临时文件夹，取色或取消后立即删除，不会上传或保留。
 

@@ -82,6 +82,17 @@
   cursor: pointer;
 }
 .tt-sel-bar .tt-sel-btn:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
+.tt-sel-bar .tt-sel-btn.is-disabled { opacity: 0.4; cursor: not-allowed; }
+.tt-sel-bar .tt-sel-btn.is-disabled:hover { background: transparent; color: var(--text-muted); }
+.tt-sel-bar .tt-sel-stats {
+  padding: 0 8px 0 10px;
+  margin-left: 4px;
+  border-left: 1px solid var(--background-modifier-border, currentColor);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  user-select: text;
+}
 .tt-sel-bar .tt-sel-btn svg { width: 15px; height: 15px; }
 
 body.tt-col-hover,
@@ -108,7 +119,8 @@ table.tt-sized .table-cell-wrapper {
   min-width: 0 !important;
   max-width: 100%;
 }
-.markdown-rendered .el-table:has(table.tt-sized) {
+/* .el-table 的 tt-wrap-* class 由插件根据里面的表格添加（不用父选择器，性能更好）；:not(table) 和重复的 class 只用来保持和原来相同的优先级 */
+.markdown-rendered .el-table.tt-wrap-sized:not(table) {
   overflow-x: auto;
 }
 
@@ -163,7 +175,7 @@ table.tt-frz-col > * > tr > :first-child {
 }
 table.tt-frz-row.tt-frz-col > thead > tr > th:first-child { z-index: 3; }
 /* 阅读视图：冻结后表格放进一个最高 70% 窗口高的滚动框，标题行 / 首列在框内固定 */
-.markdown-rendered .el-table:has(> table:is(.tt-frz-row, .tt-frz-col)) {
+.markdown-rendered .el-table.tt-wrap-frz:not(table) {
   overflow: auto;
   max-height: 70vh;
 }
@@ -254,8 +266,8 @@ table.tt-adjusted:is(.tt-d-c, .tt-d-s) > * > tr > :is(th, td) {
   padding: var(--tt-pad);
   line-height: var(--tt-lh);
 }
-/* 实时预览：内边距在 .table-cell-wrapper 上 */
-table.tt-adjusted:is(.tt-d-c, .tt-d-s) > * > tr > :is(th, td):has(> .table-cell-wrapper) {
+/* 实时预览：内边距在 .table-cell-wrapper 上（实时预览表格的每个格子都有这一层） */
+.cm-table-widget table.tt-adjusted:is(.tt-d-c, .tt-d-s) > * > tr > :is(th, td) {
   padding: 0;
 }
 table.tt-adjusted:is(.tt-d-c, .tt-d-s) .table-cell-wrapper {
@@ -271,7 +283,7 @@ table.tt-adjusted:is(.tt-d-c, .tt-d-s) .table-cell-wrapper :is(.cm-editor, .cm-s
 table.tt-adjusted:is(.tt-d-c, .tt-d-s) .table-cell-wrapper .cm-content {
   min-height: 0 !important;
 }
-.markdown-rendered .el-table:has(> table.tt-adjusted:is(.tt-d-c, .tt-d-s)) {
+.markdown-rendered .el-table.tt-wrap-roomy.tt-wrap-roomy:not(table) {
   margin-block: 1.25em;
 }
 
@@ -488,6 +500,114 @@ table:is(.tt-place-left, .tt-place-center, .tt-place-right):not(.tt-sized) { wid
   font-variant-numeric: tabular-nums;
 }
 .tt-ed-hint { color: var(--text-muted); font-size: 11px; }
+
+/* =========================================================
+   打印 / 导出 PDF
+   ========================================================= */
+@media print {
+  /* 冻结是屏幕上的滚动框，打印时完整展开，免得表格被截断 */
+  .markdown-rendered .el-table.tt-wrap-frz:not(table),
+  .markdown-rendered .el-table.tt-wrap-sized:not(table) {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  table:is(.tt-frz-row, .tt-frz-col) > * > tr > :is(th, td) {
+    position: static !important;
+  }
+  /* 背景色照常打印 */
+  table.tt-managed,
+  table.tt-managed > * > tr > :is(th, td) {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* 拖出来的列宽比纸宽时，按比例缩到纸张宽度；比纸窄时保持原样 */
+  table.tt-sized {
+    width: min(var(--tt-total, 100%), 100%) !important;
+    min-width: 0 !important;
+  }
+  table.tt-sized > * > tr > :is(th, td)[style*="--tt-pct"] {
+    width: var(--tt-pct) !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+}
+
+/* =========================================================
+   合并单元格：被盖住的格子隐藏，合并后的格子默认垂直居中
+   ========================================================= */
+table.tt-managed > * > tr > [data-tt-mh] {
+  display: none !important;
+}
+table.tt-managed > * > tr > [data-tt-span] {
+  vertical-align: middle;
+}
+table.tt-managed.tt-va-top > * > tr > [data-tt-span] {
+  vertical-align: top;
+}
+/* 第一行有合并时，列宽设在别的行上，表格按内容排版（每列宽度已锁死） */
+table.tt-sized.tt-layout-auto {
+  table-layout: auto;
+}
+
+/* =========================================================
+   悬停十字高亮（设置里开启）
+   ========================================================= */
+table.tt-managed > * > tr > [data-tt-xh] {
+  box-shadow: inset 0 0 0 9999px rgba(var(--interactive-accent-rgb, 72, 120, 230), 0.07);
+}
+table.tt-managed > * > tr > [data-tt-xh="2"] {
+  box-shadow: inset 0 0 0 9999px rgba(var(--interactive-accent-rgb, 72, 120, 230), 0.14);
+}
+
+/* =========================================================
+   斜线表头：左上角格子写「左下 / 右上」，编辑时显示原文
+   ========================================================= */
+table.tt-managed > * > tr > [data-tt-diag] {
+  --tt-diag-line: linear-gradient(to top right, transparent calc(50% - 0.6px), var(--table-border-color, var(--background-modifier-border, currentColor)) 50%, transparent calc(50% + 0.6px));
+  background-image: var(--tt-diag-line), linear-gradient(var(--tt-cell-bg, transparent), var(--tt-cell-bg, transparent)) !important;
+  height: 3.4rem;
+  min-width: 6rem;
+  font-size: 0 !important; /* 隐藏原文，两段标题由 ::before / ::after 显示 */
+}
+table.tt-managed:not(.tt-frz-row):not(.tt-frz-col) > * > tr > [data-tt-diag] {
+  position: relative;
+}
+table.tt-managed > * > tr > [data-tt-diag] > * {
+  visibility: hidden;
+}
+table.tt-managed > * > tr > [data-tt-diag]::before,
+table.tt-managed > * > tr > [data-tt-diag]::after {
+  position: absolute;
+  font-size: calc(var(--table-text-size, var(--font-text-size, 1rem)) * 0.92);
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+table.tt-managed > * > tr > [data-tt-diag]::before {
+  content: attr(data-tt-db);
+  top: 0.35em;
+  right: 0.6em;
+}
+table.tt-managed > * > tr > [data-tt-diag]::after {
+  content: attr(data-tt-da);
+  bottom: 0.35em;
+  left: 0.6em;
+}
+/* 编辑时恢复原文 */
+table.tt-managed > * > tr > [data-tt-diag]:focus-within {
+  background-image: linear-gradient(var(--tt-cell-bg, transparent), var(--tt-cell-bg, transparent)) !important;
+  font-size: inherit !important;
+}
+table.tt-managed > * > tr > [data-tt-diag]:focus-within > * {
+  visibility: visible;
+}
+table.tt-managed > * > tr > [data-tt-diag]:focus-within::before,
+table.tt-managed > * > tr > [data-tt-diag]:focus-within::after {
+  display: none;
+}
+@media print {
+  table.tt-managed > * > tr > [data-tt-xh] { box-shadow: none; }
+}
 
 /* =========================================================
    以下由 build.py 生成：按列换行（最多 32 列）
