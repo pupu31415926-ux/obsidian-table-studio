@@ -173,6 +173,9 @@ The plugin makes no network requests and collects no data. The eyedropper's scre
 ## ☕ Support Development
 If you find this plugin useful and would like to support its development, you can sponsor me via WeChat or Alipay. Any amount is welcome, thank you!
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/pupu31415926)
+
+
 <div align="center">
   <table>
     <tr>
