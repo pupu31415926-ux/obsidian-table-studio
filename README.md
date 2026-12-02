@@ -171,7 +171,7 @@ The plugin makes no network requests and collects no data. The eyedropper's scre
 插件不联网，不收集任何数据。吸管的截图只在本机用来读取颜色，取色期间临时存放在系统临时文件夹，取色或取消后立即删除，不会上传或保留。
 
 ## ☕ Support Development
-If you find this plugin useful and would like to support its development, you can sponsor me via ko-fi, WeChat or Alipay. Any amount is welcome, thank you!
+If you find this plugin useful and would like to support its development, you can sponsor me via Ko-fi, WeChat or Alipay. Any amount is welcome, thank you!
 
 <p align="center">
   <a href="https://ko-fi.com/pupu31415926" target="_blank">
