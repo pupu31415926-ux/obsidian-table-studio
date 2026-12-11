@@ -2,9 +2,13 @@
 # and attaches main.js, manifest.json and styles.css to the GitHub release.
 #
 # Normal use: create and publish a release on GitHub with a tag that matches
-# "version" in manifest.json (for example 1.2.2). No need to attach files by hand.
-# To add attested files to an existing release: Actions → Release assets →
-# Run workflow → enter the tag (for example 1.2.1).
+# "version" in manifest.json (for example 1.5.1). No need to attach files by hand.
+# To (re)build an existing release: Actions → Release assets →
+# Run workflow → enter the tag (for example 1.5.1).
+#
+# The attestation is signed through Sigstore's public service. If that service
+# has a temporary outage, the step is retried once after a minute; the files are
+# attached to the release either way, so the release always stays installable.
 
 name: Release assets
 
@@ -14,13 +18,14 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to build and attach files to (for example 1.2.1)"
+        description: "Release tag to build and attach files to (for example 1.5.1)"
         required: true
 
 permissions:
-  contents: write      # upload files to the release
-  id-token: write      # sign the attestation
-  attestations: write  # publish the attestation
+  contents: write           # upload files to the release
+  id-token: write           # request the signing certificate
+  attestations: write       # publish the attestation
+  artifact-metadata: write  # record the attested files
 
 jobs:
   build:
@@ -45,7 +50,24 @@ jobs:
         run: python3 build.py
 
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@v2
+        id: attest
+        continue-on-error: true
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
+
+      - name: Wait before retrying (signing service error)
+        if: steps.attest.outcome == 'failure'
+        run: sleep 60
+
+      - name: Attest build provenance (retry)
+        id: attest_retry
+        if: steps.attest.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/attest@v4
         with:
           subject-path: |
             main.js
@@ -56,3 +78,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$TAG" main.js manifest.json styles.css --clobber
+
+      - name: Report a missing attestation
+        if: steps.attest.outcome == 'failure' && steps.attest_retry.outcome != 'success'
+        run: |
+          echo "::error::The files were attached to release $TAG, but signing the attestation failed twice (Sigstore service error). Re-run this job later (Re-run all jobs) to add the attestation."
+          exit 1
