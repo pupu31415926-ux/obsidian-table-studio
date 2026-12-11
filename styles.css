@@ -610,6 +610,41 @@ table.tt-managed > * > tr > [data-tt-diag]:focus-within::after {
 }
 
 /* =========================================================
+   超出限制行宽：外层块加宽、左移（位置和宽度由插件测量后写入）
+   ========================================================= */
+.tt-bo {
+  margin-left: var(--tt-bo-ml, 0) !important;
+  margin-right: 0 !important;
+  width: var(--tt-bo-w, auto) !important;
+  max-width: none !important;
+  box-sizing: border-box;
+}
+.tt-bo.tt-bo-scroll {
+  overflow-x: auto;
+}
+.tt-bo table.tt-managed {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.tt-bo.tt-bo-end table.tt-managed {
+  margin-left: auto !important;
+}
+.tt-bo.tt-bo-mid table.tt-managed {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.tt-bo table.tt-managed:not(.tt-sized) {
+  width: auto !important;
+  max-width: none !important;
+}
+@media print {
+  .tt-bo {
+    margin-left: 0 !important;
+    width: auto !important;
+  }
+}
+
+/* =========================================================
    以下由 build.py 生成：按列换行（最多 32 列）
    ========================================================= */
 

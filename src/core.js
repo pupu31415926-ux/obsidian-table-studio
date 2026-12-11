@@ -36,6 +36,8 @@ const DEFAULT_SETTINGS = {
   place: 'auto',
   density: 'c',
   valign: 'middle',
+  breakout: false,
+  breakoutMax: 100,
   selStats: true,
   crosshair: false,
 };
@@ -47,7 +49,7 @@ const STYLE_KEYS = {
   default: 'stDefault', minimal: 'stMinimal', three: 'stThree', zebra: 'stZebra',
   borderless: 'stBorderless', outline: 'stOutline', hlines: 'stHlines', vlines: 'stVlines',
 };
-const PLACES = ['auto', 'left', 'center', 'right'];
+const PLACES = ['auto', 'left', 'center', 'right', 'pane-left', 'pane-right'];
 const COLORS = ['gray', 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink'];
 const MAX_COLS = 32; // 按列的样式（换行 / 颜色）最多支持的列数
 
@@ -82,7 +84,7 @@ function t(key, vars) {
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const colorName = (c) => t('c' + cap(c));
-const placeName = (x) => (x === 'auto' ? t('placeAuto') : t(x));
+const placeName = (x) => (x === 'auto' ? t('placeAuto') : x === 'pane-left' ? t('placePaneLeft') : x === 'pane-right' ? t('placePaneRight') : t(x));
 const isHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
 /** 颜色值 → CSS 颜色：内置颜色用主题变量，自定义颜色用十六进制。 */
 const paintOf = (v) => (COLORS.indexOf(v) !== -1 ? 'var(--tt-' + v + ')' : isHex(v) ? v : null);
@@ -798,7 +800,7 @@ function latestValue(recs) {
 function isEmptyEntry(e) {
   const has = (o) => !!(o && (Array.isArray(o) ? o.length : Object.keys(o).length));
   return !(e.widths && e.widths.some((w) => w != null))
-    && e.headerRow == null && e.headerCol == null && !e.density && !e.style && !e.place
+    && e.headerRow == null && e.headerCol == null && !e.density && !e.style && !e.place && e.breakout == null
     && !e.freezeRow && !e.freezeCol && !e.diag
     && !has(e.rowAlign) && !has(e.rowColors) && !has(e.colWrap) && !has(e.colColors)
     && !has(e.colAlign) && !has(e.cellAlign) && !has(e.cellColors)
@@ -1068,6 +1070,13 @@ class TableStudioPlugin extends Plugin {
     this.xh = null;
     this.tableWatch = new Map();
     this.placeFrames = new WeakMap();
+    this.placeOf = new WeakMap();
+    this.boWanted = new WeakMap();
+    this.boWrap = new WeakMap();
+    this.boObserved = new WeakSet();
+    this.boPending = new Set();
+    this.boRO = null;
+    this.boFrame = 0;
     this.decorateRate = new WeakMap();
 
     this.registerMarkdownPostProcessor((el, ctx) => this.postProcess(el, ctx));
@@ -1094,6 +1103,8 @@ class TableStudioPlugin extends Plugin {
     this.observers.clear();
     for (const mo of this.tableWatch.values()) mo.disconnect();
     this.tableWatch.clear();
+    if (this.boRO) { this.boRO.disconnect(); this.boRO = null; }
+    if (this.boFrame) cancelAnimationFrame(this.boFrame);
     this.cancelEyedropper();
     if (this.saveTimer) { clearTimeout(this.saveTimer); this.saveData(this.data); }
     if (this.btnHideTimer) clearTimeout(this.btnHideTimer);
@@ -1115,6 +1126,8 @@ class TableStudioPlugin extends Plugin {
     delete settings.notionLook;
     if (STYLES.indexOf(settings.style) === -1) settings.style = 'default';
     if (PLACES.indexOf(settings.place) === -1) settings.place = 'auto';
+    settings.breakout = !!settings.breakout;
+    settings.breakoutMax = Math.min(100, Math.max(50, Number(settings.breakoutMax) || 100));
     this.data = {
       settings,
       tables: raw.tables || {},
@@ -1425,6 +1438,7 @@ class TableStudioPlugin extends Plugin {
     STYLES.forEach((x) => cl.toggle('tt-st-' + x, x !== 'default' && style === x));
     const place = this.effective(entry, 'place', s.place);
     PLACES.forEach((x) => cl.toggle('tt-place-' + x, x !== 'auto' && place === x));
+    this.boWanted.set(table, this.breakoutWanted(entry));
     const adjusted = !!entry;
     cl.toggle('tt-adjusted', adjusted);
     const dens = adjusted ? (entry.density || s.density) : null;
@@ -1513,6 +1527,131 @@ class TableStudioPlugin extends Plugin {
     if (mo) { mo.disconnect(); this.tableWatch.delete(table); }
   }
 
+  /* ---------------- 超出限制行宽 ---------------- */
+
+  /** 这张表是否允许超出限制行宽：表格自己的设置优先，否则跟随全局设置。 */
+  breakoutWanted(entry) {
+    return entry && entry.breakout != null ? !!entry.breakout : !!this.settings.breakout;
+  }
+
+  /**
+   * 找出表格所在的正文栏、外层块（要加宽的元素）和编辑区。
+   * 只处理正文里的表格：标注框、列表、引用、嵌入笔记里的表格不超出，免得撑乱这些块。
+   */
+  breakoutContext(table) {
+    if (!table.isConnected || table.closest('.callout, .markdown-embed, .internal-embed, li, blockquote, .print, .popover')) return null;
+    let col = table.closest('.cm-content');
+    let pane = col && col.closest('.cm-scroller');
+    if (!col) {
+      col = table.closest('.markdown-preview-sizer');
+      pane = col && col.closest('.markdown-preview-view');
+    }
+    if (!col || !pane) return null;
+    let wrap = table;
+    while (wrap.parentElement && wrap.parentElement !== col) wrap = wrap.parentElement;
+    if (wrap.parentElement !== col || wrap === table) return null;
+    if (!wrap.matches('.cm-table-widget, .cm-embed-block, .el-table')) return null;
+    return { col, pane, wrap };
+  }
+
+  clearBreakout(table, wrap) {
+    for (const w of [this.boWrap.get(table), wrap]) {
+      if (!w) continue;
+      w.classList.remove('tt-bo', 'tt-bo-scroll', 'tt-bo-end', 'tt-bo-mid');
+      w.style.removeProperty('--tt-bo-ml');
+      w.style.removeProperty('--tt-bo-w');
+    }
+    this.boWrap.delete(table);
+    table.removeAttribute('data-tt-bo');
+  }
+
+  /**
+   * 让放不下的表格超出正文栏：先在允许的最大宽度里让表格自然排版，量出需要的宽度；
+   * 比正文栏宽（或位置选了「靠编辑栏左 / 右侧」）才真正超出，并按表格位置决定放在哪里。
+   * 返回 true 表示已按超出处理，否则调用方按普通表格位置处理。
+   */
+  layoutBreakout(table, place) {
+    const ctx = this.breakoutContext(table);
+    if (!ctx) { this.clearBreakout(table); return false; }
+    const { col, pane, wrap } = ctx;
+    const win = table.ownerDocument.defaultView || window;
+    // 打印 / 导出 PDF 期间样式会把超出取消，此时不要重新测量，否则打印完表格就不再超出了
+    if (win.matchMedia && win.matchMedia('print').matches) return this.boWrap.get(table) === wrap;
+    this.observeBreakout(table, ctx);
+    table.setAttribute('data-tt-bo', 'want');
+    const prev = this.boWrap.get(table);
+    if (prev && prev !== wrap) this.clearBreakout(table);
+    // 1. 量正文栏（外层块不加宽时的位置）和编辑区的内容宽度
+    wrap.classList.remove('tt-bo');
+    const r0 = wrap.getBoundingClientRect();
+    const ps = win.getComputedStyle(pane);
+    const pr = pane.getBoundingClientRect();
+    const paneL = pr.left + pane.clientLeft + (parseFloat(ps.paddingLeft) || 0);
+    const paneR = pr.left + pane.clientLeft + pane.clientWidth - (parseFloat(ps.paddingRight) || 0);
+    const colL = r0.left;
+    const colR = r0.right;
+    const colW = colR - colL;
+    const pct = Math.min(100, Math.max(30, Number(this.settings.breakoutMax) || 100));
+    const maxW = Math.max(colW, Math.floor((paneR - paneL) * pct / 100));
+    const paneSide = place === 'pane-left' || place === 'pane-right';
+    if (maxW <= colW + 1 && !paneSide) { this.clearBreakout(table, wrap); table.setAttribute('data-tt-bo', 'want'); return false; }
+    // 2. 在最大宽度里自然排版，量出表格需要多宽
+    wrap.style.setProperty('--tt-bo-ml', Math.round(paneL - colL) + 'px');
+    wrap.style.setProperty('--tt-bo-w', maxW + 'px');
+    wrap.classList.add('tt-bo');
+    const tw = Math.ceil(table.getBoundingClientRect().width);
+    if (tw <= colW + 1 && !paneSide) { this.clearBreakout(table, wrap); table.setAttribute('data-tt-bo', 'want'); return false; }
+    // 3. 按位置放：默认左边和正文对齐往右扩，放不下再往左挪；始终不出编辑区
+    const w = Math.min(tw, maxW);
+    const clamp = (x) => Math.max(paneL, Math.min(x, paneR - w));
+    let x;
+    if (place === 'pane-left') x = paneL;
+    else if (place === 'pane-right') x = paneR - w;
+    else if (place === 'center') x = clamp((colL + colR) / 2 - w / 2);
+    else if (place === 'right') x = clamp(colR - w);
+    else x = clamp(colL);
+    wrap.style.setProperty('--tt-bo-ml', Math.round(x - colL) + 'px');
+    wrap.style.setProperty('--tt-bo-w', Math.round(w) + 'px');
+    wrap.classList.toggle('tt-bo-scroll', tw > w + 1 && wrap.classList.contains('el-table'));
+    // 外层宽度向上取整过，靠右 / 居中的位置让表格在里面也贴右 / 居中，边缘才对得齐
+    wrap.classList.toggle('tt-bo-end', place === 'right' || place === 'pane-right');
+    wrap.classList.toggle('tt-bo-mid', place === 'center');
+    this.boWrap.set(table, wrap);
+    table.setAttribute('data-tt-bo', 'on');
+    return true;
+  }
+
+  /** 编辑区、正文栏或表格本身大小变化（侧边栏、窗口、切换限制行宽、编辑内容）时重新排版。 */
+  observeBreakout(table, ctx) {
+    if (!this.boRO) {
+      const RO = (table.ownerDocument.defaultView || window).ResizeObserver;
+      if (!RO) return;
+      this.boRO = new RO((entries) => {
+        for (const en of entries) {
+          const el = en.target;
+          if (el.tagName === 'TABLE') this.boPending.add(el);
+          else el.querySelectorAll('table[data-tt-bo]').forEach((tb) => this.boPending.add(tb));
+        }
+        if (this.boFrame) return;
+        this.boFrame = requestAnimationFrame(() => {
+          this.boFrame = 0;
+          const list = Array.from(this.boPending);
+          this.boPending.clear();
+          for (const tb of list) {
+            if (!tb.isConnected || !tb.hasAttribute('data-tt-bo')) continue;
+            if (this.drag && this.drag.table === tb) continue; // 拖列宽时不挪表格，松手后再排
+            this.fixPlace(tb, this.placeOf.get(tb) || 'auto');
+          }
+        });
+      });
+    }
+    for (const el of [table, ctx.col, ctx.pane]) {
+      if (this.boObserved.has(el)) continue;
+      this.boObserved.add(el);
+      this.boRO.observe(el);
+    }
+  }
+
   /* ---------------- 表格位置 ---------------- */
 
   schedulePlace(table, place) {
@@ -1528,6 +1667,16 @@ class TableStudioPlugin extends Plugin {
     const old = this.placeFrames.get(table) || [];
     old.forEach((el) => el.classList.remove('tt-place-frame', 'tt-pf-left', 'tt-pf-center', 'tt-pf-right', 'tt-pf-block'));
     this.placeFrames.delete(table);
+    this.placeOf.set(table, place);
+    // 超出限制行宽：放得下就照常，放不下（或选了靠编辑栏左右）就超出
+    if (this.boWanted.get(table) && table.isConnected) {
+      if (this.layoutBreakout(table, place)) return;
+    } else {
+      this.clearBreakout(table);
+    }
+    // 没有超出时，「靠编辑栏左 / 右侧」按靠左 / 靠右处理
+    if (place === 'pane-left') place = 'left';
+    else if (place === 'pane-right') place = 'right';
     if (!table.isConnected || !place || place === 'auto') return;
     const host = table.closest('.cm-content, .markdown-preview-section, .markdown-preview-sizer, .callout-content, .markdown-embed-content')
       || table.closest('.markdown-rendered, .markdown-source-view');
@@ -1691,7 +1840,7 @@ class TableStudioPlugin extends Plugin {
 
   /**
    * 阅读视图里表格外面那层 .el-table 的样式（横向滚动、冻结滚动框、宽松行距的上下间距）
-   * 由这里加的 class 控制，代替 CSS 的 :has()。
+   * 由这里加的 class 控制，不用 CSS 父选择器。
    */
   syncWrap(table) {
     const w = table.parentElement;
@@ -1753,7 +1902,9 @@ class TableStudioPlugin extends Plugin {
 
   clearTable(table) {
     this.unwatchTable(table);
+    this.boWanted.delete(table);
     this.fixPlace(table, 'auto');
+    this.clearBreakout(table);
     this.tableState.delete(table);
     this.clearWidths(table);
     this.applyMerges(table, null);
@@ -1975,6 +2126,7 @@ class TableStudioPlugin extends Plugin {
     const d = this.drag;
     this.drag = null;
     if (!d) return;
+    if (d.table.hasAttribute('data-tt-bo')) this.schedulePlace(d.table, this.placeOf.get(d.table) || 'auto');
     const doc = d.table.ownerDocument;
     doc.body.classList.remove('tt-dragging');
     const u = this.ui.get(doc);
@@ -2132,6 +2284,8 @@ class TableStudioPlugin extends Plugin {
       .onClick(() => this.sub(() => this.densityMenu(table, e), pos)));
     menu.addItem((i) => i.setTitle(t('placeMenu')).setIcon('align-center-horizontal')
       .onClick(() => this.sub(() => this.placeMenu(table, e), pos)));
+    menu.addItem((i) => i.setTitle(t('breakoutMenu')).setIcon('move-horizontal')
+      .onClick(() => this.sub(() => this.breakoutMenu(table, e), pos)));
     menu.addSeparator();
     const fr = !!(e && e.freezeRow);
     const fc = !!(e && e.freezeCol);
@@ -2197,13 +2351,38 @@ class TableStudioPlugin extends Plugin {
   placeMenu(table, e) {
     const menu = new Menu();
     const own = e && e.place;
+    const bo = this.breakoutWanted(e);
     menu.addItem((i) => checked(i.setTitle(t('stFollow', { v: placeName(this.settings.place) })), !own)
       .onClick(() => this.patchTable(table, { place: undefined, touched: true })));
     menu.addSeparator();
+    // 允许超出行宽时，靠左 / 居中 / 靠右是相对正文而言，另外可以靠编辑栏左右
+    const names = bo ? { left: t('placeTextLeft'), center: t('placeTextCenter'), right: t('placeTextRight') } : { left: t('left'), center: t('center'), right: t('right') };
     for (const x of ['left', 'center', 'right']) {
-      menu.addItem((i) => checked(i.setTitle(t(x)).setIcon('align-' + x), own === x)
+      menu.addItem((i) => checked(i.setTitle(names[x]).setIcon('align-' + x), own === x)
         .onClick(() => this.patchTable(table, { place: x, touched: true })));
     }
+    menu.addSeparator();
+    if (bo) {
+      menu.addItem((i) => checked(i.setTitle(t('placePaneLeft')).setIcon('align-start-vertical'), own === 'pane-left')
+        .onClick(() => this.patchTable(table, { place: 'pane-left', touched: true })));
+      menu.addItem((i) => checked(i.setTitle(t('placePaneRight')).setIcon('align-end-vertical'), own === 'pane-right')
+        .onClick(() => this.patchTable(table, { place: 'pane-right', touched: true })));
+    } else {
+      menu.addItem((i) => { i.setTitle(t('placePaneHint')); if (typeof i.setDisabled === 'function') i.setDisabled(true); });
+    }
+    return menu;
+  }
+
+  breakoutMenu(table, e) {
+    const menu = new Menu();
+    const own = e ? e.breakout : undefined;
+    menu.addItem((i) => checked(i.setTitle(t('boFollow', { v: this.settings.breakout ? t('boOn') : t('boOff') })), own == null)
+      .onClick(() => this.patchTable(table, { breakout: undefined, touched: true })));
+    menu.addSeparator();
+    menu.addItem((i) => checked(i.setTitle(t('boOn')).setIcon('move-horizontal'), own === true)
+      .onClick(() => this.patchTable(table, { breakout: true, touched: true })));
+    menu.addItem((i) => checked(i.setTitle(t('boOff')).setIcon('fold-horizontal'), own === false)
+      .onClick(() => this.patchTable(table, { breakout: false, touched: true })));
     return menu;
   }
 
@@ -2989,7 +3168,7 @@ class TableStudioPlugin extends Plugin {
     const e = this.store.find(r.path, r.t, r.tables);
     const carry = {};
     if (e) {
-      for (const k of ['density', 'headerRow', 'headerCol', 'style', 'place', 'freezeRow', 'freezeCol', 'diag']) {
+      for (const k of ['density', 'headerRow', 'headerCol', 'style', 'place', 'freezeRow', 'freezeCol', 'diag', 'breakout']) {
         if (e[k] != null) carry[k] = e[k];
       }
       this.store.removeEntry(r.path, e);
@@ -3375,6 +3554,12 @@ class TableStudioSettingTab extends PluginSettingTab {
       for (const x of PLACES) d.addOption(x, placeName(x));
       d.setValue(s.place).onChange((v) => { s.place = v; save(); });
     });
+
+    new Setting(containerEl).setName(t('breakoutSet')).setDesc(t('breakoutSetDesc')).addToggle((x) =>
+      x.setValue(s.breakout).onChange((v) => { s.breakout = v; save(); }));
+
+    new Setting(containerEl).setName(t('breakoutMaxSet')).setDesc(t('breakoutMaxDesc')).addSlider((x) =>
+      x.setLimits(50, 100, 5).setValue(s.breakoutMax).setDynamicTooltip().onChange((v) => { s.breakoutMax = v; save(); }));
 
     new Setting(containerEl).setName(t('headerRowSet')).setDesc(t('headerRowSetDesc')).addToggle((x) =>
       x.setValue(s.headerRow).onChange((v) => { s.headerRow = v; save(); }));

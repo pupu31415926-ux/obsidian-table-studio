@@ -36,6 +36,8 @@ const DEFAULT_SETTINGS = {
   place: 'auto',
   density: 'c',
   valign: 'middle',
+  breakout: false,
+  breakoutMax: 100,
   selStats: true,
   crosshair: false,
 };
@@ -47,7 +49,7 @@ const STYLE_KEYS = {
   default: 'stDefault', minimal: 'stMinimal', three: 'stThree', zebra: 'stZebra',
   borderless: 'stBorderless', outline: 'stOutline', hlines: 'stHlines', vlines: 'stVlines',
 };
-const PLACES = ['auto', 'left', 'center', 'right'];
+const PLACES = ['auto', 'left', 'center', 'right', 'pane-left', 'pane-right'];
 const COLORS = ['gray', 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink'];
 const MAX_COLS = 32; // 按列的样式（换行 / 颜色）最多支持的列数
 
@@ -184,6 +186,20 @@ const STRINGS = {
     eyedropper: "Eyedropper",
     edHint: "Click to pick · Esc to cancel",
     edPermission: "To pick colors from the whole screen, allow Obsidian in System Settings → Privacy & Security → Screen Recording (Screen & System Audio Recording), then restart Obsidian. Using the system color picker for now.",
+    breakoutMenu: "Beyond line width…",
+    boFollow: "Follow settings ({v})",
+    boOn: "Extend beyond line width",
+    boOff: "Stay within line width",
+    placeTextLeft: "Align with text, left",
+    placeTextCenter: "Center on text",
+    placeTextRight: "Align with text, right",
+    placePaneLeft: "Editor's left edge",
+    placePaneRight: "Editor's right edge",
+    placePaneHint: "Turn on “Beyond line width” to align with the editor's edges",
+    breakoutSet: "Let wide tables extend beyond readable line length",
+    breakoutSetDesc: "When readable line length is on, tables that don't fit can extend beyond the text column, up to the editor width. Text is not affected. Set it per table from the ⋯ menu.",
+    breakoutMaxSet: "Maximum width of extended tables",
+    breakoutMaxDesc: "Share of the editor width (50–100%). Wider tables scroll horizontally.",
     mergeCells: "Merge cells",
     unmergeCells: "Unmerge cells",
     mergeNotRect: "Only a rectangular range can be merged",
@@ -343,6 +359,20 @@ const STRINGS = {
     eyedropper: "吸管取色",
     edHint: "单击取色 · Esc 取消",
     edPermission: "要从整个屏幕取色并使用取色环，请在「系统设置 → 隐私与安全性 → 屏幕录制（或“屏幕与系统录音”）」中允许 Obsidian，然后重启 Obsidian。本次先使用系统取色器。",
+    breakoutMenu: "超出行宽…",
+    boFollow: "跟随设置（{v}）",
+    boOn: "超出行宽",
+    boOff: "不超出行宽",
+    placeTextLeft: "与正文左对齐",
+    placeTextCenter: "以正文为中心",
+    placeTextRight: "与正文右对齐",
+    placePaneLeft: "靠编辑栏左侧",
+    placePaneRight: "靠编辑栏右侧",
+    placePaneHint: "开启「超出行宽」后可以靠编辑栏左右对齐",
+    breakoutSet: "表格可以超出限制行宽",
+    breakoutSetDesc: "开启「限制行宽」时，放不下的表格可以超出正文宽度，最多扩到编辑区宽度；正文不受影响。每张表也可以在 ⋯ 菜单里单独设置。",
+    breakoutMaxSet: "超出时的最大宽度",
+    breakoutMaxDesc: "占编辑区宽度的百分比（50%～100%），更宽的表格在框内横向滚动。",
     mergeCells: "合并单元格",
     unmergeCells: "取消合并",
     mergeNotRect: "只能合并矩形区域",
@@ -502,6 +532,20 @@ const STRINGS = {
     eyedropper: "滴管取色",
     edHint: "按一下取色 · Esc 取消",
     edPermission: "若要從整個螢幕取色並使用取色環，請在「系統設定 → 隱私權與安全性 → 螢幕錄製（或「螢幕與系統錄音」）」中允許 Obsidian，然後重新啟動 Obsidian。這次先使用系統取色器。",
+    breakoutMenu: "超出行寬…",
+    boFollow: "依照設定（{v}）",
+    boOn: "超出行寬",
+    boOff: "不超出行寬",
+    placeTextLeft: "與正文靠左對齊",
+    placeTextCenter: "以正文為中心",
+    placeTextRight: "與正文靠右對齊",
+    placePaneLeft: "靠編輯區左側",
+    placePaneRight: "靠編輯區右側",
+    placePaneHint: "開啟「超出行寬」後可以靠編輯區左右對齊",
+    breakoutSet: "表格可以超出限制行寬",
+    breakoutSetDesc: "開啟「限制行寬」時，放不下的表格可以超出正文寬度，最多擴展到編輯區寬度；正文不受影響。每張表也可以在 ⋯ 選單中單獨設定。",
+    breakoutMaxSet: "超出時的最大寬度",
+    breakoutMaxDesc: "佔編輯區寬度的百分比（50%～100%），更寬的表格在框內水平捲動。",
     mergeCells: "合併儲存格",
     unmergeCells: "取消合併",
     mergeNotRect: "只能合併矩形範圍",
@@ -661,6 +705,20 @@ const STRINGS = {
     eyedropper: "スポイト",
     edHint: "クリックで取得 · Esc でキャンセル",
     edPermission: "画面全体から色を取得するには、「システム設定 → プライバシーとセキュリティ → 画面収録（画面とシステムオーディオの録音）」で Obsidian を許可し、Obsidian を再起動してください。今回はシステムのカラーピッカーを使います。",
+    breakoutMenu: "行幅を超える…",
+    boFollow: "設定に従う（{v}）",
+    boOn: "行幅を超えて表示",
+    boOff: "行幅内に収める",
+    placeTextLeft: "本文の左に揃える",
+    placeTextCenter: "本文の中央に揃える",
+    placeTextRight: "本文の右に揃える",
+    placePaneLeft: "エディタの左端",
+    placePaneRight: "エディタの右端",
+    placePaneHint: "「行幅を超える」をオンにするとエディタの左右端に揃えられます",
+    breakoutSet: "表が読みやすい行の長さを超えられるようにする",
+    breakoutSetDesc: "「読みやすい行の長さ」がオンのとき、収まらない表は本文の幅を超えてエディタの幅まで広がります。本文には影響しません。表ごとに ⋯ メニューでも設定できます。",
+    breakoutMaxSet: "広げるときの最大幅",
+    breakoutMaxDesc: "エディタ幅に対する割合（50〜100%）。さらに広い表は横にスクロールします。",
     mergeCells: "セルを結合",
     unmergeCells: "結合を解除",
     mergeNotRect: "結合できるのは長方形の範囲だけです",
@@ -820,6 +878,20 @@ const STRINGS = {
     eyedropper: "스포이트",
     edHint: "클릭하여 선택 · Esc 취소",
     edPermission: "화면 전체에서 색을 추출하려면 「시스템 설정 → 개인정보 보호 및 보안 → 화면 기록(화면 및 시스템 오디오 녹음)」에서 Obsidian을 허용한 뒤 Obsidian을 다시 시작하세요. 이번에는 시스템 색상 선택기를 사용합니다.",
+    breakoutMenu: "줄 너비 넘기기…",
+    boFollow: "설정 따르기 ({v})",
+    boOn: "줄 너비 넘기기",
+    boOff: "줄 너비 안에 두기",
+    placeTextLeft: "본문 왼쪽에 맞춤",
+    placeTextCenter: "본문 가운데에 맞춤",
+    placeTextRight: "본문 오른쪽에 맞춤",
+    placePaneLeft: "편집기 왼쪽 끝",
+    placePaneRight: "편집기 오른쪽 끝",
+    placePaneHint: "‘줄 너비 넘기기’를 켜면 편집기 양 끝에 맞출 수 있습니다",
+    breakoutSet: "표가 읽기 쉬운 줄 길이를 넘을 수 있게 하기",
+    breakoutSetDesc: "‘읽기 쉬운 줄 길이’가 켜져 있을 때 들어가지 않는 표는 본문 폭을 넘어 편집기 폭까지 넓어집니다. 본문에는 영향이 없습니다. 표마다 ⋯ 메뉴에서도 설정할 수 있습니다.",
+    breakoutMaxSet: "넓힐 때 최대 너비",
+    breakoutMaxDesc: "편집기 너비 대비 비율(50~100%). 더 넓은 표는 가로로 스크롤됩니다.",
     mergeCells: "셀 병합",
     unmergeCells: "병합 해제",
     mergeNotRect: "직사각형 범위만 병합할 수 있습니다",
@@ -979,6 +1051,20 @@ const STRINGS = {
     eyedropper: "Pipette",
     edHint: "Klicken zum Aufnehmen · Esc bricht ab",
     edPermission: "Um Farben vom gesamten Bildschirm aufzunehmen, erlaube Obsidian unter Systemeinstellungen → Datenschutz & Sicherheit → Bildschirmaufnahme (Bildschirm- & Systemaudioaufnahme) und starte Obsidian neu. Vorerst wird die Farbauswahl des Systems verwendet.",
+    breakoutMenu: "Über Zeilenbreite hinaus…",
+    boFollow: "Einstellung folgen ({v})",
+    boOn: "Über Zeilenbreite hinaus",
+    boOff: "Innerhalb der Zeilenbreite",
+    placeTextLeft: "Links am Text ausrichten",
+    placeTextCenter: "Am Text zentrieren",
+    placeTextRight: "Rechts am Text ausrichten",
+    placePaneLeft: "Linker Rand des Editors",
+    placePaneRight: "Rechter Rand des Editors",
+    placePaneHint: "Aktiviere „Über Zeilenbreite hinaus“, um an den Rändern des Editors auszurichten",
+    breakoutSet: "Breite Tabellen über die lesbare Zeilenlänge hinaus",
+    breakoutSetDesc: "Bei aktivierter lesbarer Zeilenlänge dürfen Tabellen, die nicht passen, über die Textspalte hinaus bis zur Editorbreite reichen. Der Text bleibt unverändert. Pro Tabelle im ⋯-Menü einstellbar.",
+    breakoutMaxSet: "Maximale Breite",
+    breakoutMaxDesc: "Anteil der Editorbreite (50–100 %). Breitere Tabellen scrollen horizontal.",
     mergeCells: "Zellen verbinden",
     unmergeCells: "Verbindung aufheben",
     mergeNotRect: "Nur ein rechteckiger Bereich kann verbunden werden",
@@ -1138,6 +1224,20 @@ const STRINGS = {
     eyedropper: "Pipette",
     edHint: "Cliquez pour prélever · Échap pour annuler",
     edPermission: "Pour prélever des couleurs sur tout l’écran, autorisez Obsidian dans Réglages Système → Confidentialité et sécurité → Enregistrement de l’écran (Enregistrement de l’écran et de l’audio du système), puis redémarrez Obsidian. Le sélecteur de couleur du système est utilisé pour l’instant.",
+    breakoutMenu: "Au-delà de la largeur de ligne…",
+    boFollow: "Suivre les réglages ({v})",
+    boOn: "Dépasser la largeur de ligne",
+    boOff: "Rester dans la largeur de ligne",
+    placeTextLeft: "Aligner à gauche du texte",
+    placeTextCenter: "Centrer sur le texte",
+    placeTextRight: "Aligner à droite du texte",
+    placePaneLeft: "Bord gauche de l’éditeur",
+    placePaneRight: "Bord droit de l’éditeur",
+    placePaneHint: "Activez « Au-delà de la largeur de ligne » pour aligner sur les bords de l’éditeur",
+    breakoutSet: "Laisser les tableaux larges dépasser la longueur de ligne lisible",
+    breakoutSetDesc: "Quand la longueur de ligne lisible est activée, les tableaux trop larges peuvent dépasser la colonne de texte, jusqu’à la largeur de l’éditeur. Le texte n’est pas modifié. Réglable par tableau dans le menu ⋯.",
+    breakoutMaxSet: "Largeur maximale",
+    breakoutMaxDesc: "Part de la largeur de l’éditeur (50–100 %). Les tableaux plus larges défilent horizontalement.",
     mergeCells: "Fusionner les cellules",
     unmergeCells: "Annuler la fusion",
     mergeNotRect: "Seule une plage rectangulaire peut être fusionnée",
@@ -1297,6 +1397,20 @@ const STRINGS = {
     eyedropper: "Cuentagotas",
     edHint: "Haz clic para tomar · Esc para cancelar",
     edPermission: "Para tomar colores de toda la pantalla, permite Obsidian en Ajustes del Sistema → Privacidad y seguridad → Grabación de pantalla (Grabación de pantalla y audio del sistema) y reinicia Obsidian. Por ahora se usa el selector de color del sistema.",
+    breakoutMenu: "Más allá del ancho de línea…",
+    boFollow: "Seguir los ajustes ({v})",
+    boOn: "Salirse del ancho de línea",
+    boOff: "Mantener en el ancho de línea",
+    placeTextLeft: "Alinear a la izquierda del texto",
+    placeTextCenter: "Centrar en el texto",
+    placeTextRight: "Alinear a la derecha del texto",
+    placePaneLeft: "Borde izquierdo del editor",
+    placePaneRight: "Borde derecho del editor",
+    placePaneHint: "Activa «Más allá del ancho de línea» para alinear con los bordes del editor",
+    breakoutSet: "Permitir que las tablas anchas superen la longitud de línea legible",
+    breakoutSetDesc: "Con la longitud de línea legible activada, las tablas que no caben pueden salirse de la columna de texto hasta el ancho del editor. El texto no cambia. Se puede ajustar por tabla en el menú ⋯.",
+    breakoutMaxSet: "Ancho máximo",
+    breakoutMaxDesc: "Porcentaje del ancho del editor (50–100 %). Las tablas más anchas se desplazan horizontalmente.",
     mergeCells: "Combinar celdas",
     unmergeCells: "Separar celdas",
     mergeNotRect: "Solo se puede combinar un rango rectangular",
@@ -1456,6 +1570,20 @@ const STRINGS = {
     eyedropper: "Conta-gotas",
     edHint: "Clique para capturar · Esc para cancelar",
     edPermission: "Para capturar cores da tela inteira, permita o Obsidian em Ajustes do Sistema → Privacidade e Segurança → Gravação de Tela (Gravação de Tela e Áudio do Sistema) e reinicie o Obsidian. Por enquanto, será usado o seletor de cores do sistema.",
+    breakoutMenu: "Além da largura da linha…",
+    boFollow: "Seguir as configurações ({v})",
+    boOn: "Ultrapassar a largura da linha",
+    boOff: "Manter na largura da linha",
+    placeTextLeft: "Alinhar à esquerda do texto",
+    placeTextCenter: "Centralizar no texto",
+    placeTextRight: "Alinhar à direita do texto",
+    placePaneLeft: "Borda esquerda do editor",
+    placePaneRight: "Borda direita do editor",
+    placePaneHint: "Ative “Além da largura da linha” para alinhar às bordas do editor",
+    breakoutSet: "Permitir que tabelas largas ultrapassem o comprimento de linha legível",
+    breakoutSetDesc: "Com o comprimento de linha legível ativado, tabelas que não cabem podem ultrapassar a coluna de texto até a largura do editor. O texto não muda. Ajustável por tabela no menu ⋯.",
+    breakoutMaxSet: "Largura máxima",
+    breakoutMaxDesc: "Parte da largura do editor (50–100%). Tabelas mais largas rolam na horizontal.",
     mergeCells: "Mesclar células",
     unmergeCells: "Desfazer mesclagem",
     mergeNotRect: "Só é possível mesclar um intervalo retangular",
@@ -1615,6 +1743,20 @@ const STRINGS = {
     eyedropper: "Пипетка",
     edHint: "Щёлкните, чтобы взять цвет · Esc — отмена",
     edPermission: "Чтобы брать цвета со всего экрана, разрешите Obsidian в «Системные настройки → Конфиденциальность и безопасность → Запись экрана (Запись экрана и системного звука)» и перезапустите Obsidian. Пока используется системная пипетка.",
+    breakoutMenu: "За пределы ширины строки…",
+    boFollow: "Как в настройках ({v})",
+    boOn: "Выходить за ширину строки",
+    boOff: "Не выходить за ширину строки",
+    placeTextLeft: "По левому краю текста",
+    placeTextCenter: "По центру текста",
+    placeTextRight: "По правому краю текста",
+    placePaneLeft: "По левому краю редактора",
+    placePaneRight: "По правому краю редактора",
+    placePaneHint: "Включите «За пределы ширины строки», чтобы выравнивать по краям редактора",
+    breakoutSet: "Широкие таблицы могут выходить за удобную длину строки",
+    breakoutSetDesc: "Когда включена удобная длина строки, таблицы, которые не помещаются, могут выходить за колонку текста до ширины редактора. Текст не меняется. Можно задать для каждой таблицы в меню ⋯.",
+    breakoutMaxSet: "Максимальная ширина",
+    breakoutMaxDesc: "Доля ширины редактора (50–100 %). Более широкие таблицы прокручиваются по горизонтали.",
     mergeCells: "Объединить ячейки",
     unmergeCells: "Разъединить ячейки",
     mergeNotRect: "Объединить можно только прямоугольный диапазон",
@@ -1689,7 +1831,7 @@ function t(key, vars) {
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const colorName = (c) => t('c' + cap(c));
-const placeName = (x) => (x === 'auto' ? t('placeAuto') : t(x));
+const placeName = (x) => (x === 'auto' ? t('placeAuto') : x === 'pane-left' ? t('placePaneLeft') : x === 'pane-right' ? t('placePaneRight') : t(x));
 const isHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
 /** 颜色值 → CSS 颜色：内置颜色用主题变量，自定义颜色用十六进制。 */
 const paintOf = (v) => (COLORS.indexOf(v) !== -1 ? 'var(--tt-' + v + ')' : isHex(v) ? v : null);
@@ -2405,7 +2547,7 @@ function latestValue(recs) {
 function isEmptyEntry(e) {
   const has = (o) => !!(o && (Array.isArray(o) ? o.length : Object.keys(o).length));
   return !(e.widths && e.widths.some((w) => w != null))
-    && e.headerRow == null && e.headerCol == null && !e.density && !e.style && !e.place
+    && e.headerRow == null && e.headerCol == null && !e.density && !e.style && !e.place && e.breakout == null
     && !e.freezeRow && !e.freezeCol && !e.diag
     && !has(e.rowAlign) && !has(e.rowColors) && !has(e.colWrap) && !has(e.colColors)
     && !has(e.colAlign) && !has(e.cellAlign) && !has(e.cellColors)
@@ -2675,6 +2817,13 @@ class TableStudioPlugin extends Plugin {
     this.xh = null;
     this.tableWatch = new Map();
     this.placeFrames = new WeakMap();
+    this.placeOf = new WeakMap();
+    this.boWanted = new WeakMap();
+    this.boWrap = new WeakMap();
+    this.boObserved = new WeakSet();
+    this.boPending = new Set();
+    this.boRO = null;
+    this.boFrame = 0;
     this.decorateRate = new WeakMap();
 
     this.registerMarkdownPostProcessor((el, ctx) => this.postProcess(el, ctx));
@@ -2701,6 +2850,8 @@ class TableStudioPlugin extends Plugin {
     this.observers.clear();
     for (const mo of this.tableWatch.values()) mo.disconnect();
     this.tableWatch.clear();
+    if (this.boRO) { this.boRO.disconnect(); this.boRO = null; }
+    if (this.boFrame) cancelAnimationFrame(this.boFrame);
     this.cancelEyedropper();
     if (this.saveTimer) { clearTimeout(this.saveTimer); this.saveData(this.data); }
     if (this.btnHideTimer) clearTimeout(this.btnHideTimer);
@@ -2722,6 +2873,8 @@ class TableStudioPlugin extends Plugin {
     delete settings.notionLook;
     if (STYLES.indexOf(settings.style) === -1) settings.style = 'default';
     if (PLACES.indexOf(settings.place) === -1) settings.place = 'auto';
+    settings.breakout = !!settings.breakout;
+    settings.breakoutMax = Math.min(100, Math.max(50, Number(settings.breakoutMax) || 100));
     this.data = {
       settings,
       tables: raw.tables || {},
@@ -3032,6 +3185,7 @@ class TableStudioPlugin extends Plugin {
     STYLES.forEach((x) => cl.toggle('tt-st-' + x, x !== 'default' && style === x));
     const place = this.effective(entry, 'place', s.place);
     PLACES.forEach((x) => cl.toggle('tt-place-' + x, x !== 'auto' && place === x));
+    this.boWanted.set(table, this.breakoutWanted(entry));
     const adjusted = !!entry;
     cl.toggle('tt-adjusted', adjusted);
     const dens = adjusted ? (entry.density || s.density) : null;
@@ -3120,6 +3274,131 @@ class TableStudioPlugin extends Plugin {
     if (mo) { mo.disconnect(); this.tableWatch.delete(table); }
   }
 
+  /* ---------------- 超出限制行宽 ---------------- */
+
+  /** 这张表是否允许超出限制行宽：表格自己的设置优先，否则跟随全局设置。 */
+  breakoutWanted(entry) {
+    return entry && entry.breakout != null ? !!entry.breakout : !!this.settings.breakout;
+  }
+
+  /**
+   * 找出表格所在的正文栏、外层块（要加宽的元素）和编辑区。
+   * 只处理正文里的表格：标注框、列表、引用、嵌入笔记里的表格不超出，免得撑乱这些块。
+   */
+  breakoutContext(table) {
+    if (!table.isConnected || table.closest('.callout, .markdown-embed, .internal-embed, li, blockquote, .print, .popover')) return null;
+    let col = table.closest('.cm-content');
+    let pane = col && col.closest('.cm-scroller');
+    if (!col) {
+      col = table.closest('.markdown-preview-sizer');
+      pane = col && col.closest('.markdown-preview-view');
+    }
+    if (!col || !pane) return null;
+    let wrap = table;
+    while (wrap.parentElement && wrap.parentElement !== col) wrap = wrap.parentElement;
+    if (wrap.parentElement !== col || wrap === table) return null;
+    if (!wrap.matches('.cm-table-widget, .cm-embed-block, .el-table')) return null;
+    return { col, pane, wrap };
+  }
+
+  clearBreakout(table, wrap) {
+    for (const w of [this.boWrap.get(table), wrap]) {
+      if (!w) continue;
+      w.classList.remove('tt-bo', 'tt-bo-scroll', 'tt-bo-end', 'tt-bo-mid');
+      w.style.removeProperty('--tt-bo-ml');
+      w.style.removeProperty('--tt-bo-w');
+    }
+    this.boWrap.delete(table);
+    table.removeAttribute('data-tt-bo');
+  }
+
+  /**
+   * 让放不下的表格超出正文栏：先在允许的最大宽度里让表格自然排版，量出需要的宽度；
+   * 比正文栏宽（或位置选了「靠编辑栏左 / 右侧」）才真正超出，并按表格位置决定放在哪里。
+   * 返回 true 表示已按超出处理，否则调用方按普通表格位置处理。
+   */
+  layoutBreakout(table, place) {
+    const ctx = this.breakoutContext(table);
+    if (!ctx) { this.clearBreakout(table); return false; }
+    const { col, pane, wrap } = ctx;
+    const win = table.ownerDocument.defaultView || window;
+    // 打印 / 导出 PDF 期间样式会把超出取消，此时不要重新测量，否则打印完表格就不再超出了
+    if (win.matchMedia && win.matchMedia('print').matches) return this.boWrap.get(table) === wrap;
+    this.observeBreakout(table, ctx);
+    table.setAttribute('data-tt-bo', 'want');
+    const prev = this.boWrap.get(table);
+    if (prev && prev !== wrap) this.clearBreakout(table);
+    // 1. 量正文栏（外层块不加宽时的位置）和编辑区的内容宽度
+    wrap.classList.remove('tt-bo');
+    const r0 = wrap.getBoundingClientRect();
+    const ps = win.getComputedStyle(pane);
+    const pr = pane.getBoundingClientRect();
+    const paneL = pr.left + pane.clientLeft + (parseFloat(ps.paddingLeft) || 0);
+    const paneR = pr.left + pane.clientLeft + pane.clientWidth - (parseFloat(ps.paddingRight) || 0);
+    const colL = r0.left;
+    const colR = r0.right;
+    const colW = colR - colL;
+    const pct = Math.min(100, Math.max(30, Number(this.settings.breakoutMax) || 100));
+    const maxW = Math.max(colW, Math.floor((paneR - paneL) * pct / 100));
+    const paneSide = place === 'pane-left' || place === 'pane-right';
+    if (maxW <= colW + 1 && !paneSide) { this.clearBreakout(table, wrap); table.setAttribute('data-tt-bo', 'want'); return false; }
+    // 2. 在最大宽度里自然排版，量出表格需要多宽
+    wrap.style.setProperty('--tt-bo-ml', Math.round(paneL - colL) + 'px');
+    wrap.style.setProperty('--tt-bo-w', maxW + 'px');
+    wrap.classList.add('tt-bo');
+    const tw = Math.ceil(table.getBoundingClientRect().width);
+    if (tw <= colW + 1 && !paneSide) { this.clearBreakout(table, wrap); table.setAttribute('data-tt-bo', 'want'); return false; }
+    // 3. 按位置放：默认左边和正文对齐往右扩，放不下再往左挪；始终不出编辑区
+    const w = Math.min(tw, maxW);
+    const clamp = (x) => Math.max(paneL, Math.min(x, paneR - w));
+    let x;
+    if (place === 'pane-left') x = paneL;
+    else if (place === 'pane-right') x = paneR - w;
+    else if (place === 'center') x = clamp((colL + colR) / 2 - w / 2);
+    else if (place === 'right') x = clamp(colR - w);
+    else x = clamp(colL);
+    wrap.style.setProperty('--tt-bo-ml', Math.round(x - colL) + 'px');
+    wrap.style.setProperty('--tt-bo-w', Math.round(w) + 'px');
+    wrap.classList.toggle('tt-bo-scroll', tw > w + 1 && wrap.classList.contains('el-table'));
+    // 外层宽度向上取整过，靠右 / 居中的位置让表格在里面也贴右 / 居中，边缘才对得齐
+    wrap.classList.toggle('tt-bo-end', place === 'right' || place === 'pane-right');
+    wrap.classList.toggle('tt-bo-mid', place === 'center');
+    this.boWrap.set(table, wrap);
+    table.setAttribute('data-tt-bo', 'on');
+    return true;
+  }
+
+  /** 编辑区、正文栏或表格本身大小变化（侧边栏、窗口、切换限制行宽、编辑内容）时重新排版。 */
+  observeBreakout(table, ctx) {
+    if (!this.boRO) {
+      const RO = (table.ownerDocument.defaultView || window).ResizeObserver;
+      if (!RO) return;
+      this.boRO = new RO((entries) => {
+        for (const en of entries) {
+          const el = en.target;
+          if (el.tagName === 'TABLE') this.boPending.add(el);
+          else el.querySelectorAll('table[data-tt-bo]').forEach((tb) => this.boPending.add(tb));
+        }
+        if (this.boFrame) return;
+        this.boFrame = requestAnimationFrame(() => {
+          this.boFrame = 0;
+          const list = Array.from(this.boPending);
+          this.boPending.clear();
+          for (const tb of list) {
+            if (!tb.isConnected || !tb.hasAttribute('data-tt-bo')) continue;
+            if (this.drag && this.drag.table === tb) continue; // 拖列宽时不挪表格，松手后再排
+            this.fixPlace(tb, this.placeOf.get(tb) || 'auto');
+          }
+        });
+      });
+    }
+    for (const el of [table, ctx.col, ctx.pane]) {
+      if (this.boObserved.has(el)) continue;
+      this.boObserved.add(el);
+      this.boRO.observe(el);
+    }
+  }
+
   /* ---------------- 表格位置 ---------------- */
 
   schedulePlace(table, place) {
@@ -3135,6 +3414,16 @@ class TableStudioPlugin extends Plugin {
     const old = this.placeFrames.get(table) || [];
     old.forEach((el) => el.classList.remove('tt-place-frame', 'tt-pf-left', 'tt-pf-center', 'tt-pf-right', 'tt-pf-block'));
     this.placeFrames.delete(table);
+    this.placeOf.set(table, place);
+    // 超出限制行宽：放得下就照常，放不下（或选了靠编辑栏左右）就超出
+    if (this.boWanted.get(table) && table.isConnected) {
+      if (this.layoutBreakout(table, place)) return;
+    } else {
+      this.clearBreakout(table);
+    }
+    // 没有超出时，「靠编辑栏左 / 右侧」按靠左 / 靠右处理
+    if (place === 'pane-left') place = 'left';
+    else if (place === 'pane-right') place = 'right';
     if (!table.isConnected || !place || place === 'auto') return;
     const host = table.closest('.cm-content, .markdown-preview-section, .markdown-preview-sizer, .callout-content, .markdown-embed-content')
       || table.closest('.markdown-rendered, .markdown-source-view');
@@ -3298,7 +3587,7 @@ class TableStudioPlugin extends Plugin {
 
   /**
    * 阅读视图里表格外面那层 .el-table 的样式（横向滚动、冻结滚动框、宽松行距的上下间距）
-   * 由这里加的 class 控制，代替 CSS 的 :has()。
+   * 由这里加的 class 控制，不用 CSS 父选择器。
    */
   syncWrap(table) {
     const w = table.parentElement;
@@ -3360,7 +3649,9 @@ class TableStudioPlugin extends Plugin {
 
   clearTable(table) {
     this.unwatchTable(table);
+    this.boWanted.delete(table);
     this.fixPlace(table, 'auto');
+    this.clearBreakout(table);
     this.tableState.delete(table);
     this.clearWidths(table);
     this.applyMerges(table, null);
@@ -3582,6 +3873,7 @@ class TableStudioPlugin extends Plugin {
     const d = this.drag;
     this.drag = null;
     if (!d) return;
+    if (d.table.hasAttribute('data-tt-bo')) this.schedulePlace(d.table, this.placeOf.get(d.table) || 'auto');
     const doc = d.table.ownerDocument;
     doc.body.classList.remove('tt-dragging');
     const u = this.ui.get(doc);
@@ -3739,6 +4031,8 @@ class TableStudioPlugin extends Plugin {
       .onClick(() => this.sub(() => this.densityMenu(table, e), pos)));
     menu.addItem((i) => i.setTitle(t('placeMenu')).setIcon('align-center-horizontal')
       .onClick(() => this.sub(() => this.placeMenu(table, e), pos)));
+    menu.addItem((i) => i.setTitle(t('breakoutMenu')).setIcon('move-horizontal')
+      .onClick(() => this.sub(() => this.breakoutMenu(table, e), pos)));
     menu.addSeparator();
     const fr = !!(e && e.freezeRow);
     const fc = !!(e && e.freezeCol);
@@ -3804,13 +4098,38 @@ class TableStudioPlugin extends Plugin {
   placeMenu(table, e) {
     const menu = new Menu();
     const own = e && e.place;
+    const bo = this.breakoutWanted(e);
     menu.addItem((i) => checked(i.setTitle(t('stFollow', { v: placeName(this.settings.place) })), !own)
       .onClick(() => this.patchTable(table, { place: undefined, touched: true })));
     menu.addSeparator();
+    // 允许超出行宽时，靠左 / 居中 / 靠右是相对正文而言，另外可以靠编辑栏左右
+    const names = bo ? { left: t('placeTextLeft'), center: t('placeTextCenter'), right: t('placeTextRight') } : { left: t('left'), center: t('center'), right: t('right') };
     for (const x of ['left', 'center', 'right']) {
-      menu.addItem((i) => checked(i.setTitle(t(x)).setIcon('align-' + x), own === x)
+      menu.addItem((i) => checked(i.setTitle(names[x]).setIcon('align-' + x), own === x)
         .onClick(() => this.patchTable(table, { place: x, touched: true })));
     }
+    menu.addSeparator();
+    if (bo) {
+      menu.addItem((i) => checked(i.setTitle(t('placePaneLeft')).setIcon('align-start-vertical'), own === 'pane-left')
+        .onClick(() => this.patchTable(table, { place: 'pane-left', touched: true })));
+      menu.addItem((i) => checked(i.setTitle(t('placePaneRight')).setIcon('align-end-vertical'), own === 'pane-right')
+        .onClick(() => this.patchTable(table, { place: 'pane-right', touched: true })));
+    } else {
+      menu.addItem((i) => { i.setTitle(t('placePaneHint')); if (typeof i.setDisabled === 'function') i.setDisabled(true); });
+    }
+    return menu;
+  }
+
+  breakoutMenu(table, e) {
+    const menu = new Menu();
+    const own = e ? e.breakout : undefined;
+    menu.addItem((i) => checked(i.setTitle(t('boFollow', { v: this.settings.breakout ? t('boOn') : t('boOff') })), own == null)
+      .onClick(() => this.patchTable(table, { breakout: undefined, touched: true })));
+    menu.addSeparator();
+    menu.addItem((i) => checked(i.setTitle(t('boOn')).setIcon('move-horizontal'), own === true)
+      .onClick(() => this.patchTable(table, { breakout: true, touched: true })));
+    menu.addItem((i) => checked(i.setTitle(t('boOff')).setIcon('fold-horizontal'), own === false)
+      .onClick(() => this.patchTable(table, { breakout: false, touched: true })));
     return menu;
   }
 
@@ -4596,7 +4915,7 @@ class TableStudioPlugin extends Plugin {
     const e = this.store.find(r.path, r.t, r.tables);
     const carry = {};
     if (e) {
-      for (const k of ['density', 'headerRow', 'headerCol', 'style', 'place', 'freezeRow', 'freezeCol', 'diag']) {
+      for (const k of ['density', 'headerRow', 'headerCol', 'style', 'place', 'freezeRow', 'freezeCol', 'diag', 'breakout']) {
         if (e[k] != null) carry[k] = e[k];
       }
       this.store.removeEntry(r.path, e);
@@ -4982,6 +5301,12 @@ class TableStudioSettingTab extends PluginSettingTab {
       for (const x of PLACES) d.addOption(x, placeName(x));
       d.setValue(s.place).onChange((v) => { s.place = v; save(); });
     });
+
+    new Setting(containerEl).setName(t('breakoutSet')).setDesc(t('breakoutSetDesc')).addToggle((x) =>
+      x.setValue(s.breakout).onChange((v) => { s.breakout = v; save(); }));
+
+    new Setting(containerEl).setName(t('breakoutMaxSet')).setDesc(t('breakoutMaxDesc')).addSlider((x) =>
+      x.setLimits(50, 100, 5).setValue(s.breakoutMax).setDynamicTooltip().onChange((v) => { s.breakoutMax = v; save(); }));
 
     new Setting(containerEl).setName(t('headerRowSet')).setDesc(t('headerRowSetDesc')).addToggle((x) =>
       x.setValue(s.headerRow).onChange((v) => { s.headerRow = v; save(); }));

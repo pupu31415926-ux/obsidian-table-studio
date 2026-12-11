@@ -21,7 +21,8 @@ Hover a table and click the **⋯** button at its top-left corner:
 - **Diagonal header**: draws a diagonal line in the top-left cell. Write two labels there separated by `/` or `\`, for example `Item/Month`: the left one appears bottom-left, the right one top-right
 - **Style**: Default, Minimal (no vertical lines), Three-line (academic), Striped rows, Borderless, Outline, Top and bottom lines, or Left and right lines
 - **Spacing**: Obsidian default, Comfortable or Spacious
-- **Table position**: left, center or right (or follow the default in settings)
+- **Table position**: left, center or right (or follow the default in settings). When the table may extend beyond the line width, you can also align it with the editor's left or right edge
+- **Beyond line width**: follow the setting, or let this table extend / keep it within the readable line length
 - **Freeze header row / first column**: long or wide tables scroll inside a box while the header row or first column stays in place
 - **Align text**: the cell, row or column you last clicked, the selected cells, rows or columns, or the whole table
 - **Background color**: the same targets as alignment, with eight theme-aware colors, your recently used colors and an eyedropper
@@ -57,6 +58,15 @@ Merged cells work in Live Preview, Reading view and PDF export, can be colored a
 
 ### Crosshair highlight
 Turn on **Crosshair highlight on hover** in settings to lightly highlight the row and column under the mouse, which makes large tables easier to read.
+
+### Wide tables beyond readable line length
+With Obsidian's **Readable line length** on, turn on **Let wide tables extend beyond readable line length** in settings (off by default). Tables that don't fit the text column can then extend up to the editor width, while paragraphs keep the readable line length.
+- Only tables that don't fit extend; narrower tables stay as they are.
+- By default the table's left edge stays aligned with the text and it extends to the right, moving left only when it needs more room.
+- **Table position** decides where an extended table goes: aligned with the text (left, center or right), or against the editor's left or right edge.
+- **Maximum width** (50–100% of the editor) limits how far tables extend.
+- Turn it on or off for a single table from the ⋯ menu.
+- It follows changes automatically: resizing the window or sidebars, toggling readable line length, or a table getting wider as you edit it.
 
 ### Eyedropper
 Choose **Eyedropper** in the color menu. A Photoshop-style ring shows the color under the pointer (top half) next to the cell's current color (bottom half).
@@ -95,6 +105,7 @@ Settings follow a table when you edit cells, add or delete rows, rename headers,
 - When sorting, English text comes after Chinese.
 - Per-column text wrapping supports up to 32 columns.
 - Full-screen color picking is available on Windows and macOS only.
+- Tables inside callouts, lists, quotes and embedded notes don't extend beyond the line width.
 - Translations other than English and Chinese were written without a native-speaker review. Corrections are welcome.
 
 ## Installation
@@ -138,7 +149,8 @@ The plugin makes no network requests and collects no data. The eyedropper's scre
 - 斜线表头：左上角格子画一条斜线。在格子里用 `/` 或 `\` 分隔两个标题，例如 `项目/月份`：左边的显示在左下，右边的显示在右上
 - 样式：默认 / 极简（无竖线）/ 三线表 / 斑马纹 / 无框 / 仅外框 / 仅上下线 / 仅左右线
 - 行距：Obsidian 默认 / 舒适 / 宽松
-- 表格位置：靠左 / 居中 / 靠右（或跟随设置里的默认值）
+- 表格位置：靠左 / 居中 / 靠右（或跟随设置里的默认值）；允许超出行宽时，还可以选与正文左对齐 / 以正文为中心 / 与正文右对齐 / 靠编辑栏左侧 / 靠编辑栏右侧
+- 超出行宽：跟随设置，或这张表单独设为超出 / 不超出
 - 冻结标题行 / 首列：长表格或宽表格在框内滚动，标题行和首列保持不动
 - 文字对齐：最后点击的单元格、行或列，选中的单元格、行或列，或整个表格
 - 背景色：对象同上；8 种跟随主题的颜色、最近使用的颜色和吸管取色
@@ -160,6 +172,15 @@ The plugin makes no network requests and collects no data. The eyedropper's scre
 **合并单元格**：在实时预览里选中一块矩形区域，点工具条上的「合并单元格」。如果其他格子里也有内容，可以选择只保留左上角内容，或者把内容合并到一起。合并信息用和 Sheets Extended 插件相同的写法存进笔记：格子里只写 `<` 表示和左边合并，只写 `^` 表示和上面合并。合并后的格子在实时预览、阅读视图和导出 PDF 中都会显示，可以照常染色和对齐；复制为 HTML / LaTeX 时也会保留。实时预览里用 Tab 或方向键移动时，光标会跳过被合并盖住的格子。标题行可以横向合并，但不能和下面的行合并；有跨行合并时不能排序。
 
 **悬停十字高亮**：在设置里开启后，鼠标所在的行和列会淡淡高亮，方便看大表格。
+
+**表格超出限制行宽**：开启 Obsidian 的「限制行宽」后，在插件设置里打开「表格可以超出限制行宽」（默认关闭），放不下的表格就可以超出正文宽度，最多扩到编辑区宽度，正文段落仍保持限制行宽。
+- 只有放不下的表格才会超出，窄表格不变。
+- 默认表格左边和正文对齐、往右扩，空间不够时才往左挪。
+- 「表格位置」决定超出的表格放在哪里：与正文左对齐 / 以正文为中心 / 与正文右对齐，或靠编辑栏左侧 / 右侧。
+- 「超出时的最大宽度」（编辑区宽度的 50%～100%）限制最多扩多宽。
+- 每张表可以在 ⋯ 菜单里单独开关。
+- 调整窗口或侧边栏、切换限制行宽、编辑时表格变宽，都会自动重新排版。
+- 标注框（callout）、列表、引用和嵌入笔记里的表格不会超出。
 
 **吸管取色**：在颜色菜单里选「吸管取色」，出现 Photoshop 风格的取色环：上半是鼠标下的颜色，下半是格子当前的颜色。单击或按 Enter 取色，Esc 或右键取消。
 - Windows 和 macOS：可以在整个屏幕上取色，包括其他软件、桌面和其他显示器。开始取色时插件会截取屏幕画面并全屏显示，取完立即删除。
