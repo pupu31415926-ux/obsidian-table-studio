@@ -1581,44 +1581,85 @@ class TableStudioPlugin extends Plugin {
     table.setAttribute('data-tt-bo', 'want');
     const prev = this.boWrap.get(table);
     if (prev && prev !== wrap) this.clearBreakout(table);
-    // 1. 量正文栏（外层块不加宽时的位置）和编辑区的内容宽度
-    wrap.classList.remove('tt-bo');
+    const px = (v) => parseFloat(v) || 0;
+    const giveUp = () => { this.clearBreakout(table, wrap); table.setAttribute('data-tt-bo', 'want'); return false; };
+
+    // 1. 不加宽时的状态：外层块的位置、它留给表格的空间，以及正文、编辑区的范围
+    wrap.classList.remove('tt-bo', 'tt-bo-scroll', 'tt-bo-end', 'tt-bo-mid');
+    const ws = win.getComputedStyle(wrap);
     const r0 = wrap.getBoundingClientRect();
+    // 外层块自带的内边距（实时预览的表格四周留了 16px 给增删行列的按钮和拖动手柄），不算表格的空间
+    const chromeL = px(ws.paddingLeft) + px(ws.borderLeftWidth);
+    const chromeR = px(ws.paddingRight) + px(ws.borderRightWidth);
+    const base = r0.left - px(ws.marginLeft); // 外层块 margin-left 为 0 时的左边位置
+    const natAvail = wrap.clientWidth - px(ws.paddingLeft) - px(ws.paddingRight); // 原来留给表格的宽度
+    const text = this.textEdges(col, win);
     const ps = win.getComputedStyle(pane);
     const pr = pane.getBoundingClientRect();
-    const paneL = pr.left + pane.clientLeft + (parseFloat(ps.paddingLeft) || 0);
-    const paneR = pr.left + pane.clientLeft + pane.clientWidth - (parseFloat(ps.paddingRight) || 0);
-    const colL = r0.left;
-    const colR = r0.right;
-    const colW = colR - colL;
+    const outerL = pr.left + pane.clientLeft;
+    const outerR = outerL + pane.clientWidth;
+    const paneL = outerL + px(ps.paddingLeft);
+    const paneR = outerR - px(ps.paddingRight);
+    // 表格本身能放的范围：编辑区内容区；按钮所在的内边距可以伸进编辑区的留白，但不能超出编辑区
+    const minL = Math.max(paneL, outerL + chromeL);
+    const maxR = Math.min(paneR, outerR - chromeR);
     const pct = Math.min(100, Math.max(30, Number(this.settings.breakoutMax) || 100));
-    const maxW = Math.max(colW, Math.floor((paneR - paneL) * pct / 100));
+    const room = maxR - minL;
+    const maxW = Math.min(room, Math.max(natAvail, Math.floor((paneR - paneL) * pct / 100)));
     const paneSide = place === 'pane-left' || place === 'pane-right';
-    if (maxW <= colW + 1 && !paneSide) { this.clearBreakout(table, wrap); table.setAttribute('data-tt-bo', 'want'); return false; }
-    // 2. 在最大宽度里自然排版，量出表格需要多宽
-    wrap.style.setProperty('--tt-bo-ml', Math.round(paneL - colL) + 'px');
-    wrap.style.setProperty('--tt-bo-w', maxW + 'px');
+    if (maxW <= natAvail + 1 && !paneSide) return giveUp();
+
+    // 2. 在最大宽度里让表格自然排版，量出它需要多宽
+    const apply = (tableL, w) => {
+      wrap.style.setProperty('--tt-bo-ml', (tableL - chromeL - base).toFixed(2) + 'px');
+      wrap.style.setProperty('--tt-bo-w', (w + chromeL + chromeR).toFixed(2) + 'px');
+    };
+    apply(minL, maxW);
     wrap.classList.add('tt-bo');
-    const tw = Math.ceil(table.getBoundingClientRect().width);
-    if (tw <= colW + 1 && !paneSide) { this.clearBreakout(table, wrap); table.setAttribute('data-tt-bo', 'want'); return false; }
-    // 3. 按位置放：默认左边和正文对齐往右扩，放不下再往左挪；始终不出编辑区
-    const w = Math.min(tw, maxW);
-    const clamp = (x) => Math.max(paneL, Math.min(x, paneR - w));
-    let x;
-    if (place === 'pane-left') x = paneL;
-    else if (place === 'pane-right') x = paneR - w;
-    else if (place === 'center') x = clamp((colL + colR) / 2 - w / 2);
-    else if (place === 'right') x = clamp(colR - w);
-    else x = clamp(colL);
-    wrap.style.setProperty('--tt-bo-ml', Math.round(x - colL) + 'px');
-    wrap.style.setProperty('--tt-bo-w', Math.round(w) + 'px');
+    const tw = table.getBoundingClientRect().width;
+    if (tw <= natAvail + 1 && !paneSide) return giveUp();
+
+    // 3. 按位置放表格本身：默认左边和正文对齐往右扩，放不下再往左挪；始终不出编辑区
+    let w = Math.min(Math.ceil(tw), maxW);
+    // 表格左边应该在哪（按表格实际宽度 tw0 算，靠右 / 居中才对得齐）
+    const want = (tw0) => {
+      const clamp = (x) => Math.max(minL, Math.min(x, maxR - tw0));
+      if (place === 'pane-left') return minL;
+      if (place === 'pane-right') return maxR - tw0;
+      if (place === 'center') return clamp((text.l + text.r) / 2 - tw0 / 2);
+      if (place === 'right') return clamp(text.r - tw0);
+      return clamp(text.l);
+    };
+    apply(want(w), w);
+    // 4. 按实际结果校正：还有横向滚动条就把外层再放宽一点（按钮等可能伸出表格），表格位置有偏差就挪回来
+    for (let k = 0; k < 3; k++) {
+      const over = wrap.scrollWidth - wrap.clientWidth;
+      if (over > 0.5 && w + over <= room + 0.5) { w += over; apply(want(w), w); continue; }
+      const tr = table.getBoundingClientRect();
+      const dx = want(Math.min(tr.width, w)) - tr.left;
+      if (Math.abs(dx) > 0.5) {
+        const ml = parseFloat(wrap.style.getPropertyValue('--tt-bo-ml')) || 0;
+        wrap.style.setProperty('--tt-bo-ml', (ml + dx).toFixed(2) + 'px');
+        continue;
+      }
+      break;
+    }
     wrap.classList.toggle('tt-bo-scroll', tw > w + 1 && wrap.classList.contains('el-table'));
-    // 外层宽度向上取整过，靠右 / 居中的位置让表格在里面也贴右 / 居中，边缘才对得齐
-    wrap.classList.toggle('tt-bo-end', place === 'right' || place === 'pane-right');
-    wrap.classList.toggle('tt-bo-mid', place === 'center');
     this.boWrap.set(table, wrap);
     table.setAttribute('data-tt-bo', 'on');
     return true;
+  }
+
+  /** 正文文字的左右边界：实时预览按正文行，阅读视图按正文栏的内容区。 */
+  textEdges(col, win) {
+    const line = col.querySelector(':scope > .cm-line');
+    const el = line || col;
+    const cs = win.getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    return {
+      l: r.left + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.paddingLeft) || 0),
+      r: r.right - (parseFloat(cs.borderRightWidth) || 0) - (parseFloat(cs.paddingRight) || 0),
+    };
   }
 
   /** 编辑区、正文栏或表格本身大小变化（侧边栏、窗口、切换限制行宽、编辑内容）时重新排版。 */
