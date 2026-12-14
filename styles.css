@@ -108,6 +108,8 @@ body.tt-dragging * { user-select: none !important; }
    ========================================================= */
 table.tt-sized {
   table-layout: fixed;
+  width: var(--tt-total) !important;
+  min-width: var(--tt-total) !important;
   max-width: none !important;
 }
 table.tt-sized > * > tr > th,
@@ -636,6 +638,13 @@ table.tt-managed > * > tr > [data-tt-diag]:focus-within::after {
     margin-left: 0 !important;
     width: auto !important;
   }
+}
+
+/* 撤销提示里的「撤销」链接 */
+.notice .tt-undo-link {
+  color: var(--text-accent, inherit);
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /* =========================================================

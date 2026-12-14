@@ -22,6 +22,32 @@
 const obsidian = require('obsidian');
 const { Plugin, PluginSettingTab, Setting, MarkdownView, Menu, Notice, TFile, setIcon } = obsidian;
 
+const UNDO_LIMIT = 20;
+
+/** 当前活动窗口的 document（笔记在新窗口打开时也对）。 */
+function activeDocumentOf() {
+  try { if (typeof activeDocument !== 'undefined' && activeDocument) return activeDocument; } catch (e) { /* ignore */ }
+  return document;
+}
+
+/** 根据改动的字段给撤销提示选文字。 */
+function undoLabelFor(fields) {
+  const k = Object.keys(fields).filter((x) => x !== 'touched');
+  const has = (re) => k.some((x) => re.test(x));
+  if (has(/Color/)) return 'uColor';
+  if (has(/Align/)) return 'uAlign';
+  if (has(/Wrap/)) return 'uWrap';
+  if (has(/^widths$/)) return 'uWidth';
+  if (has(/^style$/)) return 'uStyle';
+  if (has(/^density$/)) return 'uSpacing';
+  if (has(/^header(Row|Col)$/)) return 'uHeader';
+  if (has(/^freeze/)) return 'uFreeze';
+  if (has(/^place$/)) return 'uPlace';
+  if (has(/^breakout$/)) return 'uBreakout';
+  if (has(/^diag$/)) return 'uDiag';
+  return 'uTable';
+}
+
 const DEFAULT_SETTINGS = {
   language: 'auto',
   enableReading: true,
@@ -38,6 +64,7 @@ const DEFAULT_SETTINGS = {
   valign: 'middle',
   breakout: false,
   breakoutMax: 100,
+  undoToast: true,
   selStats: true,
   crosshair: false,
 };
@@ -989,6 +1016,7 @@ const PICKER_HTML = `<!doctype html><html><head><meta charset="utf-8"><title>TS-
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;cursor:none;user-select:none;-webkit-user-select:none}
 #shot{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block;pointer-events:none}
 #c{display:none;position:fixed;left:0;top:0;width:0;height:0;pointer-events:none}
+#c.on{display:block}
 .f,.r{position:absolute;border-radius:50%}
 .f{left:-52px;top:-52px;width:104px;height:104px;background:#8c8c8c;box-shadow:0 0 0 1px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.35);-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 59%,#000 calc(59% + .5px))}
 .r{left:-46px;top:-46px;width:92px;height:92px;background:linear-gradient(to bottom,var(--new,#fff) 0 50%,var(--cur,#fff) 50% 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 66%,#000 calc(66% + .5px))}
@@ -1014,14 +1042,14 @@ var ix=Math.min(w-1,Math.max(0,Math.floor(px*w/innerWidth))),iy=Math.min(h-1,Mat
 var d=ctx.getImageData(ix,iy,1,1).data;return '#'+[d[0],d[1],d[2]].map(function(v){return (v<16?'0':'')+v.toString(16)}).join('')}
 function draw(){raf=0;if(x<0)return;var h=at(x,y);if(!h)return;
 c.style.transform='translate('+x+'px,'+y+'px)';ring.style.setProperty('--new',h);hex.textContent=h.toUpperCase();
-c.classList.toggle('up',y>innerHeight-110);c.style.display='block'}
+c.classList.toggle('up',y>innerHeight-110);c.classList.add('on')}
 function ready(){var cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;
 ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);draw();if(!done)document.title='TS-READY'}
 if(!img.getAttribute('src'))finish('TS-ERROR');
 else if(img.complete&&img.naturalWidth)ready();
 else{img.onload=ready;img.onerror=function(){finish('TS-ERROR')}}
 addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(draw)});
-document.documentElement.addEventListener('mouseleave',function(){c.style.display='none';x=-1});
+document.documentElement.addEventListener('mouseleave',function(){c.classList.remove('on');x=-1});
 addEventListener('mousedown',function(e){e.preventDefault();if(e.button!==0){finish('TS-CANCEL');return}
 x=e.clientX;y=e.clientY;var h=at(x,y);finish(h?'TS-PICK:'+h:'TS-CANCEL')});
 addEventListener('contextmenu',function(e){e.preventDefault()});
@@ -1068,6 +1096,9 @@ class TableStudioPlugin extends Plugin {
     this.mergeModels = new WeakMap();
     this.diagState = new WeakMap();
     this.xh = null;
+    this.undoStack = [];
+    this.undoTx = null;
+    this.undoNotice = null;
     this.tableWatch = new Map();
     this.placeFrames = new WeakMap();
     this.placeOf = new WeakMap();
@@ -1104,7 +1135,7 @@ class TableStudioPlugin extends Plugin {
     for (const mo of this.tableWatch.values()) mo.disconnect();
     this.tableWatch.clear();
     if (this.boRO) { this.boRO.disconnect(); this.boRO = null; }
-    if (this.boFrame) cancelAnimationFrame(this.boFrame);
+    if (this.boFrame) (this.boFrameWin || window).cancelAnimationFrame(this.boFrame);
     this.cancelEyedropper();
     if (this.saveTimer) { clearTimeout(this.saveTimer); this.saveData(this.data); }
     if (this.btnHideTimer) clearTimeout(this.btnHideTimer);
@@ -1674,7 +1705,10 @@ class TableStudioPlugin extends Plugin {
           else el.querySelectorAll('table[data-tt-bo]').forEach((tb) => this.boPending.add(tb));
         }
         if (this.boFrame) return;
-        this.boFrame = requestAnimationFrame(() => {
+        const first = entries[0] && entries[0].target;
+        const win = (first && first.ownerDocument && first.ownerDocument.defaultView) || window;
+        this.boFrameWin = win;
+        this.boFrame = win.requestAnimationFrame(() => {
           this.boFrame = 0;
           const list = Array.from(this.boPending);
           this.boPending.clear();
@@ -1873,9 +1907,9 @@ class TableStudioPlugin extends Plugin {
       if (cells[i].style.getPropertyValue('--tt-pct') !== pct) cells[i].style.setProperty('--tt-pct', pct);
     }
     if (table.style.getPropertyValue('--tt-total') !== total + 'px') table.style.setProperty('--tt-total', total + 'px');
-    table.classList.add('tt-sized');
-    table.style.width = total + 'px';
-    table.style.minWidth = total + 'px';
+    table.classList.add('tt-sized'); // 表格总宽由样式表按 --tt-total 设置
+    // 旧版本直接写在表格上的宽度清掉
+    if (table.style.width) { table.style.removeProperty('width'); table.style.removeProperty('min-width'); }
     this.syncWrap(table);
   }
 
@@ -2151,6 +2185,7 @@ class TableStudioPlugin extends Plugin {
       if (!d.wasSized) this.clearWidths(d.table);
       return;
     }
+    this.beginUndo(d.r.path, 'uWidth');
     this.store.patch(d.r.path, d.r.t, d.r.tables, { widths: d.widths });
     this.refreshAll();
   }
@@ -2915,6 +2950,7 @@ class TableStudioPlugin extends Plugin {
     for (const i of cols) if (ckeys[i] != null) colAlign[ckeys[i]] = { v: align, s: seq };
     const fields = { colAlign, touched: true };
     if (tg.kind === 'table') { fields.rowAlign = undefined; fields.cellAlign = undefined; }
+    this.beginUndo(r.path, undoLabelFor(fields));
     this.store.patch(r.path, r.t, r.tables, fields);
     await this.editTable(r, alignTransform(cols, align));
     this.refreshAll();
@@ -2932,6 +2968,7 @@ class TableStudioPlugin extends Plugin {
       const seq = this.nextSeq();
       rows.forEach((i) => { if (keys[i] != null) list.push({ k: keys[i], i, v, s: seq }); });
     }
+    this.beginUndo(r.path, undoLabelFor({ [field]: 1 }));
     this.store.patch(r.path, r.t, r.tables, { [field]: list.length ? list : undefined, touched: true });
     this.processTable(table, true);
     this.refreshAll();
@@ -2950,6 +2987,7 @@ class TableStudioPlugin extends Plugin {
       if (n == null) continue;
       if (v == null) delete obj[n]; else obj[n] = withSeq ? { v, s: seq } : v;
     }
+    this.beginUndo(r.path, undoLabelFor({ [field]: 1 }));
     this.store.patch(r.path, r.t, r.tables, { [field]: Object.keys(obj).length ? obj : undefined, touched: true });
     this.processTable(table, true);
     this.refreshAll();
@@ -2970,6 +3008,7 @@ class TableStudioPlugin extends Plugin {
         if (keys[i] != null && names[j] != null) list.push({ k: keys[i], i, c: names[j], ci: j, v, s: seq });
       });
     }
+    this.beginUndo(r.path, undoLabelFor({ [field]: 1 }));
     this.store.patch(r.path, r.t, r.tables, { [field]: list.length ? list : undefined, touched: true });
     this.processTable(table, true);
     this.refreshAll();
@@ -3101,6 +3140,7 @@ class TableStudioPlugin extends Plugin {
   patchTable(table, fields) {
     const r = this.resolve(table);
     if (!r) { new Notice(t('unresolved')); return; }
+    this.beginUndo(r.path, undoLabelFor(fields));
     this.store.patch(r.path, r.t, r.tables, fields);
     this.processTable(table, true);
     this.refreshAll();
@@ -3112,6 +3152,7 @@ class TableStudioPlugin extends Plugin {
     const widths = this.measure(table);
     for (const c of cols) widths[c] = this.naturalWidth(table, c);
     this.applyWidths(table, widths);
+    this.beginUndo(r.path, 'uWidth');
     this.store.patch(r.path, r.t, r.tables, { widths });
     this.processTable(table, true);
     this.refreshAll();
@@ -3126,6 +3167,7 @@ class TableStudioPlugin extends Plugin {
     const avail = Math.max(n * this.settings.minWidth, (host ? host.clientWidth : 600) - 2);
     const widths = new Array(n).fill(Math.floor(avail / n));
     this.applyWidths(table, widths);
+    this.beginUndo(r.path, 'uWidth');
     this.store.patch(r.path, r.t, r.tables, { widths });
     this.processTable(table, true);
     this.refreshAll();
@@ -3135,6 +3177,7 @@ class TableStudioPlugin extends Plugin {
     const r = this.resolve(table);
     this.clearWidths(table);
     if (!r) return;
+    this.beginUndo(r.path, 'uWidth');
     this.store.patch(r.path, r.t, r.tables, { widths: null });
     this.processTable(table, true);
     this.refreshAll();
@@ -3143,6 +3186,7 @@ class TableStudioPlugin extends Plugin {
   clearAdjustments(table) {
     const r = this.resolve(table);
     if (!r) return;
+    this.beginUndo(r.path, 'uClear');
     this.store.remove(r.path, r.t, r.tables);
     this.processTable(table, true);
     this.refreshAll();
@@ -3206,6 +3250,7 @@ class TableStudioPlugin extends Plugin {
   }
 
   async transposeResolved(r) {
+    this.dropUndo(r.path);
     const e = this.store.find(r.path, r.t, r.tables);
     const carry = {};
     if (e) {
@@ -3247,6 +3292,7 @@ class TableStudioPlugin extends Plugin {
     const tabs = parseTables(pre.newText);
     const nt = tabs.find((x) => x.start === pre.start);
     const e = this.store.find(r.path, pre.t, parseTables(text));
+    this.dropUndo(r.path);
     let backup = null;
     if (e && nt) {
       backup = JSON.parse(JSON.stringify(e));
@@ -3487,9 +3533,128 @@ class TableStudioPlugin extends Plugin {
     ed.setCursor({ line, ch: cellStartCh(ed.getLine(line), tj) });
   }
 
+  /* ---------------- 撤销表格设置 ---------------- */
+
+  /**
+   * 用户操作修改插件数据（颜色、样式、列宽等）之前调用：记下这篇笔记表格设置的快照。
+   * 同一次操作（同一轮事件）里改了多处算一步。合并、排序这类直接改笔记内容的操作不走这里（用 Ctrl+Z）。
+   */
+  beginUndo(paths, label) {
+    if (!Array.isArray(paths)) paths = [paths];
+    let tx = this.undoTx;
+    if (!tx) {
+      tx = this.undoTx = { label, snaps: {} };
+      setTimeout(() => this.commitUndo(tx), 0);
+    }
+    for (const p of paths) if (!(p in tx.snaps)) tx.snaps[p] = this.snapshotOf(p);
+  }
+
+  snapshotOf(path) {
+    const v = this.data.tables[path];
+    return v ? JSON.stringify(v) : null;
+  }
+
+  commitUndo(tx) {
+    if (this.undoTx === tx) this.undoTx = null;
+    if (!Object.keys(tx.snaps).some((p) => this.snapshotOf(p) !== tx.snaps[p])) return; // 实际没变
+    this.undoStack.push(tx);
+    if (this.undoStack.length > UNDO_LIMIT) this.undoStack.shift();
+    if (this.settings.undoToast) this.showUndoToast(tx);
+  }
+
+  showUndoToast(tx) {
+    this.hideUndoToast();
+    const doc = activeDocumentOf();
+    const frag = doc.createDocumentFragment();
+    const msg = doc.createElement('span');
+    msg.textContent = t(tx.label) + ' · ';
+    const link = doc.createElement('a');
+    link.className = 'tt-undo-link';
+    link.textContent = t('undo');
+    link.addEventListener('click', (e) => { e.preventDefault(); this.undo(tx); });
+    frag.appendChild(msg);
+    frag.appendChild(link);
+    this.undoNotice = new Notice(frag, 5000);
+  }
+
+  hideUndoToast() {
+    if (this.undoNotice && typeof this.undoNotice.hide === 'function') {
+      try { this.undoNotice.hide(); } catch (e) { /* ignore */ }
+    }
+    this.undoNotice = null;
+  }
+
+  /** 撤销最近一步（点提示里的「撤销」时只撤销那一步，而且它得是最近一步）。 */
+  undo(tx) {
+    const st = this.undoStack;
+    if (tx && st[st.length - 1] !== tx) return;
+    if (!st.length) { new Notice(t('undoEmpty')); return; }
+    const last = st.pop();
+    for (const p of Object.keys(last.snaps)) {
+      const v = last.snaps[p];
+      if (v == null) delete this.data.tables[p];
+      else this.data.tables[p] = JSON.parse(v);
+    }
+    this.hideUndoToast();
+    this.requestSave();
+    this.refreshAll();
+    new Notice(t('undone'));
+  }
+
+  /** 笔记内容被改写（合并、排序、转置…）后，这篇笔记之前的撤销记录不再适用。 */
+  dropUndo(path) {
+    this.undoStack = this.undoStack.filter((tx) => !(path in tx.snaps));
+  }
+
+  /* ---------------- 清理失效的设置记录 ---------------- */
+
+  /**
+   * 找出再也对应不上任何表格的设置记录。匹配规则和 TableStore.find 一致，而且宁可少删：
+   * 表头完全一样的、或者列名一半以上相同（插件下次打开时还能认回来）的都不算失效。
+   */
+  async findOrphans() {
+    const out = [];
+    for (const path of Object.keys(this.data.tables)) {
+      const list = this.data.tables[path] || [];
+      const f = this.app.vault.getAbstractFileByPath(path);
+      if (!(f instanceof TFile)) { list.forEach((e) => out.push({ path, e })); continue; }
+      let text;
+      try { text = await this.app.vault.cachedRead(f); } catch (err) { continue; }
+      const tables = parseTables(text);
+      const free = tables.filter((y) => !list.some((x) => TableStore.exact(x, y)));
+      for (const x of list) {
+        if (tables.some((y) => TableStore.exact(x, y))) continue;
+        if (free.some((y) => nameSimilarity(x.names || [], y.names) >= 0.5)) continue;
+        out.push({ path, e: x });
+      }
+    }
+    return out;
+  }
+
+  async cleanOrphans() {
+    const found = await this.findOrphans();
+    if (!found.length) return 0;
+    const paths = Array.from(new Set(found.map((x) => x.path)));
+    this.beginUndo(paths, 'uClean');
+    for (const p of paths) {
+      const drop = new Set(found.filter((x) => x.path === p).map((x) => x.e));
+      const next = (this.data.tables[p] || []).filter((e) => !drop.has(e));
+      if (next.length) this.data.tables[p] = next; else delete this.data.tables[p];
+    }
+    this.requestSave();
+    this.refreshAll();
+    return found.length;
+  }
+
   /* ---------------- 命令 ---------------- */
 
   addCommands() {
+    this.addCommand({
+      id: 'undo-table-settings',
+      name: t('cmdUndo'),
+      callback: () => this.undo(),
+    });
+
     this.addCommand({
       id: 'reset-all-tables-in-note',
       name: t('cmdResetNote'),
@@ -3497,6 +3662,7 @@ class TableStudioPlugin extends Plugin {
         const f = this.app.workspace.getActiveFile();
         if (!f) return false;
         if (!checking) {
+          this.beginUndo(f.path, 'uResetNote');
           delete this.data.tables[f.path];
           this.requestSave();
           this.refreshAll();
@@ -3526,7 +3692,7 @@ class TableStudioPlugin extends Plugin {
       editorCheckCallback: (checking, editor, view) => {
         const r = tableAtCursor(editor, view);
         if (!r) return false;
-        if (!checking) { this.store.remove(r.path, r.t, r.tables); this.refreshAll(); }
+        if (!checking) { this.beginUndo(r.path, 'uClear'); this.store.remove(r.path, r.t, r.tables); this.refreshAll(); }
         return true;
       },
     });
@@ -3630,6 +3796,9 @@ class TableStudioSettingTab extends PluginSettingTab {
     new Setting(containerEl).setName(t('crosshairSet')).setDesc(t('crosshairDesc')).addToggle((x) =>
       x.setValue(s.crosshair).onChange((v) => { s.crosshair = v; if (!v) p.clearCrosshair(); save(); }));
 
+    new Setting(containerEl).setName(t('undoToastSet')).setDesc(t('undoToastDesc')).addToggle((x) =>
+      x.setValue(s.undoToast).onChange((v) => { s.undoToast = v; if (!v) p.hideUndoToast(); p.requestSave(); }));
+
     new Setting(containerEl).setName(t('secWidth')).setHeading();
 
     const num = (name, desc, key, lo, hi) => new Setting(containerEl).setName(name).setDesc(desc)
@@ -3652,16 +3821,37 @@ class TableStudioSettingTab extends PluginSettingTab {
     new Setting(containerEl).setName(t('enableLive')).addToggle((x) =>
       x.setValue(s.enableLivePreview).onChange((v) => { s.enableLivePreview = v; save(); }));
 
+    new Setting(containerEl).setName(t('secData')).setHeading();
+
     new Setting(containerEl)
       .setName(t('clear'))
       .setDesc(t('clearDesc', { n: p.store.count() }))
       .addButton((b) => b.setButtonText(t('clearBtn')).setWarning().onClick(() => {
+        p.beginUndo(Object.keys(p.data.tables), 'uClearAll');
         p.data.tables = {};
         p.requestSave();
         p.refreshAll();
         new Notice(t('cleared'));
         this.display();
       }));
+
+    // 失效的设置记录（表格已删除或改得认不出来）
+    let cleanBtn = null;
+    const clean = new Setting(containerEl).setName(t('cleanSet')).setDesc(t('cleanChecking')).addButton((b) => {
+      cleanBtn = b;
+      b.setButtonText(t('cleanBtn')).setDisabled(true).onClick(async () => {
+        b.setDisabled(true);
+        const n = await p.cleanOrphans();
+        if (!s.undoToast) new Notice(t('cleanDone', { n }));
+        refreshOrphans();
+      });
+    });
+    const refreshOrphans = async () => {
+      const found = await p.findOrphans();
+      clean.setDesc(found.length ? t('cleanDesc', { n: found.length }) : t('cleanNone'));
+      if (cleanBtn) cleanBtn.setDisabled(!found.length);
+    };
+    refreshOrphans();
   }
 }
 

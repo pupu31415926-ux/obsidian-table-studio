@@ -22,6 +22,32 @@
 const obsidian = require('obsidian');
 const { Plugin, PluginSettingTab, Setting, MarkdownView, Menu, Notice, TFile, setIcon } = obsidian;
 
+const UNDO_LIMIT = 20;
+
+/** 当前活动窗口的 document（笔记在新窗口打开时也对）。 */
+function activeDocumentOf() {
+  try { if (typeof activeDocument !== 'undefined' && activeDocument) return activeDocument; } catch (e) { /* ignore */ }
+  return document;
+}
+
+/** 根据改动的字段给撤销提示选文字。 */
+function undoLabelFor(fields) {
+  const k = Object.keys(fields).filter((x) => x !== 'touched');
+  const has = (re) => k.some((x) => re.test(x));
+  if (has(/Color/)) return 'uColor';
+  if (has(/Align/)) return 'uAlign';
+  if (has(/Wrap/)) return 'uWrap';
+  if (has(/^widths$/)) return 'uWidth';
+  if (has(/^style$/)) return 'uStyle';
+  if (has(/^density$/)) return 'uSpacing';
+  if (has(/^header(Row|Col)$/)) return 'uHeader';
+  if (has(/^freeze/)) return 'uFreeze';
+  if (has(/^place$/)) return 'uPlace';
+  if (has(/^breakout$/)) return 'uBreakout';
+  if (has(/^diag$/)) return 'uDiag';
+  return 'uTable';
+}
+
 const DEFAULT_SETTINGS = {
   language: 'auto',
   enableReading: true,
@@ -38,6 +64,7 @@ const DEFAULT_SETTINGS = {
   valign: 'middle',
   breakout: false,
   breakoutMax: 100,
+  undoToast: true,
   selStats: true,
   crosshair: false,
 };
@@ -186,6 +213,35 @@ const STRINGS = {
     eyedropper: "Eyedropper",
     edHint: "Click to pick · Esc to cancel",
     edPermission: "To pick colors from the whole screen, allow Obsidian in System Settings → Privacy & Security → Screen Recording (Screen & System Audio Recording), then restart Obsidian. Using the system color picker for now.",
+    cmdUndo: "Undo the last table setting change",
+    undoToastSet: "Offer undo after changing a table",
+    undoToastDesc: "After a color, style, width or other table setting changes, show a short notice with an Undo link. The undo command works either way.",
+    undo: "Undo",
+    undone: "Undone",
+    undoEmpty: "Nothing to undo",
+    uColor: "Background color changed",
+    uAlign: "Alignment changed",
+    uWrap: "Text wrapping changed",
+    uWidth: "Column widths changed",
+    uStyle: "Table style changed",
+    uSpacing: "Spacing changed",
+    uHeader: "Header highlighting changed",
+    uFreeze: "Freezing changed",
+    uPlace: "Table position changed",
+    uBreakout: "Line width setting changed",
+    uDiag: "Diagonal header changed",
+    uClear: "Table adjustments cleared",
+    uResetNote: "All tables in this note reset",
+    uClean: "Unused table settings cleaned up",
+    uClearAll: "All table settings cleared",
+    uTable: "Table settings changed",
+    secData: "Data",
+    cleanSet: "Unused table settings",
+    cleanChecking: "Checking…",
+    cleanBtn: "Clean up",
+    cleanDesc: "{n} saved settings no longer match any table (the table was deleted or changed beyond recognition). Settings for tables whose header was only edited are kept.",
+    cleanNone: "Every saved setting matches a table.",
+    cleanDone: "Cleaned up {n} unused settings",
     breakoutMenu: "Beyond line width…",
     boFollow: "Follow settings ({v})",
     boOn: "Extend beyond line width",
@@ -359,6 +415,35 @@ const STRINGS = {
     eyedropper: "吸管取色",
     edHint: "单击取色 · Esc 取消",
     edPermission: "要从整个屏幕取色并使用取色环，请在「系统设置 → 隐私与安全性 → 屏幕录制（或“屏幕与系统录音”）」中允许 Obsidian，然后重启 Obsidian。本次先使用系统取色器。",
+    cmdUndo: "撤销上一次表格设置",
+    undoToastSet: "修改后显示撤销提示",
+    undoToastDesc: "更改颜色、样式、列宽等表格设置后，右下角短暂显示提示，点「撤销」即可恢复。关闭后仍可用撤销命令。",
+    undo: "撤销",
+    undone: "已撤销",
+    undoEmpty: "没有可以撤销的表格设置",
+    uColor: "已更改背景色",
+    uAlign: "已更改对齐方式",
+    uWrap: "已更改自动换行",
+    uWidth: "已调整列宽",
+    uStyle: "已更改表格样式",
+    uSpacing: "已更改行距",
+    uHeader: "已更改标题高亮",
+    uFreeze: "已更改冻结设置",
+    uPlace: "已更改表格位置",
+    uBreakout: "已更改超出行宽设置",
+    uDiag: "已更改斜线表头",
+    uClear: "已清除这张表格的调整",
+    uResetNote: "已重置本笔记所有表格的调整",
+    uClean: "已清理失效的表格设置",
+    uClearAll: "已清除所有表格设置",
+    uTable: "已更改表格设置",
+    secData: "数据",
+    cleanSet: "失效的表格设置",
+    cleanChecking: "正在检查…",
+    cleanBtn: "清理",
+    cleanDesc: "有 {n} 条设置记录找不到对应的表格（表格已删除或改得认不出来）。只是改了表头的表格会保留设置。",
+    cleanNone: "所有设置记录都有对应的表格。",
+    cleanDone: "已清理 {n} 条失效的设置记录",
     breakoutMenu: "超出行宽…",
     boFollow: "跟随设置（{v}）",
     boOn: "超出行宽",
@@ -532,6 +617,35 @@ const STRINGS = {
     eyedropper: "滴管取色",
     edHint: "按一下取色 · Esc 取消",
     edPermission: "若要從整個螢幕取色並使用取色環，請在「系統設定 → 隱私權與安全性 → 螢幕錄製（或「螢幕與系統錄音」）」中允許 Obsidian，然後重新啟動 Obsidian。這次先使用系統取色器。",
+    cmdUndo: "復原上一次表格設定",
+    undoToastSet: "修改後顯示復原提示",
+    undoToastDesc: "變更顏色、樣式、欄寬等表格設定後，右下角短暫顯示提示，點「復原」即可恢復。關閉後仍可使用復原指令。",
+    undo: "復原",
+    undone: "已復原",
+    undoEmpty: "沒有可以復原的表格設定",
+    uColor: "已變更背景色",
+    uAlign: "已變更對齊方式",
+    uWrap: "已變更自動換行",
+    uWidth: "已調整欄寬",
+    uStyle: "已變更表格樣式",
+    uSpacing: "已變更列距",
+    uHeader: "已變更標題醒目提示",
+    uFreeze: "已變更凍結設定",
+    uPlace: "已變更表格位置",
+    uBreakout: "已變更超出行寬設定",
+    uDiag: "已變更斜線表頭",
+    uClear: "已清除這張表格的調整",
+    uResetNote: "已重設本筆記所有表格的調整",
+    uClean: "已清理失效的表格設定",
+    uClearAll: "已清除所有表格設定",
+    uTable: "已變更表格設定",
+    secData: "資料",
+    cleanSet: "失效的表格設定",
+    cleanChecking: "正在檢查…",
+    cleanBtn: "清理",
+    cleanDesc: "有 {n} 筆設定記錄找不到對應的表格（表格已刪除或改得認不出來）。只改了表頭的表格會保留設定。",
+    cleanNone: "所有設定記錄都有對應的表格。",
+    cleanDone: "已清理 {n} 筆失效的設定記錄",
     breakoutMenu: "超出行寬…",
     boFollow: "依照設定（{v}）",
     boOn: "超出行寬",
@@ -705,6 +819,35 @@ const STRINGS = {
     eyedropper: "スポイト",
     edHint: "クリックで取得 · Esc でキャンセル",
     edPermission: "画面全体から色を取得するには、「システム設定 → プライバシーとセキュリティ → 画面収録（画面とシステムオーディオの録音）」で Obsidian を許可し、Obsidian を再起動してください。今回はシステムのカラーピッカーを使います。",
+    cmdUndo: "直前の表の設定変更を元に戻す",
+    undoToastSet: "変更後に元に戻すを表示",
+    undoToastDesc: "色・スタイル・列幅などの表の設定を変えると、右下に「元に戻す」付きの通知を短く表示します。オフでもコマンドで元に戻せます。",
+    undo: "元に戻す",
+    undone: "元に戻しました",
+    undoEmpty: "元に戻せる表の設定はありません",
+    uColor: "背景色を変更しました",
+    uAlign: "配置を変更しました",
+    uWrap: "折り返しを変更しました",
+    uWidth: "列幅を変更しました",
+    uStyle: "表のスタイルを変更しました",
+    uSpacing: "行間を変更しました",
+    uHeader: "見出しの強調を変更しました",
+    uFreeze: "固定表示を変更しました",
+    uPlace: "表の位置を変更しました",
+    uBreakout: "行幅を超える設定を変更しました",
+    uDiag: "斜線見出しを変更しました",
+    uClear: "この表の調整を消去しました",
+    uResetNote: "このノートのすべての表をリセットしました",
+    uClean: "使われていない表の設定を整理しました",
+    uClearAll: "すべての表の設定を消去しました",
+    uTable: "表の設定を変更しました",
+    secData: "データ",
+    cleanSet: "使われていない表の設定",
+    cleanChecking: "確認中…",
+    cleanBtn: "整理",
+    cleanDesc: "{n} 件の設定が対応する表を見つけられません（表が削除されたか、判別できないほど変更されています）。見出しを編集しただけの表の設定は残ります。",
+    cleanNone: "すべての設定に対応する表があります。",
+    cleanDone: "{n} 件の使われていない設定を整理しました",
     breakoutMenu: "行幅を超える…",
     boFollow: "設定に従う（{v}）",
     boOn: "行幅を超えて表示",
@@ -878,6 +1021,35 @@ const STRINGS = {
     eyedropper: "스포이트",
     edHint: "클릭하여 선택 · Esc 취소",
     edPermission: "화면 전체에서 색을 추출하려면 「시스템 설정 → 개인정보 보호 및 보안 → 화면 기록(화면 및 시스템 오디오 녹음)」에서 Obsidian을 허용한 뒤 Obsidian을 다시 시작하세요. 이번에는 시스템 색상 선택기를 사용합니다.",
+    cmdUndo: "마지막 표 설정 변경 실행 취소",
+    undoToastSet: "변경 후 실행 취소 알림 표시",
+    undoToastDesc: "색, 스타일, 열 너비 등 표 설정을 바꾸면 오른쪽 아래에 ‘실행 취소’가 있는 알림을 잠깐 표시합니다. 꺼도 명령으로 실행 취소할 수 있습니다.",
+    undo: "실행 취소",
+    undone: "실행 취소했습니다",
+    undoEmpty: "실행 취소할 표 설정이 없습니다",
+    uColor: "배경색을 바꿨습니다",
+    uAlign: "정렬을 바꿨습니다",
+    uWrap: "줄 바꿈을 바꿨습니다",
+    uWidth: "열 너비를 바꿨습니다",
+    uStyle: "표 스타일을 바꿨습니다",
+    uSpacing: "줄 간격을 바꿨습니다",
+    uHeader: "머리글 강조를 바꿨습니다",
+    uFreeze: "고정 설정을 바꿨습니다",
+    uPlace: "표 위치를 바꿨습니다",
+    uBreakout: "줄 너비 넘기기 설정을 바꿨습니다",
+    uDiag: "대각선 머리글을 바꿨습니다",
+    uClear: "이 표의 조정을 지웠습니다",
+    uResetNote: "이 노트의 모든 표를 초기화했습니다",
+    uClean: "쓰이지 않는 표 설정을 정리했습니다",
+    uClearAll: "모든 표 설정을 지웠습니다",
+    uTable: "표 설정을 바꿨습니다",
+    secData: "데이터",
+    cleanSet: "쓰이지 않는 표 설정",
+    cleanChecking: "확인 중…",
+    cleanBtn: "정리",
+    cleanDesc: "설정 {n}개가 해당하는 표를 찾지 못했습니다(표가 삭제되었거나 알아볼 수 없을 만큼 바뀜). 머리글만 고친 표의 설정은 유지됩니다.",
+    cleanNone: "모든 설정에 해당하는 표가 있습니다.",
+    cleanDone: "쓰이지 않는 설정 {n}개를 정리했습니다",
     breakoutMenu: "줄 너비 넘기기…",
     boFollow: "설정 따르기 ({v})",
     boOn: "줄 너비 넘기기",
@@ -1051,6 +1223,35 @@ const STRINGS = {
     eyedropper: "Pipette",
     edHint: "Klicken zum Aufnehmen · Esc bricht ab",
     edPermission: "Um Farben vom gesamten Bildschirm aufzunehmen, erlaube Obsidian unter Systemeinstellungen → Datenschutz & Sicherheit → Bildschirmaufnahme (Bildschirm- & Systemaudioaufnahme) und starte Obsidian neu. Vorerst wird die Farbauswahl des Systems verwendet.",
+    cmdUndo: "Letzte Änderung an Tabelleneinstellungen rückgängig machen",
+    undoToastSet: "Nach Änderungen „Rückgängig“ anbieten",
+    undoToastDesc: "Nach Änderungen an Farbe, Stil, Spaltenbreite oder anderen Tabelleneinstellungen erscheint kurz ein Hinweis mit „Rückgängig“. Der Befehl funktioniert in jedem Fall.",
+    undo: "Rückgängig",
+    undone: "Rückgängig gemacht",
+    undoEmpty: "Nichts rückgängig zu machen",
+    uColor: "Hintergrundfarbe geändert",
+    uAlign: "Ausrichtung geändert",
+    uWrap: "Zeilenumbruch geändert",
+    uWidth: "Spaltenbreiten geändert",
+    uStyle: "Tabellenstil geändert",
+    uSpacing: "Abstand geändert",
+    uHeader: "Kopfhervorhebung geändert",
+    uFreeze: "Fixierung geändert",
+    uPlace: "Tabellenposition geändert",
+    uBreakout: "Zeilenbreiten-Einstellung geändert",
+    uDiag: "Diagonale Kopfzelle geändert",
+    uClear: "Anpassungen der Tabelle entfernt",
+    uResetNote: "Alle Tabellen dieser Notiz zurückgesetzt",
+    uClean: "Ungenutzte Tabelleneinstellungen bereinigt",
+    uClearAll: "Alle Tabelleneinstellungen entfernt",
+    uTable: "Tabelleneinstellungen geändert",
+    secData: "Daten",
+    cleanSet: "Ungenutzte Tabelleneinstellungen",
+    cleanChecking: "Wird geprüft …",
+    cleanBtn: "Bereinigen",
+    cleanDesc: "{n} gespeicherte Einstellungen passen zu keiner Tabelle mehr (Tabelle gelöscht oder bis zur Unkenntlichkeit geändert). Einstellungen von Tabellen mit nur bearbeiteter Kopfzeile bleiben erhalten.",
+    cleanNone: "Alle gespeicherten Einstellungen gehören zu einer Tabelle.",
+    cleanDone: "{n} ungenutzte Einstellungen bereinigt",
     breakoutMenu: "Über Zeilenbreite hinaus…",
     boFollow: "Einstellung folgen ({v})",
     boOn: "Über Zeilenbreite hinaus",
@@ -1224,6 +1425,35 @@ const STRINGS = {
     eyedropper: "Pipette",
     edHint: "Cliquez pour prélever · Échap pour annuler",
     edPermission: "Pour prélever des couleurs sur tout l’écran, autorisez Obsidian dans Réglages Système → Confidentialité et sécurité → Enregistrement de l’écran (Enregistrement de l’écran et de l’audio du système), puis redémarrez Obsidian. Le sélecteur de couleur du système est utilisé pour l’instant.",
+    cmdUndo: "Annuler la dernière modification des réglages de tableau",
+    undoToastSet: "Proposer l’annulation après une modification",
+    undoToastDesc: "Après un changement de couleur, de style, de largeur ou d’un autre réglage, une courte notification propose « Annuler ». La commande fonctionne dans tous les cas.",
+    undo: "Annuler",
+    undone: "Annulé",
+    undoEmpty: "Rien à annuler",
+    uColor: "Couleur de fond modifiée",
+    uAlign: "Alignement modifié",
+    uWrap: "Retour à la ligne modifié",
+    uWidth: "Largeurs de colonnes modifiées",
+    uStyle: "Style du tableau modifié",
+    uSpacing: "Espacement modifié",
+    uHeader: "Mise en évidence de l’en-tête modifiée",
+    uFreeze: "Figement modifié",
+    uPlace: "Position du tableau modifiée",
+    uBreakout: "Réglage de largeur de ligne modifié",
+    uDiag: "En-tête diagonal modifié",
+    uClear: "Ajustements du tableau effacés",
+    uResetNote: "Tous les tableaux de cette note réinitialisés",
+    uClean: "Réglages de tableau inutilisés nettoyés",
+    uClearAll: "Tous les réglages de tableau effacés",
+    uTable: "Réglages du tableau modifiés",
+    secData: "Données",
+    cleanSet: "Réglages de tableau inutilisés",
+    cleanChecking: "Vérification…",
+    cleanBtn: "Nettoyer",
+    cleanDesc: "{n} réglages enregistrés ne correspondent plus à aucun tableau (tableau supprimé ou trop modifié). Les réglages des tableaux dont seul l’en-tête a changé sont conservés.",
+    cleanNone: "Tous les réglages enregistrés correspondent à un tableau.",
+    cleanDone: "{n} réglages inutilisés nettoyés",
     breakoutMenu: "Au-delà de la largeur de ligne…",
     boFollow: "Suivre les réglages ({v})",
     boOn: "Dépasser la largeur de ligne",
@@ -1397,6 +1627,35 @@ const STRINGS = {
     eyedropper: "Cuentagotas",
     edHint: "Haz clic para tomar · Esc para cancelar",
     edPermission: "Para tomar colores de toda la pantalla, permite Obsidian en Ajustes del Sistema → Privacidad y seguridad → Grabación de pantalla (Grabación de pantalla y audio del sistema) y reinicia Obsidian. Por ahora se usa el selector de color del sistema.",
+    cmdUndo: "Deshacer el último cambio en los ajustes de tabla",
+    undoToastSet: "Ofrecer deshacer tras un cambio",
+    undoToastDesc: "Tras cambiar el color, el estilo, el ancho u otro ajuste de tabla, aparece un aviso breve con «Deshacer». El comando funciona igualmente.",
+    undo: "Deshacer",
+    undone: "Deshecho",
+    undoEmpty: "No hay nada que deshacer",
+    uColor: "Color de fondo cambiado",
+    uAlign: "Alineación cambiada",
+    uWrap: "Ajuste de texto cambiado",
+    uWidth: "Anchos de columna cambiados",
+    uStyle: "Estilo de tabla cambiado",
+    uSpacing: "Espaciado cambiado",
+    uHeader: "Resaltado del encabezado cambiado",
+    uFreeze: "Inmovilización cambiada",
+    uPlace: "Posición de la tabla cambiada",
+    uBreakout: "Ajuste de ancho de línea cambiado",
+    uDiag: "Encabezado diagonal cambiado",
+    uClear: "Ajustes de la tabla borrados",
+    uResetNote: "Todas las tablas de esta nota restablecidas",
+    uClean: "Ajustes de tabla sin uso limpiados",
+    uClearAll: "Todos los ajustes de tabla borrados",
+    uTable: "Ajustes de tabla cambiados",
+    secData: "Datos",
+    cleanSet: "Ajustes de tabla sin uso",
+    cleanChecking: "Comprobando…",
+    cleanBtn: "Limpiar",
+    cleanDesc: "{n} ajustes guardados ya no coinciden con ninguna tabla (se eliminó o cambió hasta no reconocerse). Se conservan los de tablas a las que solo se les editó el encabezado.",
+    cleanNone: "Todos los ajustes guardados corresponden a una tabla.",
+    cleanDone: "Se limpiaron {n} ajustes sin uso",
     breakoutMenu: "Más allá del ancho de línea…",
     boFollow: "Seguir los ajustes ({v})",
     boOn: "Salirse del ancho de línea",
@@ -1570,6 +1829,35 @@ const STRINGS = {
     eyedropper: "Conta-gotas",
     edHint: "Clique para capturar · Esc para cancelar",
     edPermission: "Para capturar cores da tela inteira, permita o Obsidian em Ajustes do Sistema → Privacidade e Segurança → Gravação de Tela (Gravação de Tela e Áudio do Sistema) e reinicie o Obsidian. Por enquanto, será usado o seletor de cores do sistema.",
+    cmdUndo: "Desfazer a última alteração nas configurações de tabela",
+    undoToastSet: "Oferecer desfazer após uma alteração",
+    undoToastDesc: "Depois de mudar cor, estilo, largura ou outra configuração de tabela, aparece um aviso curto com “Desfazer”. O comando funciona de qualquer forma.",
+    undo: "Desfazer",
+    undone: "Desfeito",
+    undoEmpty: "Nada para desfazer",
+    uColor: "Cor de fundo alterada",
+    uAlign: "Alinhamento alterado",
+    uWrap: "Quebra de linha alterada",
+    uWidth: "Larguras das colunas alteradas",
+    uStyle: "Estilo da tabela alterado",
+    uSpacing: "Espaçamento alterado",
+    uHeader: "Destaque do cabeçalho alterado",
+    uFreeze: "Fixação alterada",
+    uPlace: "Posição da tabela alterada",
+    uBreakout: "Configuração de largura de linha alterada",
+    uDiag: "Cabeçalho diagonal alterado",
+    uClear: "Ajustes da tabela removidos",
+    uResetNote: "Todas as tabelas desta nota redefinidas",
+    uClean: "Configurações de tabela sem uso limpas",
+    uClearAll: "Todas as configurações de tabela removidas",
+    uTable: "Configurações da tabela alteradas",
+    secData: "Dados",
+    cleanSet: "Configurações de tabela sem uso",
+    cleanChecking: "Verificando…",
+    cleanBtn: "Limpar",
+    cleanDesc: "{n} configurações salvas não correspondem mais a nenhuma tabela (a tabela foi excluída ou mudou demais). As de tabelas em que só o cabeçalho foi editado são mantidas.",
+    cleanNone: "Todas as configurações salvas correspondem a uma tabela.",
+    cleanDone: "{n} configurações sem uso limpas",
     breakoutMenu: "Além da largura da linha…",
     boFollow: "Seguir as configurações ({v})",
     boOn: "Ultrapassar a largura da linha",
@@ -1743,6 +2031,35 @@ const STRINGS = {
     eyedropper: "Пипетка",
     edHint: "Щёлкните, чтобы взять цвет · Esc — отмена",
     edPermission: "Чтобы брать цвета со всего экрана, разрешите Obsidian в «Системные настройки → Конфиденциальность и безопасность → Запись экрана (Запись экрана и системного звука)» и перезапустите Obsidian. Пока используется системная пипетка.",
+    cmdUndo: "Отменить последнее изменение настроек таблицы",
+    undoToastSet: "Предлагать отмену после изменения",
+    undoToastDesc: "После изменения цвета, стиля, ширины или другой настройки таблицы ненадолго появляется уведомление с «Отменить». Команда работает в любом случае.",
+    undo: "Отменить",
+    undone: "Отменено",
+    undoEmpty: "Нечего отменять",
+    uColor: "Цвет фона изменён",
+    uAlign: "Выравнивание изменено",
+    uWrap: "Перенос текста изменён",
+    uWidth: "Ширина столбцов изменена",
+    uStyle: "Стиль таблицы изменён",
+    uSpacing: "Интервал изменён",
+    uHeader: "Выделение заголовка изменено",
+    uFreeze: "Закрепление изменено",
+    uPlace: "Положение таблицы изменено",
+    uBreakout: "Настройка ширины строки изменена",
+    uDiag: "Диагональный заголовок изменён",
+    uClear: "Настройки таблицы сброшены",
+    uResetNote: "Все таблицы этой заметки сброшены",
+    uClean: "Неиспользуемые настройки таблиц очищены",
+    uClearAll: "Все настройки таблиц удалены",
+    uTable: "Настройки таблицы изменены",
+    secData: "Данные",
+    cleanSet: "Неиспользуемые настройки таблиц",
+    cleanChecking: "Проверка…",
+    cleanBtn: "Очистить",
+    cleanDesc: "Сохранённых настроек без подходящей таблицы: {n} (таблица удалена или изменена до неузнаваемости). Настройки таблиц, у которых изменился только заголовок, сохраняются.",
+    cleanNone: "Все сохранённые настройки относятся к таблицам.",
+    cleanDone: "Очищено неиспользуемых настроек: {n}",
     breakoutMenu: "За пределы ширины строки…",
     boFollow: "Как в настройках ({v})",
     boOn: "Выходить за ширину строки",
@@ -2736,6 +3053,7 @@ const PICKER_HTML = `<!doctype html><html><head><meta charset="utf-8"><title>TS-
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;cursor:none;user-select:none;-webkit-user-select:none}
 #shot{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block;pointer-events:none}
 #c{display:none;position:fixed;left:0;top:0;width:0;height:0;pointer-events:none}
+#c.on{display:block}
 .f,.r{position:absolute;border-radius:50%}
 .f{left:-52px;top:-52px;width:104px;height:104px;background:#8c8c8c;box-shadow:0 0 0 1px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.35);-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 59%,#000 calc(59% + .5px))}
 .r{left:-46px;top:-46px;width:92px;height:92px;background:linear-gradient(to bottom,var(--new,#fff) 0 50%,var(--cur,#fff) 50% 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.35);-webkit-mask-image:radial-gradient(circle closest-side,transparent 0 66%,#000 calc(66% + .5px))}
@@ -2761,14 +3079,14 @@ var ix=Math.min(w-1,Math.max(0,Math.floor(px*w/innerWidth))),iy=Math.min(h-1,Mat
 var d=ctx.getImageData(ix,iy,1,1).data;return '#'+[d[0],d[1],d[2]].map(function(v){return (v<16?'0':'')+v.toString(16)}).join('')}
 function draw(){raf=0;if(x<0)return;var h=at(x,y);if(!h)return;
 c.style.transform='translate('+x+'px,'+y+'px)';ring.style.setProperty('--new',h);hex.textContent=h.toUpperCase();
-c.classList.toggle('up',y>innerHeight-110);c.style.display='block'}
+c.classList.toggle('up',y>innerHeight-110);c.classList.add('on')}
 function ready(){var cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;
 ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);draw();if(!done)document.title='TS-READY'}
 if(!img.getAttribute('src'))finish('TS-ERROR');
 else if(img.complete&&img.naturalWidth)ready();
 else{img.onload=ready;img.onerror=function(){finish('TS-ERROR')}}
 addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;if(!raf)raf=requestAnimationFrame(draw)});
-document.documentElement.addEventListener('mouseleave',function(){c.style.display='none';x=-1});
+document.documentElement.addEventListener('mouseleave',function(){c.classList.remove('on');x=-1});
 addEventListener('mousedown',function(e){e.preventDefault();if(e.button!==0){finish('TS-CANCEL');return}
 x=e.clientX;y=e.clientY;var h=at(x,y);finish(h?'TS-PICK:'+h:'TS-CANCEL')});
 addEventListener('contextmenu',function(e){e.preventDefault()});
@@ -2815,6 +3133,9 @@ class TableStudioPlugin extends Plugin {
     this.mergeModels = new WeakMap();
     this.diagState = new WeakMap();
     this.xh = null;
+    this.undoStack = [];
+    this.undoTx = null;
+    this.undoNotice = null;
     this.tableWatch = new Map();
     this.placeFrames = new WeakMap();
     this.placeOf = new WeakMap();
@@ -2851,7 +3172,7 @@ class TableStudioPlugin extends Plugin {
     for (const mo of this.tableWatch.values()) mo.disconnect();
     this.tableWatch.clear();
     if (this.boRO) { this.boRO.disconnect(); this.boRO = null; }
-    if (this.boFrame) cancelAnimationFrame(this.boFrame);
+    if (this.boFrame) (this.boFrameWin || window).cancelAnimationFrame(this.boFrame);
     this.cancelEyedropper();
     if (this.saveTimer) { clearTimeout(this.saveTimer); this.saveData(this.data); }
     if (this.btnHideTimer) clearTimeout(this.btnHideTimer);
@@ -3421,7 +3742,10 @@ class TableStudioPlugin extends Plugin {
           else el.querySelectorAll('table[data-tt-bo]').forEach((tb) => this.boPending.add(tb));
         }
         if (this.boFrame) return;
-        this.boFrame = requestAnimationFrame(() => {
+        const first = entries[0] && entries[0].target;
+        const win = (first && first.ownerDocument && first.ownerDocument.defaultView) || window;
+        this.boFrameWin = win;
+        this.boFrame = win.requestAnimationFrame(() => {
           this.boFrame = 0;
           const list = Array.from(this.boPending);
           this.boPending.clear();
@@ -3620,9 +3944,9 @@ class TableStudioPlugin extends Plugin {
       if (cells[i].style.getPropertyValue('--tt-pct') !== pct) cells[i].style.setProperty('--tt-pct', pct);
     }
     if (table.style.getPropertyValue('--tt-total') !== total + 'px') table.style.setProperty('--tt-total', total + 'px');
-    table.classList.add('tt-sized');
-    table.style.width = total + 'px';
-    table.style.minWidth = total + 'px';
+    table.classList.add('tt-sized'); // 表格总宽由样式表按 --tt-total 设置
+    // 旧版本直接写在表格上的宽度清掉
+    if (table.style.width) { table.style.removeProperty('width'); table.style.removeProperty('min-width'); }
     this.syncWrap(table);
   }
 
@@ -3898,6 +4222,7 @@ class TableStudioPlugin extends Plugin {
       if (!d.wasSized) this.clearWidths(d.table);
       return;
     }
+    this.beginUndo(d.r.path, 'uWidth');
     this.store.patch(d.r.path, d.r.t, d.r.tables, { widths: d.widths });
     this.refreshAll();
   }
@@ -4662,6 +4987,7 @@ class TableStudioPlugin extends Plugin {
     for (const i of cols) if (ckeys[i] != null) colAlign[ckeys[i]] = { v: align, s: seq };
     const fields = { colAlign, touched: true };
     if (tg.kind === 'table') { fields.rowAlign = undefined; fields.cellAlign = undefined; }
+    this.beginUndo(r.path, undoLabelFor(fields));
     this.store.patch(r.path, r.t, r.tables, fields);
     await this.editTable(r, alignTransform(cols, align));
     this.refreshAll();
@@ -4679,6 +5005,7 @@ class TableStudioPlugin extends Plugin {
       const seq = this.nextSeq();
       rows.forEach((i) => { if (keys[i] != null) list.push({ k: keys[i], i, v, s: seq }); });
     }
+    this.beginUndo(r.path, undoLabelFor({ [field]: 1 }));
     this.store.patch(r.path, r.t, r.tables, { [field]: list.length ? list : undefined, touched: true });
     this.processTable(table, true);
     this.refreshAll();
@@ -4697,6 +5024,7 @@ class TableStudioPlugin extends Plugin {
       if (n == null) continue;
       if (v == null) delete obj[n]; else obj[n] = withSeq ? { v, s: seq } : v;
     }
+    this.beginUndo(r.path, undoLabelFor({ [field]: 1 }));
     this.store.patch(r.path, r.t, r.tables, { [field]: Object.keys(obj).length ? obj : undefined, touched: true });
     this.processTable(table, true);
     this.refreshAll();
@@ -4717,6 +5045,7 @@ class TableStudioPlugin extends Plugin {
         if (keys[i] != null && names[j] != null) list.push({ k: keys[i], i, c: names[j], ci: j, v, s: seq });
       });
     }
+    this.beginUndo(r.path, undoLabelFor({ [field]: 1 }));
     this.store.patch(r.path, r.t, r.tables, { [field]: list.length ? list : undefined, touched: true });
     this.processTable(table, true);
     this.refreshAll();
@@ -4848,6 +5177,7 @@ class TableStudioPlugin extends Plugin {
   patchTable(table, fields) {
     const r = this.resolve(table);
     if (!r) { new Notice(t('unresolved')); return; }
+    this.beginUndo(r.path, undoLabelFor(fields));
     this.store.patch(r.path, r.t, r.tables, fields);
     this.processTable(table, true);
     this.refreshAll();
@@ -4859,6 +5189,7 @@ class TableStudioPlugin extends Plugin {
     const widths = this.measure(table);
     for (const c of cols) widths[c] = this.naturalWidth(table, c);
     this.applyWidths(table, widths);
+    this.beginUndo(r.path, 'uWidth');
     this.store.patch(r.path, r.t, r.tables, { widths });
     this.processTable(table, true);
     this.refreshAll();
@@ -4873,6 +5204,7 @@ class TableStudioPlugin extends Plugin {
     const avail = Math.max(n * this.settings.minWidth, (host ? host.clientWidth : 600) - 2);
     const widths = new Array(n).fill(Math.floor(avail / n));
     this.applyWidths(table, widths);
+    this.beginUndo(r.path, 'uWidth');
     this.store.patch(r.path, r.t, r.tables, { widths });
     this.processTable(table, true);
     this.refreshAll();
@@ -4882,6 +5214,7 @@ class TableStudioPlugin extends Plugin {
     const r = this.resolve(table);
     this.clearWidths(table);
     if (!r) return;
+    this.beginUndo(r.path, 'uWidth');
     this.store.patch(r.path, r.t, r.tables, { widths: null });
     this.processTable(table, true);
     this.refreshAll();
@@ -4890,6 +5223,7 @@ class TableStudioPlugin extends Plugin {
   clearAdjustments(table) {
     const r = this.resolve(table);
     if (!r) return;
+    this.beginUndo(r.path, 'uClear');
     this.store.remove(r.path, r.t, r.tables);
     this.processTable(table, true);
     this.refreshAll();
@@ -4953,6 +5287,7 @@ class TableStudioPlugin extends Plugin {
   }
 
   async transposeResolved(r) {
+    this.dropUndo(r.path);
     const e = this.store.find(r.path, r.t, r.tables);
     const carry = {};
     if (e) {
@@ -4994,6 +5329,7 @@ class TableStudioPlugin extends Plugin {
     const tabs = parseTables(pre.newText);
     const nt = tabs.find((x) => x.start === pre.start);
     const e = this.store.find(r.path, pre.t, parseTables(text));
+    this.dropUndo(r.path);
     let backup = null;
     if (e && nt) {
       backup = JSON.parse(JSON.stringify(e));
@@ -5234,9 +5570,128 @@ class TableStudioPlugin extends Plugin {
     ed.setCursor({ line, ch: cellStartCh(ed.getLine(line), tj) });
   }
 
+  /* ---------------- 撤销表格设置 ---------------- */
+
+  /**
+   * 用户操作修改插件数据（颜色、样式、列宽等）之前调用：记下这篇笔记表格设置的快照。
+   * 同一次操作（同一轮事件）里改了多处算一步。合并、排序这类直接改笔记内容的操作不走这里（用 Ctrl+Z）。
+   */
+  beginUndo(paths, label) {
+    if (!Array.isArray(paths)) paths = [paths];
+    let tx = this.undoTx;
+    if (!tx) {
+      tx = this.undoTx = { label, snaps: {} };
+      setTimeout(() => this.commitUndo(tx), 0);
+    }
+    for (const p of paths) if (!(p in tx.snaps)) tx.snaps[p] = this.snapshotOf(p);
+  }
+
+  snapshotOf(path) {
+    const v = this.data.tables[path];
+    return v ? JSON.stringify(v) : null;
+  }
+
+  commitUndo(tx) {
+    if (this.undoTx === tx) this.undoTx = null;
+    if (!Object.keys(tx.snaps).some((p) => this.snapshotOf(p) !== tx.snaps[p])) return; // 实际没变
+    this.undoStack.push(tx);
+    if (this.undoStack.length > UNDO_LIMIT) this.undoStack.shift();
+    if (this.settings.undoToast) this.showUndoToast(tx);
+  }
+
+  showUndoToast(tx) {
+    this.hideUndoToast();
+    const doc = activeDocumentOf();
+    const frag = doc.createDocumentFragment();
+    const msg = doc.createElement('span');
+    msg.textContent = t(tx.label) + ' · ';
+    const link = doc.createElement('a');
+    link.className = 'tt-undo-link';
+    link.textContent = t('undo');
+    link.addEventListener('click', (e) => { e.preventDefault(); this.undo(tx); });
+    frag.appendChild(msg);
+    frag.appendChild(link);
+    this.undoNotice = new Notice(frag, 5000);
+  }
+
+  hideUndoToast() {
+    if (this.undoNotice && typeof this.undoNotice.hide === 'function') {
+      try { this.undoNotice.hide(); } catch (e) { /* ignore */ }
+    }
+    this.undoNotice = null;
+  }
+
+  /** 撤销最近一步（点提示里的「撤销」时只撤销那一步，而且它得是最近一步）。 */
+  undo(tx) {
+    const st = this.undoStack;
+    if (tx && st[st.length - 1] !== tx) return;
+    if (!st.length) { new Notice(t('undoEmpty')); return; }
+    const last = st.pop();
+    for (const p of Object.keys(last.snaps)) {
+      const v = last.snaps[p];
+      if (v == null) delete this.data.tables[p];
+      else this.data.tables[p] = JSON.parse(v);
+    }
+    this.hideUndoToast();
+    this.requestSave();
+    this.refreshAll();
+    new Notice(t('undone'));
+  }
+
+  /** 笔记内容被改写（合并、排序、转置…）后，这篇笔记之前的撤销记录不再适用。 */
+  dropUndo(path) {
+    this.undoStack = this.undoStack.filter((tx) => !(path in tx.snaps));
+  }
+
+  /* ---------------- 清理失效的设置记录 ---------------- */
+
+  /**
+   * 找出再也对应不上任何表格的设置记录。匹配规则和 TableStore.find 一致，而且宁可少删：
+   * 表头完全一样的、或者列名一半以上相同（插件下次打开时还能认回来）的都不算失效。
+   */
+  async findOrphans() {
+    const out = [];
+    for (const path of Object.keys(this.data.tables)) {
+      const list = this.data.tables[path] || [];
+      const f = this.app.vault.getAbstractFileByPath(path);
+      if (!(f instanceof TFile)) { list.forEach((e) => out.push({ path, e })); continue; }
+      let text;
+      try { text = await this.app.vault.cachedRead(f); } catch (err) { continue; }
+      const tables = parseTables(text);
+      const free = tables.filter((y) => !list.some((x) => TableStore.exact(x, y)));
+      for (const x of list) {
+        if (tables.some((y) => TableStore.exact(x, y))) continue;
+        if (free.some((y) => nameSimilarity(x.names || [], y.names) >= 0.5)) continue;
+        out.push({ path, e: x });
+      }
+    }
+    return out;
+  }
+
+  async cleanOrphans() {
+    const found = await this.findOrphans();
+    if (!found.length) return 0;
+    const paths = Array.from(new Set(found.map((x) => x.path)));
+    this.beginUndo(paths, 'uClean');
+    for (const p of paths) {
+      const drop = new Set(found.filter((x) => x.path === p).map((x) => x.e));
+      const next = (this.data.tables[p] || []).filter((e) => !drop.has(e));
+      if (next.length) this.data.tables[p] = next; else delete this.data.tables[p];
+    }
+    this.requestSave();
+    this.refreshAll();
+    return found.length;
+  }
+
   /* ---------------- 命令 ---------------- */
 
   addCommands() {
+    this.addCommand({
+      id: 'undo-table-settings',
+      name: t('cmdUndo'),
+      callback: () => this.undo(),
+    });
+
     this.addCommand({
       id: 'reset-all-tables-in-note',
       name: t('cmdResetNote'),
@@ -5244,6 +5699,7 @@ class TableStudioPlugin extends Plugin {
         const f = this.app.workspace.getActiveFile();
         if (!f) return false;
         if (!checking) {
+          this.beginUndo(f.path, 'uResetNote');
           delete this.data.tables[f.path];
           this.requestSave();
           this.refreshAll();
@@ -5273,7 +5729,7 @@ class TableStudioPlugin extends Plugin {
       editorCheckCallback: (checking, editor, view) => {
         const r = tableAtCursor(editor, view);
         if (!r) return false;
-        if (!checking) { this.store.remove(r.path, r.t, r.tables); this.refreshAll(); }
+        if (!checking) { this.beginUndo(r.path, 'uClear'); this.store.remove(r.path, r.t, r.tables); this.refreshAll(); }
         return true;
       },
     });
@@ -5377,6 +5833,9 @@ class TableStudioSettingTab extends PluginSettingTab {
     new Setting(containerEl).setName(t('crosshairSet')).setDesc(t('crosshairDesc')).addToggle((x) =>
       x.setValue(s.crosshair).onChange((v) => { s.crosshair = v; if (!v) p.clearCrosshair(); save(); }));
 
+    new Setting(containerEl).setName(t('undoToastSet')).setDesc(t('undoToastDesc')).addToggle((x) =>
+      x.setValue(s.undoToast).onChange((v) => { s.undoToast = v; if (!v) p.hideUndoToast(); p.requestSave(); }));
+
     new Setting(containerEl).setName(t('secWidth')).setHeading();
 
     const num = (name, desc, key, lo, hi) => new Setting(containerEl).setName(name).setDesc(desc)
@@ -5399,16 +5858,37 @@ class TableStudioSettingTab extends PluginSettingTab {
     new Setting(containerEl).setName(t('enableLive')).addToggle((x) =>
       x.setValue(s.enableLivePreview).onChange((v) => { s.enableLivePreview = v; save(); }));
 
+    new Setting(containerEl).setName(t('secData')).setHeading();
+
     new Setting(containerEl)
       .setName(t('clear'))
       .setDesc(t('clearDesc', { n: p.store.count() }))
       .addButton((b) => b.setButtonText(t('clearBtn')).setWarning().onClick(() => {
+        p.beginUndo(Object.keys(p.data.tables), 'uClearAll');
         p.data.tables = {};
         p.requestSave();
         p.refreshAll();
         new Notice(t('cleared'));
         this.display();
       }));
+
+    // 失效的设置记录（表格已删除或改得认不出来）
+    let cleanBtn = null;
+    const clean = new Setting(containerEl).setName(t('cleanSet')).setDesc(t('cleanChecking')).addButton((b) => {
+      cleanBtn = b;
+      b.setButtonText(t('cleanBtn')).setDisabled(true).onClick(async () => {
+        b.setDisabled(true);
+        const n = await p.cleanOrphans();
+        if (!s.undoToast) new Notice(t('cleanDone', { n }));
+        refreshOrphans();
+      });
+    });
+    const refreshOrphans = async () => {
+      const found = await p.findOrphans();
+      clean.setDesc(found.length ? t('cleanDesc', { n: found.length }) : t('cleanNone'));
+      if (cleanBtn) cleanBtn.setDisabled(!found.length);
+    };
+    refreshOrphans();
   }
 }
 
