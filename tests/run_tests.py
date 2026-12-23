@@ -29,7 +29,8 @@ EXPORTS = (
     'toCSV, toTSV, toHTML, toLaTeX, remapNameKeyed, mapLang, mergeModel, rawGrid, mergeTransform, '
     'unmergeTransform, sortTransform, insertRowsTransform, growRect, statsOf, fmtNum, parseNumber, parseDate, '
     'diagParts, hasVerticalMerge, migrateEntry, insertRowMap, identityRows, colKeys, cellIndexAt, cellStartCh, '
-    'rowRecordFor, cellRecordFor };\n'
+    'rowRecordFor, cellRecordFor, rowRecordIndex, cellRecordIndex, matchRows, rawRowKeys, reanchorRows, '
+    'reanchorCols, minimalEdit, cellPlain };\n'
 )
 
 results = []
@@ -44,7 +45,7 @@ def run(name, cmd, env=None, check=None):
         return
     t0 = time.time()
     try:
-        p = subprocess.run(cmd, cwd=ROOT, env=dict(os.environ, **(env or {})), capture_output=True, text=True, timeout=900)
+        p = subprocess.run(cmd, cwd=ROOT, env=dict(os.environ, PYTHONUTF8='1', **(env or {})), capture_output=True, text=True, timeout=900)
         out, code = p.stdout + p.stderr, p.returncode
     except subprocess.TimeoutExpired as e:
         out, code = (e.stdout or '') + (e.stderr or '') + '\nTIMEOUT', 1

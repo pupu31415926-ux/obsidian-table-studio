@@ -47,7 +47,9 @@ with sync_playwright() as pw:
     x, y = r
     pg.mouse.move(x-30, y); pg.mouse.move(x+1, y+20)
     check(pg.evaluate("document.querySelector('.tt-resize-line').classList.contains('is-visible')"), 'hover shows resize line')
-    check(pg.evaluate("document.body.classList.contains('tt-col-hover')"), 'cursor class on hover')
+    cursor = lambda px, py: pg.evaluate("([a, b]) => getComputedStyle(document.elementFromPoint(a, b)).cursor", [px, py])
+    check(cursor(x+1, y+20) == 'col-resize', 'resize cursor on a border (%s)' % cursor(x+1, y+20))
+    pg.mouse.move(x-30, y); check(cursor(x+1, y+20) != 'col-resize', 'and only there: gone after moving away'); pg.mouse.move(x+1, y+20)
     # simple click on border without moving should not freeze widths
     pg.mouse.down(); pg.mouse.up(); pg.wait_for_timeout(500)
     check(not pg.evaluate("document.querySelector('table').classList.contains('tt-sized')"), 'click without drag leaves table untouched')

@@ -163,6 +163,7 @@ const STRINGS = {
     cmdResetNote: "Reset adjustments of all tables in the current note",
     noticeResetNote: "Table adjustments reset for this note.",
     cmdResetCursor: "Clear all adjustments of the table at the cursor",
+    cmdMenu: "Open the menu of the table at the cursor",
     cmdFitCursor: "Fit all columns of the table at the cursor to content",
     cmdTransposeCursor: "Transpose the table at the cursor",
     tableNotVisible: "Scroll the table into view first (Live Preview or Reading view).",
@@ -365,6 +366,7 @@ const STRINGS = {
     cmdResetNote: "重置当前笔记中所有表格的调整",
     noticeResetNote: "已重置本笔记中表格的调整",
     cmdResetCursor: "清除光标所在表格的所有调整",
+    cmdMenu: "光标所在表格：打开表格菜单",
     cmdFitCursor: "光标所在表格：所有列适应内容宽度",
     cmdTransposeCursor: "光标所在表格：行列互换（转置）",
     tableNotVisible: "请先让表格显示在屏幕上（实时预览或阅读视图）",
@@ -567,6 +569,7 @@ const STRINGS = {
     cmdResetNote: "重設目前筆記中所有表格的調整",
     noticeResetNote: "已重設此筆記中表格的調整",
     cmdResetCursor: "清除游標所在表格的所有調整",
+    cmdMenu: "游標所在表格：開啟表格選單",
     cmdFitCursor: "游標所在表格：所有欄符合內容寬度",
     cmdTransposeCursor: "游標所在表格：欄列互換（轉置）",
     tableNotVisible: "請先讓表格顯示在畫面上（即時預覽或閱讀檢視）",
@@ -769,6 +772,7 @@ const STRINGS = {
     cmdResetNote: "現在のノートのすべての表の調整をリセット",
     noticeResetNote: "このノートの表の調整をリセットしました",
     cmdResetCursor: "カーソル位置の表の調整をすべて解除",
+    cmdMenu: "カーソル位置の表：メニューを開く",
     cmdFitCursor: "カーソル位置の表：すべての列を内容に合わせる",
     cmdTransposeCursor: "カーソル位置の表：行と列を入れ替え",
     tableNotVisible: "先に表を画面に表示してください（ライブプレビューまたは閲覧ビュー）",
@@ -971,6 +975,7 @@ const STRINGS = {
     cmdResetNote: "현재 노트의 모든 표 조정 초기화",
     noticeResetNote: "이 노트의 표 조정을 초기화했습니다.",
     cmdResetCursor: "커서 위치 표의 모든 조정 지우기",
+    cmdMenu: "커서 위치 표: 메뉴 열기",
     cmdFitCursor: "커서 위치 표: 모든 열을 내용에 맞추기",
     cmdTransposeCursor: "커서 위치 표: 행과 열 바꾸기",
     tableNotVisible: "먼저 표가 화면에 보이게 하세요(실시간 미리보기 또는 읽기 보기).",
@@ -1173,6 +1178,7 @@ const STRINGS = {
     cmdResetNote: "Anpassungen aller Tabellen der aktuellen Notiz zurücksetzen",
     noticeResetNote: "Tabellenanpassungen dieser Notiz zurückgesetzt.",
     cmdResetCursor: "Alle Anpassungen der Tabelle am Cursor entfernen",
+    cmdMenu: "Tabelle am Cursor: Menü öffnen",
     cmdFitCursor: "Tabelle am Cursor: alle Spalten an Inhalt anpassen",
     cmdTransposeCursor: "Tabelle am Cursor transponieren",
     tableNotVisible: "Scrolle die Tabelle zuerst in den sichtbaren Bereich (Live-Vorschau oder Leseansicht).",
@@ -1375,6 +1381,7 @@ const STRINGS = {
     cmdResetNote: "Réinitialiser les réglages de tous les tableaux de la note",
     noticeResetNote: "Réglages des tableaux de cette note réinitialisés.",
     cmdResetCursor: "Effacer tous les réglages du tableau sous le curseur",
+    cmdMenu: "Tableau sous le curseur : ouvrir le menu",
     cmdFitCursor: "Tableau sous le curseur : ajuster toutes les colonnes au contenu",
     cmdTransposeCursor: "Transposer le tableau sous le curseur",
     tableNotVisible: "Faites d’abord défiler le tableau à l’écran (aperçu en direct ou mode lecture).",
@@ -1577,6 +1584,7 @@ const STRINGS = {
     cmdResetNote: "Restablecer los ajustes de todas las tablas de la nota actual",
     noticeResetNote: "Ajustes de tablas de esta nota restablecidos.",
     cmdResetCursor: "Quitar todos los ajustes de la tabla en el cursor",
+    cmdMenu: "Tabla en el cursor: abrir el menú",
     cmdFitCursor: "Tabla en el cursor: ajustar todas las columnas al contenido",
     cmdTransposeCursor: "Trasponer la tabla en el cursor",
     tableNotVisible: "Primero desplázate hasta que la tabla sea visible (vista previa en vivo o modo lectura).",
@@ -1779,6 +1787,7 @@ const STRINGS = {
     cmdResetNote: "Redefinir os ajustes de todas as tabelas da nota atual",
     noticeResetNote: "Ajustes das tabelas desta nota redefinidos.",
     cmdResetCursor: "Limpar todos os ajustes da tabela no cursor",
+    cmdMenu: "Tabela no cursor: abrir o menu",
     cmdFitCursor: "Tabela no cursor: ajustar todas as colunas ao conteúdo",
     cmdTransposeCursor: "Transpor a tabela no cursor",
     tableNotVisible: "Role primeiro até a tabela ficar visível (visualização ao vivo ou modo de leitura).",
@@ -1981,6 +1990,7 @@ const STRINGS = {
     cmdResetNote: "Сбросить настройки всех таблиц в текущей заметке",
     noticeResetNote: "Настройки таблиц в этой заметке сброшены.",
     cmdResetCursor: "Сбросить все настройки таблицы под курсором",
+    cmdMenu: "Таблица под курсором: открыть меню",
     cmdFitCursor: "Таблица под курсором: подогнать все столбцы по содержимому",
     cmdTransposeCursor: "Транспонировать таблицу под курсором",
     tableNotVisible: "Сначала прокрутите так, чтобы таблица была видна (живой просмотр или режим чтения).",
@@ -2164,6 +2174,12 @@ const SEL_CELL = ':is(td,th):is(.is-selected,[aria-selected="true"]),'
 
 const QUOTE_RE = /^(?:[ \t]*>)+[ \t]?/;
 function stripQuote(line) { return line.replace(QUOTE_RE, ''); }
+function quoteDepth(line) { const m = QUOTE_RE.exec(line); return m ? m[0].split('>').length - 1 : 0; }
+/** 一行开头的引用前缀 + 缩进。列表里的表格靠缩进留在列表中，改写时必须原样保留。 */
+function linePrefix(line) {
+  const q = (QUOTE_RE.exec(line) || [''])[0];
+  return q + /^[ \t]*/.exec(line.slice(q.length))[0];
+}
 
 const SEP_RE = /^\s*\|?\s*:?-+:?\s*(?:\|\s*:?-+:?\s*)*\|?\s*$/;
 function isSeparator(s) { return s.indexOf('|') !== -1 && SEP_RE.test(s); }
@@ -2190,10 +2206,12 @@ function rowKey(cells) { return cells.map(normName).join('|'); }
 
 function mdToPlain(s) {
   return s
+    .replace(/!\[\[([^\]|]*)\|\d+(?:x\d+)?\]\]/g, '$1') // 图片尺寸不是文字
     .replace(/!?\[\[([^\]|]*)\|([^\]]*)\]\]/g, '$2')
     .replace(/!?\[\[([^\]]*)\]\]/g, '$1')
-    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/<[^>]+>/g, '');
+    .replace(/!?\[([^\]]*)\]\([^()]*(?:\([^()]*\)[^()]*)*\)/g, '$1')
+    .replace(/<((?:https?:\/\/|mailto:)[^>\s]+)>/g, '$1')
+    .replace(/<\/?[a-zA-Z][^>]*>/g, ''); // 只去掉 HTML 标签，「3 < 5」这样的比较保留
 }
 
 function sepAlign(c) {
@@ -2217,13 +2235,16 @@ function parseTables(text) {
   let fence = null;
   for (; i < lines.length; i++) {
     const l = stripQuote(lines[i]);
-    if (fence) {
-      const close = /^\s*(`{3,}|~{3,})\s*$/.exec(l);
-      if (close && close[1][0] === fence[0] && close[1].length >= fence.length) fence = null;
+    // 引用块结束时，里面没写结尾的代码块也跟着结束
+    if (fence && quoteDepth(lines[i]) >= fence.depth) {
+      const close = /^\s*(`{3,}|~{3,})\s*$/.exec(fence.depth ? l : lines[i]);
+      if (close && close[1][0] === fence.mark[0] && close[1].length >= fence.mark.length) fence = null;
       continue;
     }
-    const open = /^\s*(`{3,}|~{3,})/.exec(l);
-    if (open) { fence = open[1]; continue; }
+    fence = null;
+    // 反引号围栏后面不能再有反引号：```这样``` 写在一行里的是行内代码，不是代码块
+    const open = /^\s*(?:(`{3,})[^`]*|(~{3,}).*)$/.exec(l);
+    if (open) { fence = { mark: open[1] || open[2], depth: quoteDepth(lines[i]) }; continue; }
     if (l.indexOf('|') === -1 || i + 1 >= lines.length) continue;
     const sep = stripQuote(lines[i + 1]);
     if (!isSeparator(sep)) continue;
@@ -2335,25 +2356,71 @@ function applyTableEdit(text, ref, transform) {
     || tables.find((x) => x.start === ref.start);
   if (!tb) return null;
   const seg = lines.slice(tb.start, tb.end + 1);
-  const m = QUOTE_RE.exec(seg[0]);
-  const prefix = m ? m[0] : '';
-  const out = transform(seg.map(stripQuote), tb);
+  const prefix = linePrefix(seg[0]);
+  const out = transform(seg.map((l) => l.slice(linePrefix(l).length)), tb);
   const newSeg = out.map((l) => prefix + l);
   const newText = lines.slice(0, tb.start).concat(newSeg, lines.slice(tb.end + 1)).join(eol);
   return { start: tb.start, end: tb.end, replacement: newSeg.join('\n'), newText, t: tb };
 }
 
+/** 只替换真正变了的那几行，光标和没变的行都不受影响。返回 { from, to, text }（编辑器坐标），没有变化时返回 null。 */
+function minimalEdit(oldLines, newLines, start) {
+  const n = Math.min(oldLines.length, newLines.length);
+  let a = 0;
+  while (a < n && oldLines[a] === newLines[a]) a++;
+  if (a === oldLines.length && a === newLines.length) return null;
+  let b = 0;
+  while (b < n - a && oldLines[oldLines.length - 1 - b] === newLines[newLines.length - 1 - b]) b++;
+  const mid = newLines.slice(a, newLines.length - b);
+  const last = oldLines.length - b - 1;
+  if (last < a) {
+    // 只插入了新行：接在上一行末尾
+    if (!a) return { from: { line: start, ch: 0 }, to: { line: start, ch: 0 }, text: mid.join('\n') + '\n' };
+    const p = { line: start + a - 1, ch: oldLines[a - 1].length };
+    return { from: p, to: p, text: '\n' + mid.join('\n') };
+  }
+  if (!mid.length) return { from: { line: start, ch: 0 }, to: { line: start + oldLines.length - 1, ch: oldLines[oldLines.length - 1].length }, text: newLines.join('\n') };
+  return { from: { line: start + a, ch: 0 }, to: { line: start + last, ch: oldLines[last].length }, text: mid.join('\n') };
+}
+
 /* ---------- 导出为其他格式 ---------- */
 
-function cellPlain(s) {
-  return mdToPlain(s.replace(/<br\s*\/?>/gi, '\n')).replace(/\*\*|__|~~|==/g, '').replace(/`/g, '').trim();
+/** 行内公式（和 Obsidian 的规则一样）：$ 内侧不能是空格，结尾 $ 后面不能是数字，所以「$5 和 $6」不算公式。 */
+const MATH_SRC = '\\$\\$[^$]+\\$\\$|\\$(?:[^\\s$\\\\]|\\\\.)(?:(?:[^$\\\\\\n]|\\\\.)*(?:[^\\s$\\\\]|\\\\.))?\\$(?!\\d)';
+/** 从左到右依次认出：转义字符、行内代码、公式。它们里面的符号不是格式标记，要原样保留。 */
+const VERBATIM_RE = new RegExp('\\\\([!-/:-@\\[-`{-~])|(`+)([^`]|[^`][\\s\\S]*?[^`])\\2(?!`)|' + MATH_SRC, 'g');
+const LITERAL_DOLLAR = '\uE002'; // 写成 \$ 的美元符号，导出 LaTeX 时要和公式的 $ 区分开
+
+/**
+ * 单元格的 Markdown → 纯文字。opts.keepEscapes：保留反斜杠（斜线表头用 \ 分隔）；
+ * opts.markDollar：\$ 换成 LITERAL_DOLLAR。
+ */
+function cellPlain(s, opts) {
+  const o = opts || {};
+  const kept = [];
+  const text = s.replace(/<br\s*\/?>/gi, '\n').replace(VERBATIM_RE, (all, esc, _ticks, code) => {
+    let v = all;
+    if (esc != null) v = o.keepEscapes ? all : esc === '$' && o.markDollar ? LITERAL_DOLLAR : esc;
+    else if (code != null) v = code;
+    kept.push(v);
+    return '\uE000' + (kept.length - 1) + '\uE001';
+  });
+  return mdToPlain(text)
+    .replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, '$1')
+    .replace(/(^|[^\p{L}\p{N}_])__(?=\S)([\s\S]*?\S)__(?![\p{L}\p{N}_])/gu, '$1$2')
+    .replace(/\*(?=[^\s*])([^*]*[^\s*])\*/g, '$1')
+    .replace(/(^|[^\p{L}\p{N}_])_(?=[^\s_])([^_]*[^\s_])_(?![\p{L}\p{N}_])/gu, '$1$2')
+    .replace(/~~(?=\S)([\s\S]*?\S)~~/g, '$1')
+    .replace(/==(?=\S)([\s\S]*?\S)==/g, '$1')
+    .replace(/\uE000(\d+)\uE001/g, (_, n) => kept[+n])
+    .trim();
 }
 
 /** 导出用的文字网格；被合并盖住的格子是空字符串。 */
-function tableGrid(tb) {
+function tableGrid(tb, opts) {
   const raw = rawGrid(tb);
   const model = mergeModel(raw);
-  return raw.map((r, i) => r.map((c, j) => { const a = model.at(i, j); return a && a.covered ? '' : cellPlain(c); }));
+  return raw.map((r, i) => r.map((c, j) => { const a = model.at(i, j); return a && a.covered ? '' : cellPlain(c, opts); }));
 }
 
 function tableSpans(tb) {
@@ -2397,9 +2464,9 @@ const LATEX_ESC = {
 
 function latexCell(s) {
   // 保留 $…$ / $$…$$ 里的公式原样，其余转义
-  return s.split(/(\$\$[^$]+\$\$|\$[^$\n]+\$)/).map((part, i) => (
+  return s.split(new RegExp('(' + MATH_SRC + ')')).map((part, i) => (
     i % 2 ? part : part.replace(/[\\&%$#_{}~^]/g, (ch) => LATEX_ESC[ch]).replace(/\n/g, ' ')
-  )).join('');
+  )).join('').split(LITERAL_DOLLAR).join('\\$');
 }
 
 function toLaTeX(grid, aligns, model) {
@@ -2436,13 +2503,11 @@ function toLaTeX(grid, aligns, model) {
   ]).join('\n');
 }
 
-/* ---------- 设置记录的辅助函数 ---------- */
-
-/** 按列名把旧宽度映射到新的列顺序上（处理增删列、拖动换列、改表头）。 */
 /* ---------- 合并单元格（Sheets Extended 写法：格子里只写 < 与左边合并，只写 ^ 与上面合并） ---------- */
 
 const MERGE_LEFT = '<';
 const MERGE_UP = '^';
+const NO_MERGES = { regions: [], at: () => null };
 
 /** 表头 + 各行的原始文字（补齐到列数）。 */
 function rawGrid(tb) {
@@ -2456,6 +2521,9 @@ function rawGrid(tb) {
  * 拼不成完整矩形的标记按普通文字处理。
  */
 function mergeModel(grid) {
+  // 绝大多数表格没有合并：先扫一遍，免得给每个格子都建索引
+  const isMark = (v) => { const x = (v || '').trim(); return x === MERGE_LEFT || x === MERGE_UP; };
+  if (!grid.some((r) => r.some(isMark))) return NO_MERGES;
   const nR = grid.length;
   const nC = nR ? grid[0].length : 0;
   const owner = grid.map((row) => row.map(() => null));
@@ -2568,13 +2636,13 @@ function unmergeTransform(rect) {
 
 function cellText(s) { return cellPlain(s || '').replace(/\s+/g, ' ').trim(); }
 
-/** 数字：允许千分位、货币符号、正负号、百分号（按百分比算）、全角数字。 */
+/** 数字：允许千分位、货币符号（前后都行，也认「100 元」）、正负号、百分号（按百分比算）、全角数字。 */
 function parseNumber(s) {
   // 全角数字和符号（１２３，．％）转成半角
-  let x = s.normalize('NFKC').replace(/\s+/g, '');
+  let x = s.normalize('NFKC').replace(/\s+/g, '').replace(/\u2212/g, '-');
   let pct = false;
   if (x.endsWith('%')) { pct = true; x = x.slice(0, -1); }
-  x = x.replace(/^([+-]?)[¥$€£￥]/, '$1').replace(/^[¥$€£￥]/, '');
+  x = x.replace(/^([+-]?)[¥$€£₩₽₹₺฿]/, '$1').replace(/^[¥$€£₩₽₹₺฿]/, '').replace(/(\d)(?:[¥$€£₩₽₹₺฿元円원])$/, '$1');
   if (!/^[+-]?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$|^[+-]?\.\d+$/.test(x)) return null;
   const n = parseFloat(x.replace(/,/g, ''));
   if (!isFinite(n)) return null;
@@ -2656,7 +2724,7 @@ function insertRowsTransform(after, newRows, info) {
 
 /** 斜线表头：「左下 / 右上」，用 / 或 \ 分隔（也认全角）。 */
 function diagParts(raw) {
-  const s = cellText(raw);
+  const s = cellPlain(raw || '', { keepEscapes: true }).replace(/\s+/g, ' ').trim();
   const m = /^(.*?)\s*[/\\／＼]\s*(.*)$/.exec(s);
   if (!m) return { a: '', b: s };
   return { a: m[1], b: m[2] };
@@ -2780,23 +2848,123 @@ function cellStartCh(line, j) {
   return p;
 }
 
+/**
+ * 把旧的各列数值（宽度、列号…）映射到新的列上（增删列、拖动换列、改表头）。对应方法和行一样，见 matchRows。
+ * 名字可以带 uniqueKeys 加的序号，比较时去掉：改名途中暂时和别的列同名，也不会认错列。
+ */
 function mapWidths(oldNames, oldWidths, newNames) {
-  const used = new Array(oldNames.length).fill(false);
+  const raw = (k) => k.replace(/\u0001\d+$/, '');
   const out = new Array(newNames.length).fill(null);
-  newNames.forEach((n, i) => {
-    if (i < oldNames.length && oldNames[i] === n) { out[i] = oldWidths[i]; used[i] = true; }
+  matchRows(oldNames.map(raw), newNames.map(raw)).forEach((j, i) => {
+    if (j != null && oldWidths[i] != null) out[j] = oldWidths[i];
   });
-  newNames.forEach((n, i) => {
-    if (out[i] != null) return;
-    const j = oldNames.findIndex((m, k) => !used[k] && m === n);
-    if (j >= 0) { out[i] = oldWidths[j]; used[j] = true; }
-  });
-  if (oldNames.length === newNames.length) {
-    newNames.forEach((n, i) => {
-      if (out[i] == null && !used[i]) { out[i] = oldWidths[i]; used[i] = true; }
-    });
-  }
   return out;
+}
+
+/* ---------- 让行 / 单元格的颜色和对齐跟着原来的行、列走 ---------- */
+
+/** 各行的原始文字（不带重复序号），第 0 项代表标题行。 */
+function rawRowKeys(tb) { return ['#header'].concat(tb.rows.map(rowKey)); }
+
+/**
+ * 改动前后的行怎么对应：返回「旧行号 → 新行号」，被删掉的行是 null。
+ * 先去掉前后没变的部分，中间依次按：只是换了顺序 → 按内容；独一无二的行 → 按内容；数量相同 → 逐行改了字。
+ */
+function matchRows(a, b) {
+  const map = new Array(a.length).fill(null);
+  let s = 0;
+  while (s < a.length && s < b.length && a[s] === b[s]) { map[s] = s; s++; }
+  let ea = a.length;
+  let eb = b.length;
+  while (ea > s && eb > s && a[ea - 1] === b[eb - 1]) { ea--; eb--; map[ea] = eb; }
+  const count = (list, from, to) => {
+    const m = new Map();
+    for (let i = from; i < to; i++) { const q = m.get(list[i]); if (q) q.push(i); else m.set(list[i], [i]); }
+    return m;
+  };
+  const inA = count(a, s, ea);
+  const inB = count(b, s, eb);
+  const reordered = ea - s === eb - s && Array.from(inA).every(([k, q]) => (inB.get(k) || []).length === q.length);
+  const used = new Set();
+  const pair = (i, j) => { map[i] = j; used.add(j); };
+  for (const [k, q] of inA) {
+    const r = inB.get(k);
+    if (r && (reordered || (q.length === 1 && r.length === 1))) q.forEach((i, n) => pair(i, r[n]));
+  }
+  const left = (map2) => { const out = []; for (let i = s; i < ea; i++) if (map2[i] == null) out.push(i); return out; };
+  const right = () => { const out = []; for (let j = s; j < eb; j++) if (!used.has(j)) out.push(j); return out; };
+  if (left(map).length !== right().length) {
+    // 既改了字又增删了行：内容相同的（比如几行空行）按顺序对应，再看夹在两个已对应的行之间的
+    for (const i of left(map)) { const j = right().find((x) => b[x] === a[i]); if (j != null) pair(i, j); }
+    for (const i of left(map)) {
+      const j = i > 0 && map[i - 1] != null ? map[i - 1] + 1 : -1;
+      const next = i + 1 < a.length ? map[i + 1] : b.length;
+      if (j >= s && j < eb && !used.has(j) && next === j + 1) pair(i, j);
+    }
+  } else {
+    const r = right();
+    left(map).forEach((i, n) => pair(i, r[n]));
+  }
+  return map;
+}
+
+const ROW_FIELDS = ['rowColors', 'rowAlign', 'cellColors', 'cellAlign'];
+const CELL_FIELDS = ['cellColors', 'cellAlign'];
+const hasRowRecords = (e) => ROW_FIELDS.some((f) => Array.isArray(e[f]) && e[f].length);
+const MAX_LOST = 40; // 行被删掉后，它的记录最多保留多少条（撤销删除时还能恢复）
+
+/** 按 before → after 的变化更新行级 / 单元格级记录。行被删掉的记录留着原来的内容但不再占位置（i = -1）。 */
+function reanchorRows(e, before, after) {
+  const map = matchRows(before, after);
+  const oldKeys = uniqueKeys(before);
+  const newKeys = uniqueKeys(after);
+  const at = (keys) => new Map(keys.map((k, i) => [k, i]));
+  const oldAt = at(oldKeys);
+  const newAt = at(newKeys);
+  let changed = false;
+  for (const f of ROW_FIELDS) {
+    const list = e[f];
+    if (!Array.isArray(list) || !list.length) continue;
+    const slot = (x, i) => i + (x.c != null ? '\u0002' + x.c : '');
+    const taken = new Set(list.filter((x) => oldAt.has(x.k)).map((x) => slot(x, oldAt.get(x.k))));
+    const lost = [];
+    const out = [];
+    for (const x of list) {
+      let oi = oldAt.has(x.k) ? oldAt.get(x.k) : -1;
+      if (oi === -1 && x.i >= 0 && x.i < oldKeys.length && !taken.has(slot(x, x.i))) { oi = x.i; taken.add(slot(x, oi)); }
+      const ni = oi === -1 ? (newAt.has(x.k) ? newAt.get(x.k) : null) : map[oi];
+      if (ni != null) { out.push(x.k === newKeys[ni] && x.i === ni ? x : Object.assign({}, x, { k: newKeys[ni], i: ni })); continue; }
+      if (newAt.has(x.k)) continue;
+      const y = x.i === -1 ? x : Object.assign({}, x, { i: -1 });
+      lost.push(y);
+      out.push(y);
+    }
+    const drop = new Set(lost.slice(0, Math.max(0, lost.length - MAX_LOST)));
+    const next = drop.size ? out.filter((x) => !drop.has(x)) : out;
+    if (next.length === list.length && next.every((x, n) => x === list[n])) continue;
+    if (next.length) e[f] = next; else delete e[f];
+    changed = true;
+  }
+  return changed;
+}
+
+/** 表头改名、增删或移动列之后，单元格记录跟着原来的列走；列被删掉的记录不再占位置（ci = -1）。 */
+function reanchorCols(e, oldNames, newNames) {
+  const oldKeys = uniqueKeys(oldNames);
+  const newKeys = uniqueKeys(newNames);
+  const from = mapWidths(oldKeys, oldKeys.map((_, i) => i), newKeys);
+  for (const f of CELL_FIELDS) {
+    if (!Array.isArray(e[f])) continue;
+    e[f] = e[f].map((x) => {
+      let oj = oldKeys.indexOf(x.c);
+      if (oj === -1 && x.ci >= 0 && x.ci < oldKeys.length) oj = x.ci;
+      if (oj === -1) return x;
+      const nj = from.indexOf(oj);
+      if (nj !== -1) return Object.assign({}, x, { c: newKeys[nj], ci: nj });
+      return newKeys.indexOf(x.c) === -1 ? Object.assign({}, x, { ci: -1 }) : null;
+    }).filter(Boolean);
+    if (!e[f].length) delete e[f];
+  }
 }
 
 /** 列名改了以后，把以列名为键的设置搬到新列名上。 */
@@ -2849,6 +3017,37 @@ function cellRecordFor(list, keys, names, i, j) {
   return x || null;
 }
 
+/**
+ * rowRecordFor / cellRecordFor 的批量版：先建索引，给整张表上样式时不用每个格子都把记录从头找一遍。
+ * 匹配规则完全相同：内容匹配优先，其次是失去主人的记录按位置匹配；都取第一条。
+ */
+function rowRecordIndex(list, keys) {
+  if (!list || !list.length) return () => null;
+  const known = new Set(keys);
+  const byKey = new Map();
+  const byPos = new Map();
+  for (const y of list) {
+    if (!byKey.has(y.k)) byKey.set(y.k, y);
+    if (!known.has(y.k) && !byPos.has(y.i)) byPos.set(y.i, y);
+  }
+  return (i) => (keys[i] == null ? null : byKey.get(keys[i]) || byPos.get(i) || null);
+}
+
+function cellRecordIndex(list, keys, names) {
+  if (!list || !list.length) return () => null;
+  const rows = new Set(keys);
+  const cols = new Set(names);
+  const byKey = new Map();
+  const byPos = new Map();
+  for (const y of list) {
+    const k = y.k + '\u0002' + y.c;
+    if (!byKey.has(k)) byKey.set(k, y);
+    const p = y.i + ',' + y.ci;
+    if (!(rows.has(y.k) && cols.has(y.c)) && !byPos.has(p)) byPos.set(p, y);
+  }
+  return (i, j) => byKey.get(keys[i] + '\u0002' + names[j]) || byPos.get(i + ',' + j) || null;
+}
+
 /** 列、行、单元格三层记录里取最后设置的值（序号相同时单元格 > 行 > 列）。 */
 function latestValue(recs) {
   let best = null;
@@ -2882,7 +3081,11 @@ function getTables(text) {
 /* ====================================================================== */
 
 class TableStore {
-  constructor(plugin) { this.plugin = plugin; }
+  constructor(plugin) {
+    this.plugin = plugin;
+    // 记录 → 上次见到这张表时的样子 { rows: 各行文字, total: 笔记里共几张表 }，用来判断哪一行变成了哪一行
+    this.seen = new WeakMap();
+  }
   get map() { return this.plugin.data.tables; }
 
   /** 记录 e 是否就是表格 tb（表头相同；有重名表格时还要求序号一致）。 */
@@ -2898,7 +3101,7 @@ class TableStore {
     if (!list || !list.length) return null;
     const e = list.find((x) => TableStore.exact(x, tb));
     if (e) {
-      if (e.ord !== tb.ord) { e.ord = tb.ord; this.plugin.requestSave(); }
+      if (e.ord !== tb.ord) { e.ord = tb.ord; this.plugin.requestSave(path); }
       return e;
     }
     // 找一个「失去主人」的记录（文件里已没有表格和它完全对应），且列名一半以上相同：
@@ -2907,24 +3110,84 @@ class TableStore {
     let bestScore = 0;
     for (const x of list) {
       if (tables.some((y) => TableStore.exact(x, y))) continue;
+      if (!this.plausible(x, tb, tables)) continue;
       let score = nameSimilarity(x.names || [], tb.names);
       if (score < 0.5) continue;
       if (x.occ === tb.occ) score += 0.02;
       if (x.ord === tb.ord) score += 0.01;
       if (score > bestScore) { best = x; bestScore = score; }
     }
-    if (best) {
-      const old = best.names || [];
-      if (best.widths) best.widths = mapWidths(old, best.widths, tb.names);
-      const oldKeys = uniqueKeys(old);
-      const newKeys = uniqueKeys(tb.names);
-      if (best.colWrap) best.colWrap = remapNameKeyed(best.colWrap, oldKeys, newKeys);
-      if (best.colColors) best.colColors = remapNameKeyed(best.colColors, oldKeys, newKeys);
-      if (best.colAlign) best.colAlign = remapNameKeyed(best.colAlign, oldKeys, newKeys);
-      Object.assign(best, { names: tb.names.slice(), sig: tb.sig, occ: tb.occ, dups: tb.dups, ord: tb.ord });
-      this.plugin.requestSave();
-    }
+    if (best) this.adopt(path, best, tb);
     return best;
+  }
+
+  /**
+   * 表头对不上时，tb 有没有可能就是记录 e 的那张表。这次打开后见过那张表的，要求它还在原来的位置，
+   * 或者至少一半的行没变；免得编辑到一半（表格暂时不完整）时，设置被旁边相似的表格拿走。
+   */
+  plausible(e, tb, tables) {
+    const old = this.seen.get(e);
+    if (!old || (old.total === tables.length && e.ord === tb.ord)) return true;
+    const now = new Set(tb.rows.map(rowKey));
+    const body = old.rows.slice(1);
+    return body.length > 0 && body.filter((k) => now.has(k)).length >= body.length / 2;
+  }
+
+  /** 把记录 e 认作表格 tb：按列名把各项设置搬到新的表头上。 */
+  adopt(path, e, tb) {
+    const old = e.names || [];
+    if (e.widths) e.widths = mapWidths(old, e.widths, tb.names);
+    const oldKeys = uniqueKeys(old);
+    const newKeys = uniqueKeys(tb.names);
+    for (const f of ['colWrap', 'colColors', 'colAlign']) if (e[f]) e[f] = remapNameKeyed(e[f], oldKeys, newKeys);
+    reanchorCols(e, old, tb.names);
+    Object.assign(e, { names: tb.names.slice(), sig: tb.sig, occ: tb.occ, dups: tb.dups, ord: tb.ord });
+    this.plugin.requestSave(path);
+  }
+
+  /** 表格内容可能变了：让行 / 单元格记录跟到新的位置。tb 必须来自最新的笔记内容。 */
+  sync(path, e, tb, tables) {
+    const now = rawRowKeys(tb);
+    const old = (this.seen.get(e) || {}).rows;
+    this.seen.set(e, { rows: now, total: tables.length });
+    if (!hasRowRecords(e) || (old && old.length === now.length && old.every((k, i) => k === now[i]))) return false;
+    const changed = reanchorRows(e, old || now, now);
+    if (changed) this.plugin.requestSave(path, true);
+    if (old) this.plugin.reanchorUndo(path, e, old, now);
+    return changed;
+  }
+
+  /**
+   * 笔记改动后调用：逐张表格对上记录。tables 必须来自最新的笔记内容。
+   * 表头也改了时，只有表格数量没变、还在原来的位置上才认。
+   */
+  track(path, tables) {
+    const list = this.map[path];
+    if (!list) return false;
+    let changed = false;
+    for (const e of list) {
+      // 表头相同的表格有好几张时按「第几张」对应：上面插入了别的表格，序号会变，但张数和先后不变
+      let tb = tables.find((x) => TableStore.exact(e, x))
+        || tables.find((x) => x.sig === e.sig && x.occ === e.occ && x.dups === (e.dups || 1));
+      if (tb) {
+        if (e.ord !== tb.ord) { e.ord = tb.ord; this.plugin.requestSave(path); }
+      } else if (tables.some((x) => x.sig === e.sig)) {
+        continue; // 同表头的表格多了或少了一张：说不准是哪张，不乱认
+      } else {
+        const last = this.seen.get(e);
+        const x = last && last.total === tables.length ? tables[e.ord] : null;
+        if (!x || list.some((y) => TableStore.exact(y, x))) continue;
+        const old = last.rows;
+        const now = rawRowKeys(x);
+        const sameBody = old.length > 1 && old.length === now.length && old.every((k, i) => k === now[i]);
+        if (nameSimilarity(e.names || [], x.names) < 0.5 && !(sameBody && (e.names || []).length === x.cols)) continue;
+        this.adopt(path, e, x);
+        tb = x;
+        changed = true;
+      }
+      if (this.sync(path, e, tb, tables)) changed = true;
+    }
+    return changed;
   }
 
   widthsFor(entry, tb) {
@@ -2949,7 +3212,9 @@ class TableStore {
     let next = (this.map[path] || []).filter((x) => x === e || !TableStore.exact(x, tb));
     if (isEmptyEntry(e)) next = next.filter((x) => x !== e);
     if (next.length) this.map[path] = next; else delete this.map[path];
-    this.plugin.requestSave();
+    // 已有的快照来自最新内容，不用这里可能较旧的 tb（阅读视图）覆盖
+    if (!this.seen.has(e)) this.seen.set(e, { rows: rawRowKeys(tb), total: tables.length });
+    this.plugin.requestSave(path);
     return e;
   }
 
@@ -2958,7 +3223,7 @@ class TableStore {
     if (!list) return;
     const next = list.filter((x) => x !== e);
     if (next.length) this.map[path] = next; else delete this.map[path];
-    this.plugin.requestSave();
+    this.plugin.requestSave(path);
   }
 
   remove(path, tb, tables) {
@@ -3110,16 +3375,23 @@ function setAttr(el, name, val) {
 
 class TableStudioPlugin extends Plugin {
   async onload() {
+    this.dirty = new Set(); // 还没存盘的改动：笔记路径
+    this.dirtyCore = false; // 还没存盘的改动：插件设置、最近颜色
     await this.loadAll();
     this.store = new TableStore(this);
     this.ppInfo = new WeakMap();
     this.docTables = new WeakMap();
-    this.pending = new Set();
-    this.rafId = 0;
+    this.queues = new Map(); // 窗口 → 等待处理的表格
+    this.tableRef = new WeakMap(); // 表格元素 → { path, sig }
+    this.lastEdited = null; // 最近编辑过的视图
+    this.trackPaths = new Set();
+    this.trackTimer = 0;
+    this.removed = new Map();
     this.windows = new Set();
     this.observers = new Map();
     this.ui = new Map();
     this.hover = null;
+    this.hoverEl = null;
     this.drag = null;
     this.lastDown = null;
     this.swallowUntil = 0;
@@ -3137,6 +3409,8 @@ class TableStudioPlugin extends Plugin {
     this.undoTx = null;
     this.undoNotice = null;
     this.tableWatch = new Map();
+    this.watchLimit = 64;
+    this.btnFrame = 0;
     this.placeFrames = new WeakMap();
     this.placeOf = new WeakMap();
     this.boWanted = new WeakMap();
@@ -3157,16 +3431,34 @@ class TableStudioPlugin extends Plugin {
       this.registerEvent(this.app.workspace.on('window-close', (_w, win) => this.detachWindow(win)));
       this.registerEvent(this.app.workspace.on('layout-change', () => this.scanAll(false)));
       this.registerEvent(this.app.workspace.on('file-open', () => this.scanAll(false)));
+      this.registerEvent(this.app.vault.on('create', (file) => this.onRecreated(file)));
       this.scanAll(true);
     });
 
+    this.registerEvent(this.app.workspace.on('editor-change', (_ed, info) => {
+      if (info instanceof MarkdownView) this.lastEdited = info;
+      this.scheduleTrack(info && info.file && info.file.path);
+    }));
+    // 退出 Obsidian 时还有没存盘的设置：等它存完
+    this.registerEvent(this.app.workspace.on('quit', (tasks) => {
+      if (!this.saveTimer) return;
+      const p = this.saveNow();
+      if (tasks && typeof tasks.addPromise === 'function') tasks.addPromise(p);
+    }));
+    this.registerEvent(this.app.vault.on('modify', (file) => this.scheduleTrack(file && file.path)));
     this.registerEvent(this.app.vault.on('rename', (file, oldPath) => this.onRename(file, oldPath)));
     this.registerEvent(this.app.vault.on('delete', (file) => {
-      if (this.data.tables[file.path]) { delete this.data.tables[file.path]; this.requestSave(); }
+      const list = this.data.tables[file.path];
+      if (!list) return;
+      this.removed.set(file.path, list);
+      if (this.removed.size > 200) this.removed.delete(this.removed.keys().next().value);
+      delete this.data.tables[file.path];
+      this.requestSave(file.path);
     }));
   }
 
   onunload() {
+    this.stopped = true;
     for (const mo of this.observers.values()) mo.disconnect();
     this.observers.clear();
     for (const mo of this.tableWatch.values()) mo.disconnect();
@@ -3174,22 +3466,33 @@ class TableStudioPlugin extends Plugin {
     if (this.boRO) { this.boRO.disconnect(); this.boRO = null; }
     if (this.boFrame) (this.boFrameWin || window).cancelAnimationFrame(this.boFrame);
     this.cancelEyedropper();
-    if (this.saveTimer) { clearTimeout(this.saveTimer); this.saveData(this.data); }
+    this.clearCrosshair();
+    this.hideHover();
+    this.hideUndoToast();
+    // 已排队但还没执行的处理要取消，否则停用插件后表格又会被加上样式
+    for (const [win, q] of this.queues) if (q.raf) win.cancelAnimationFrame(q.raf);
+    this.queues.clear();
+    if (this.trackTimer) { clearTimeout(this.trackTimer); this.trackTimer = 0; }
+    if (this.saveTimer) this.saveNow();
     if (this.btnHideTimer) clearTimeout(this.btnHideTimer);
     if (this.selTimer) clearTimeout(this.selTimer);
     for (const win of this.windows) {
       const doc = win.document;
-      doc.body.classList.remove('tt-col-hover', 'tt-dragging');
+      doc.body.classList.remove('tt-dragging');
       doc.querySelectorAll('table.tt-managed, table.tt-sized').forEach((tb) => this.clearTable(tb));
     }
     for (const u of this.ui.values()) { u.line.remove(); u.tip.remove(); u.btn.remove(); u.bar.remove(); u.pop.remove(); }
     this.ui.clear();
+    this.windows.clear();
   }
 
   /* ---------------- 数据 ---------------- */
 
   async loadAll() {
-    const raw = (await this.loadData()) || {};
+    this.applyData((await this.loadData()) || {});
+  }
+
+  applyData(raw) {
     const settings = Object.assign({}, DEFAULT_SETTINGS, raw.settings || {});
     delete settings.notionLook;
     if (STYLES.indexOf(settings.style) === -1) settings.style = 'default';
@@ -3198,11 +3501,36 @@ class TableStudioPlugin extends Plugin {
     settings.breakoutMax = Math.min(100, Math.max(50, Number(settings.breakoutMax) || 100));
     this.data = {
       settings,
-      tables: raw.tables || {},
+      tables: raw.tables && typeof raw.tables === 'object' && !Array.isArray(raw.tables) ? raw.tables : {},
       seq: raw.seq || 0,
       recentColors: Array.isArray(raw.recentColors) ? raw.recentColors.filter(isHex).slice(0, 8) : [],
     };
+    for (const p of Object.keys(this.data.tables)) if (!Array.isArray(this.data.tables[p])) delete this.data.tables[p];
     LANG_SETTING = settings.language;
+  }
+
+  /**
+   * data.json 被其他设备（Obsidian Sync、iCloud、Git…）更新了：读进新内容，而不是等下次保存时把它盖掉。
+   * 本机还没来得及存盘的改动（按笔记）保留本机的。
+   */
+  async onExternalSettingsChange() {
+    let raw = null;
+    try { raw = await this.loadData(); } catch (e) { return; } // 同步到一半的文件：忽略，等下一次通知
+    if (!raw || typeof raw !== 'object') return;
+    const mine = this.data;
+    this.applyData(raw);
+    if (this.saveTimer) {
+      for (const p of this.dirty) {
+        if (mine.tables[p]) this.data.tables[p] = mine.tables[p]; else delete this.data.tables[p];
+      }
+      if (this.dirtyCore) Object.assign(this.data, { settings: mine.settings, recentColors: mine.recentColors });
+    }
+    this.data.seq = Math.max(this.data.seq, mine.seq || 0);
+    LANG_SETTING = this.settings.language;
+    this.undoStack = []; // 撤销记录对应的是更新前的内容
+    this.hideUndoToast();
+    for (const u of this.ui.values()) u.btn.setAttribute('aria-label', t('tableMenu'));
+    this.refreshAll();
   }
 
   get settings() { return this.data.settings; }
@@ -3226,22 +3554,81 @@ class TableStudioPlugin extends Plugin {
     this.requestSave();
   }
 
-  requestSave() {
-    if (this.saveTimer) clearTimeout(this.saveTimer);
-    this.saveTimer = setTimeout(() => { this.saveTimer = 0; this.saveData(this.data); }, 400);
+  /**
+   * 稍后存盘。paths：改了哪些笔记的表格设置；不传表示改的是插件设置。
+   * lazy：打字时行的对应关系更新得很频繁，攒几秒存一次就够，免得不停触发同步。
+   */
+  requestSave(paths, lazy) {
+    if (paths == null) this.dirtyCore = true;
+    else for (const p of [].concat(paths)) this.dirty.add(p);
+    if (lazy && this.saveTimer) return;
+    clearTimeout(this.saveTimer);
+    this.saveTimer = setTimeout(() => this.saveNow(), lazy ? 3000 : 400);
+  }
+
+  saveNow() {
+    clearTimeout(this.saveTimer);
+    this.saveTimer = 0;
+    this.dirty.clear();
+    this.dirtyCore = false;
+    return this.saveData(this.data);
+  }
+
+  /** 有些同步工具更新文件是「先删除再新建」：同一路径的笔记回来了，就把刚才删掉的设置放回去。 */
+  onRecreated(file) {
+    const list = file && this.removed.get(file.path);
+    if (!list) return;
+    this.removed.delete(file.path);
+    if (this.data.tables[file.path]) return;
+    this.data.tables[file.path] = list;
+    this.requestSave(file.path);
+    this.refreshPath(file.path);
+  }
+
+  /** 笔记内容变了：稍后把行 / 单元格的颜色和对齐对应到新的行上（只处理有表格设置的笔记）。 */
+  scheduleTrack(path) {
+    if (!path || !this.data.tables[path]) return;
+    this.trackPaths.add(path);
+    if (this.trackTimer) return;
+    this.trackTimer = setTimeout(() => { this.trackTimer = 0; this.trackNow(); }, 300);
+  }
+
+  async trackNow() {
+    const paths = Array.from(this.trackPaths);
+    this.trackPaths.clear();
+    for (const path of paths) {
+      const view = this.latestViewFor(path);
+      let text;
+      if (view) text = view.editor.getValue();
+      else {
+        const f = this.app.vault.getAbstractFileByPath(path);
+        if (!(f instanceof TFile)) continue;
+        try { text = await this.app.vault.cachedRead(f); } catch (e) { continue; }
+      }
+      if (this.store.track(path, parseTables(text))) this.refreshPath(path);
+    }
+  }
+
+  /** 正要给表格上样式、而这篇笔记刚在编辑器里改过：马上对应，不等定时器（分屏时阅读视图可能先刷新）。 */
+  trackEditor(path) {
+    if (!this.trackPaths.has(path)) return;
+    const view = this.latestViewFor(path);
+    if (!view) return;
+    this.trackPaths.delete(path);
+    if (this.store.track(path, parseTables(view.editor.getValue()))) this.refreshPath(path);
   }
 
   onRename(file, oldPath) {
     const m = this.data.tables;
-    let changed = false;
+    const changed = [];
     for (const k of Object.keys(m)) {
       if (k === oldPath || k.startsWith(oldPath + '/')) {
         m[file.path + k.slice(oldPath.length)] = m[k];
         delete m[k];
-        changed = true;
+        changed.push(k, file.path + k.slice(oldPath.length));
       }
     }
-    if (changed) this.requestSave();
+    if (changed.length) this.requestSave(changed);
   }
 
   /* ---------------- 窗口 / 事件 ---------------- */
@@ -3274,7 +3661,9 @@ class TableStudioPlugin extends Plugin {
     this.registerDomEvent(doc, 'pointerleave', () => this.clearCrosshair(), { passive: true });
     this.registerDomEvent(doc, 'scroll', () => {
       if (!this.drag) this.hideHover();
-      if (this.btnTable) this.positionBtn();
+      if (this.btnTable && !this.btnFrame) {
+        this.btnFrame = win.requestAnimationFrame(() => { this.btnFrame = 0; if (this.btnTable) this.positionBtn(); });
+      }
       this.hideSelBar();
       this.hideColorPop();
     }, { capture: true, passive: true });
@@ -3287,6 +3676,17 @@ class TableStudioPlugin extends Plugin {
     this.observers.delete(win);
     this.windows.delete(win);
     this.ui.delete(win.document);
+    this.queues.delete(win);
+    this.btnFrame = 0;
+    if (this.boFrameWin === win) this.boFrame = 0;
+    this.pruneWatches();
+    // 监听大小变化的对象属于第一个用到它的窗口，那个窗口关了就要重建，否则其他窗口的宽表格不再自动排版
+    if (this.boRO && this.boROWin === win) {
+      this.boRO.disconnect();
+      this.boRO = null;
+      this.boObserved = new WeakSet();
+      this.refreshAll();
+    }
   }
 
   getUI(doc) {
@@ -3389,15 +3789,25 @@ class TableStudioPlugin extends Plugin {
   }
 
   queue(table) {
-    this.pending.add(table);
-    if (this.rafId) return;
+    // 每个窗口各排各的：被遮住或最小化的窗口不出帧，不能拖住其他窗口
     const win = (table.ownerDocument && table.ownerDocument.defaultView) || window;
-    this.rafId = win.requestAnimationFrame(() => {
-      this.rafId = 0;
-      const list = Array.from(this.pending);
-      this.pending.clear();
+    let q = this.queues.get(win);
+    if (!q) { q = { set: new Set(), raf: 0 }; this.queues.set(win, q); }
+    q.set.add(table);
+    if (q.raf) return;
+    q.raf = win.requestAnimationFrame(() => {
+      q.raf = 0;
+      const list = Array.from(q.set);
+      q.set.clear();
       for (const tb of list) this.processTable(tb, false);
+      if (this.tableWatch.size > this.watchLimit) this.pruneWatches();
     });
+  }
+
+  /** 已经不在页面上的表格（切换笔记、重新渲染后留下的）不再监视，否则会一直占着内存。 */
+  pruneWatches() {
+    for (const tb of Array.from(this.tableWatch.keys())) if (!tb.isConnected) this.unwatchTable(tb);
+    this.watchLimit = Math.max(64, this.tableWatch.size * 2);
   }
 
   scanAll(force) {
@@ -3408,14 +3818,29 @@ class TableStudioPlugin extends Plugin {
     }
   }
 
-  refreshAll() {
-    for (const tb of Array.from(this.tableWatch.keys())) if (!tb.isConnected) this.unwatchTable(tb);
+  refreshAll() { this.refresh(() => true); }
+
+  /** 只刷新某篇笔记里的表格（还没认出来的也一起，免得漏掉）。 */
+  refreshPath(path) {
+    this.refresh((tb) => { const k = this.tableRef.get(tb); return !k || k.path === path; });
+  }
+
+  /** 改了表格 r 的设置：table 已经处理过，只刷新显示同一张表的其他地方（另一个分栏、嵌入等）。 */
+  refreshSame(r, table) {
+    this.refresh((tb) => {
+      if (tb === table) return false;
+      const k = this.tableRef.get(tb);
+      return !k || (k.path === r.path && k.sig === r.t.sig);
+    });
+  }
+
+  refresh(want) {
+    this.pruneWatches();
     for (const win of this.windows) {
       win.document.querySelectorAll('table').forEach((tb) => {
-        if (tb.closest('.markdown-rendered, .markdown-preview-view, .markdown-source-view')) {
-          tb.dataset.ttState = '';
-          this.queue(tb);
-        }
+        if (!want(tb) || !tb.closest('.markdown-rendered, .markdown-preview-view, .markdown-source-view')) return;
+        tb.dataset.ttState = '';
+        this.queue(tb);
       });
     }
   }
@@ -3471,7 +3896,10 @@ class TableStudioPlugin extends Plugin {
       if (table.classList.contains('tt-managed') || table.classList.contains('tt-sized')) this.clearTable(table);
       return;
     }
-    if (!force && table.dataset.ttState === 'ok' && this.stateIntact(table)) return;
+    if (!force && table.dataset.ttState === 'ok' && this.stateIntact(table)) {
+      this.watchTable(table); // 滚出屏幕时停了监视、现在又滚回来的
+      return;
+    }
     const now = Date.now();
     const rate = this.decorateRate.get(table) || { t: now, n: 0 };
     if (now - rate.t > 1000) { rate.t = now; rate.n = 0; }
@@ -3479,8 +3907,17 @@ class TableStudioPlugin extends Plugin {
     this.decorateRate.set(table, rate);
     if (rate.n > 30 && !force) { this.unwatchTable(table); return; }
     const r = this.resolve(table);
+    if (r) this.trackEditor(r.path);
     const entry = r ? this.store.find(r.path, r.t, r.tables) : null;
+    if (r) {
+      this.tableRef.set(table, { path: r.path, sig: r.t.sig });
+      // 实时预览在 resolve 里已经跟上最新内容；阅读视图可能还是旧内容，只在第一次见到时记下
+      if (entry && !this.store.seen.has(entry)) this.store.sync(r.path, entry, r.t, r.tables);
+    }
     this.decorate(table, entry, r);
+    // 刚才的改动是插件自己做的，不用再触发一轮检查
+    const mo = this.tableWatch.get(table);
+    if (mo) mo.takeRecords();
     if (r) table.dataset.ttState = 'ok';
   }
 
@@ -3550,13 +3987,17 @@ class TableStudioPlugin extends Plugin {
       return x;
     };
     let hasColor = false;
+    const rowColorAt = rowRecordIndex(e.rowColors, keys);
+    const rowAlignAt = rowRecordIndex(e.rowAlign, keys);
+    const cellColorAt = cellRecordIndex(e.cellColors, keys, ckeys);
+    const cellAlignAt = cellRecordIndex(e.cellAlign, keys, ckeys);
     Array.from(table.rows).forEach((tr, i) => {
-      const rowColor = rowRecordFor(e.rowColors, keys, i);
-      const rowAlign = rowRecordFor(e.rowAlign, keys, i);
+      const rowColor = rowColorAt(i);
+      const rowAlign = rowAlignAt(i);
       setAttr(tr, 'data-tt-align', null); // 旧版本留下的行属性
       setAttr(tr, 'data-tt-color', null);
       Array.from(tr.cells).forEach((cell, j) => {
-        let bg = entry ? latestValue([colRec('colColors', j), rowColor, cellRecordFor(e.cellColors, keys, ckeys, i, j)]) : null;
+        let bg = entry ? latestValue([colRec('colColors', j), rowColor, cellColorAt(i, j)]) : null;
         if (!paintOf(bg)) bg = null;
         // 内置颜色只靠 data 属性（CSS 里取色），不怕 Obsidian 重置单元格的 style；自定义颜色才用行内变量
         setAttr(cell, 'data-tt-bg', bg);
@@ -3566,7 +4007,7 @@ class TableStudioPlugin extends Plugin {
           cell.style.removeProperty('--tt-cell-bg');
         }
         if (bg) hasColor = true;
-        let a = entry ? latestValue([colRec('colAlign', j), rowAlign, cellRecordFor(e.cellAlign, keys, ckeys, i, j)]) : null;
+        let a = entry ? latestValue([colRec('colAlign', j), rowAlign, cellAlignAt(i, j)]) : null;
         if (ALIGNS.indexOf(a) === -1) a = null;
         setAttr(cell, 'data-tt-align', a);
         this.cellState.set(cell, { bg, align: a, span: cell.getAttribute('data-tt-span'), mh: cell.getAttribute('data-tt-mh') });
@@ -3735,6 +4176,7 @@ class TableStudioPlugin extends Plugin {
     if (!this.boRO) {
       const RO = (table.ownerDocument.defaultView || window).ResizeObserver;
       if (!RO) return;
+      this.boROWin = table.ownerDocument.defaultView || window;
       this.boRO = new RO((entries) => {
         for (const en of entries) {
           const el = en.target;
@@ -3768,7 +4210,7 @@ class TableStudioPlugin extends Plugin {
 
   schedulePlace(table, place) {
     const win = table.ownerDocument.defaultView || window;
-    win.requestAnimationFrame(() => this.fixPlace(table, place));
+    win.requestAnimationFrame(() => { if (!this.stopped) this.fixPlace(table, place); });
   }
 
   /**
@@ -3827,7 +4269,12 @@ class TableStudioPlugin extends Plugin {
       return tb ? { path: pi.path, t: tb, tables } : null;
     }
     const live = this.resolveLive(table);
-    if (live) return live;
+    if (live) {
+      // 接下来可能要按行号改设置，先让已有的记录跟上最新内容
+      const e = this.latestViewFor(live.path) === live.view ? this.store.find(live.path, live.t, live.tables) : null;
+      if (e && this.store.sync(live.path, e, live.t, live.tables)) this.refreshSame(live, table);
+      return live;
+    }
     if (pi) this.resolveAsync(table, pi);
     return null;
   }
@@ -3853,7 +4300,7 @@ class TableStudioPlugin extends Plugin {
     } else {
       tb = findTableAtLine(tables, line, 1);
     }
-    return tb ? { path: view.file.path, t: tb, tables } : null;
+    return tb ? { path: view.file.path, t: tb, tables, view } : null;
   }
 
   resolveAsync(table, pi) {
@@ -3889,6 +4336,14 @@ class TableStudioPlugin extends Plugin {
     return found;
   }
 
+  /** 内容最新的编辑视图：同一篇笔记开在两个分栏时，以刚编辑过的那个为准，另一个可能稍后才更新。 */
+  latestViewFor(path) {
+    const v = this.lastEdited;
+    if (v && v.file && v.file.path === path && v.containerEl && v.containerEl.isConnected
+      && typeof v.getMode === 'function' && v.getMode() === 'source') return v;
+    return this.editingViewFor(path);
+  }
+
   measure(table) {
     const row = this.widthRowOf(table);
     if (!row) return [];
@@ -3907,19 +4362,20 @@ class TableStudioPlugin extends Plugin {
    * 第一行有合并时改用第一行没有合并的行，并让表格按内容排版（每列的最小 / 最大宽度锁死，效果一样）。
    */
   widthRowOf(table) {
-    const rows = Array.from(table.rows);
-    if (!rows.length) return null;
+    const first = table.rows[0];
+    if (!first) return null;
     const clean = (row) => Array.from(row.cells).every((c) => !c.hasAttribute('data-tt-mh') && !c.hasAttribute('data-tt-span'));
-    if (clean(rows[0])) return rows[0];
+    if (clean(first)) return first;
+    const rows = Array.from(table.rows);
     const n = Math.max(...rows.map((x) => x.cells.length));
     return rows.find((x) => x.cells.length === n && clean(x)) || rows[0];
   }
 
-  applyWidths(table, widths) {
+  applyWidths(table, widths, dragging) {
     const row = this.widthRowOf(table);
     if (!row) return;
-    // 别的行上次设过的宽度清掉（合并改变后设宽度的行可能换了）
-    for (const tr of Array.from(table.rows)) {
+    // 别的行上次设过的宽度清掉（合并改变后设宽度的行可能换了）；拖动过程中行不会换，不用每一步都查一遍
+    for (const tr of dragging ? [] : Array.from(table.rows)) {
       if (tr === row) continue;
       for (const c of Array.from(tr.cells)) {
         if (!c.style.width) continue;
@@ -4041,35 +4497,46 @@ class TableStudioPlugin extends Plugin {
     table.dataset.ttState = '';
   }
 
-  /** 列内容的自然宽度（不换行时的宽度），用于「适应内容」。 */
-  naturalWidth(table, col) {
+  /**
+   * 若干列内容的自然宽度（不换行时的宽度），用于「适应内容」。返回 { 列号: 宽度 }。
+   * 先读完所有样式，再一次放进页面、一次量完：逐格「放进去就量」会让浏览器反复重新排版，大表格要卡好几秒。
+   */
+  naturalWidths(table, cols) {
     const doc = table.ownerDocument;
     const win = doc.defaultView;
+    const px = (v) => parseFloat(v) || 0;
+    const jobs = [];
+    const frag = doc.createDocumentFragment();
+    for (const row of Array.from(table.rows)) {
+      for (const col of cols) {
+        const cell = row.cells[col];
+        if (!cell || cell.hasAttribute('data-tt-mh') || cell.colSpan > 1) continue;
+        const cs = win.getComputedStyle(cell);
+        const wrap = doc.createElement('div');
+        wrap.style.font = cs.font;
+        wrap.style.letterSpacing = cs.letterSpacing;
+        for (const ch of Array.from(cell.childNodes)) wrap.appendChild(ch.cloneNode(true));
+        frag.appendChild(wrap);
+        let extra = px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.borderLeftWidth) + px(cs.borderRightWidth);
+        const inner = cell.querySelector(':scope > .table-cell-wrapper');
+        if (inner) {
+          const ics = win.getComputedStyle(inner);
+          extra += px(ics.paddingLeft) + px(ics.paddingRight);
+        }
+        jobs.push({ col, wrap, extra });
+      }
+    }
     const box = doc.createElement('div');
     box.className = 'tt-measure';
+    box.appendChild(frag);
     doc.body.appendChild(box);
-    let max = 0;
-    for (const row of Array.from(table.rows)) {
-      const cell = row.cells[col];
-      if (!cell || cell.hasAttribute('data-tt-mh') || cell.colSpan > 1) continue;
-      const cs = win.getComputedStyle(cell);
-      const wrap = doc.createElement('div');
-      wrap.style.font = cs.font;
-      wrap.style.letterSpacing = cs.letterSpacing;
-      for (const ch of Array.from(cell.childNodes)) wrap.appendChild(ch.cloneNode(true));
-      box.appendChild(wrap);
-      let extra = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0)
-        + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
-      const inner = cell.querySelector(':scope > .table-cell-wrapper');
-      if (inner) {
-        const ics = win.getComputedStyle(inner);
-        extra += (parseFloat(ics.paddingLeft) || 0) + (parseFloat(ics.paddingRight) || 0);
-      }
-      max = Math.max(max, wrap.getBoundingClientRect().width + extra);
-    }
+    const max = {};
+    for (const c of cols) max[c] = 0;
+    for (const x of jobs) max[x.col] = Math.max(max[x.col], x.wrap.getBoundingClientRect().width + x.extra);
     box.remove();
     const s = this.settings;
-    return Math.min(s.maxAutoWidth, Math.max(s.minWidth, Math.ceil(max) + 4));
+    for (const c of cols) max[c] = Math.min(s.maxAutoWidth, Math.max(s.minWidth, Math.ceil(max[c]) + 4));
+    return max;
   }
 
   /* ---------------- 鼠标：列宽拖动 ---------------- */
@@ -4105,7 +4572,7 @@ class TableStudioPlugin extends Plugin {
     else {
       this.hover = hit;
       this.showLine(hit.table, hit.x);
-      hit.table.ownerDocument.body.classList.add('tt-col-hover');
+      this.markHover(e.target);
     }
     this.updateTableBtn(e);
   }
@@ -4124,11 +4591,21 @@ class TableStudioPlugin extends Plugin {
     u.line.classList.add('is-visible');
   }
 
+  /** 只给鼠标下的那一格换成「调整列宽」光标：标在整个页面上的话，每次进出边框都要重算全页样式，大表格会掉帧。 */
+  markHover(tgt) {
+    const cell = tgt && tgt.closest('td, th');
+    const el = cell || tgt;
+    if (this.hoverEl === el) return;
+    if (this.hoverEl) { this.hoverEl.removeAttribute('data-tt-rz'); this.hoverEl.removeAttribute('data-tt-rz-box'); }
+    this.hoverEl = el || null;
+    if (el) el.setAttribute(cell ? 'data-tt-rz' : 'data-tt-rz-box', '');
+  }
+
   hideHover() {
     if (!this.hover) return;
     const doc = this.hover.table.ownerDocument;
     this.hover = null;
-    doc.body.classList.remove('tt-col-hover');
+    this.markHover(null);
     const u = this.ui.get(doc);
     if (u) u.line.classList.remove('is-visible');
   }
@@ -4154,7 +4631,8 @@ class TableStudioPlugin extends Plugin {
   onPointerDown(e) {
     const tgt = e.target;
     if (tgt && tgt.nodeType === 1 && !tgt.closest('.tt-color-pop')) this.hideColorPop();
-    if (e.button !== 0 || e.pointerType === 'touch') return;
+    if (e.pointerType === 'touch') { this.onTouch(e); return; }
+    if (e.button !== 0) return;
     const hit = this.hitTest(e);
     if (!hit) { this.rememberCell(e); return; }
     this.stop(e);
@@ -4184,6 +4662,16 @@ class TableStudioPlugin extends Plugin {
     this.showTip(hit.table.ownerDocument, e.clientX, e.clientY, widths[hit.col] + ' px');
   }
 
+  /** 触屏没有悬停：点一下表格就显示 ⋯ 按钮，点别处收起。 */
+  onTouch(e) {
+    const tgt = e.target;
+    if (!tgt || tgt.nodeType !== 1 || !tgt.closest || tgt.closest('.tt-table-btn, .tt-sel-bar, .tt-color-pop, .menu')) return;
+    const table = tgt.closest('table');
+    if (!table || !this.contextOf(table)) { this.hideBtn(); return; }
+    this.rememberCell(e);
+    this.showBtn(table);
+  }
+
   /** 记住最后点击的单元格，作为「本行 / 本列」的对象。 */
   rememberCell(e) {
     const tgt = e.target;
@@ -4204,10 +4692,13 @@ class TableStudioPlugin extends Plugin {
     if (w !== d.widths[d.col]) {
       d.widths[d.col] = w;
       d.moved = true;
-      this.applyWidths(d.table, d.widths);
+      this.applyWidths(d.table, d.widths, true);
     }
-    const cell = d.table.rows[0] && d.table.rows[0].cells[d.col];
-    if (cell) this.showLine(d.table, cell.getBoundingClientRect().right);
+    // 标题行有合并时，被盖住的格子没有位置，要看设列宽的那一行
+    const row = this.widthRowOf(d.table);
+    const cell = row && row.cells[d.col];
+    const hidden = !cell || cell.hasAttribute('data-tt-mh');
+    this.showLine(d.table, hidden ? e.clientX : cell.getBoundingClientRect().right);
     this.showTip(d.table.ownerDocument, e.clientX, e.clientY, w + ' px');
   }
 
@@ -4224,7 +4715,8 @@ class TableStudioPlugin extends Plugin {
     }
     this.beginUndo(d.r.path, 'uWidth');
     this.store.patch(d.r.path, d.r.t, d.r.tables, { widths: d.widths });
-    this.refreshAll();
+    this.processTable(d.table, true);
+    this.refreshSame(d.r, d.table);
   }
 
   cancelDrag() {
@@ -4345,9 +4837,11 @@ class TableStudioPlugin extends Plugin {
     const r = this.visibleRect(table);
     const sc = table.closest('.markdown-preview-view, .cm-scroller, .markdown-embed-content');
     const cr = sc ? sc.getBoundingClientRect() : { top: 0, left: 0 };
-    const left = Math.max(cr.left + 2, r.left - 26);
-    const top = r.top - 26;
-    if (top < cr.top || r.bottom < cr.top) { u.btn.classList.remove('is-visible'); return; }
+    const size = (table.ownerDocument.body.classList.contains('is-mobile') ? 34 : 22) + 4;
+    const left = Math.max(cr.left + 2, r.left - size);
+    // 长表格往下滚、左上角已经看不见时，按钮停在可见区域顶端，不用滚回去
+    const top = Math.max(r.top - size, cr.top + 4);
+    if (r.bottom < top + size) { u.btn.classList.remove('is-visible'); return; }
     u.btn.style.left = Math.round(left) + 'px';
     u.btn.style.top = Math.round(top) + 'px';
     u.btn.classList.add('is-visible');
@@ -4782,6 +5276,8 @@ class TableStudioPlugin extends Plugin {
       if (ed.done) return true;
       const dir = path.join(osm.tmpdir(), 'table-studio-eyedropper');
       try { fs.mkdirSync(dir, { recursive: true }); } catch (e) { /* exists */ }
+      // 上次取色时 Obsidian 意外退出，会留下带屏幕截图的临时文件：先清掉
+      try { for (const f of fs.readdirSync(dir)) if (/^picker-.*\.html$/.test(f)) fs.unlinkSync(path.join(dir, f)); } catch (e) { /* ignore */ }
       const pt = remote.screen.getCursorScreenPoint();
       const stamp = Date.now().toString(36);
       displays.forEach((d, i) => {
@@ -4791,7 +5287,7 @@ class TableStudioPlugin extends Plugin {
         // 截图以 data URL 直接写进这个显示器的取色页面（本地文件里的图片在 file:// 页面里算跨域，读不到像素）
         const file = path.join(dir, 'picker-' + stamp + '-' + i + '.html');
         const shot = String(src.thumbnail.toDataURL()).replace(/[^A-Za-z0-9+/=:;,.-]/g, '');
-        fs.writeFileSync(file, PICKER_HTML.replace('<img id="shot" alt="">', '<img id="shot" alt="" src="' + shot + '">'));
+        fs.writeFileSync(file, PICKER_HTML.replace('<img id="shot" alt="">', '<img id="shot" alt="" src="' + shot + '">'), { mode: 0o600 });
         ed.files.push(file);
         const b = d.bounds;
         const inside = pt.x >= b.x && pt.x < b.x + b.width && pt.y >= b.y && pt.y < b.y + b.height;
@@ -4907,21 +5403,38 @@ class TableStudioPlugin extends Plugin {
       ed.y = e.clientY;
       if (!ed.raf) ed.raf = win.requestAnimationFrame(sample);
     };
-    const down = (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (e.button !== 0) { this.cancelEyedropper(); return; }
-      ed.x = e.clientX;
-      ed.y = e.clientY;
+    const pick = () => {
       sample();
       const hex = ed.picked && ed.picked.hex;
       this.cancelEyedropper();
       if (isHex(hex)) { this.rememberColor(hex); this.applyColor(table, tg, hex); }
     };
-    const key = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.cancelEyedropper(); } };
+    const down = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.button !== 0) { this.cancelEyedropper(); return; }
+      if (e.pointerType === 'touch') { move(e); return; } // 触屏：按住移动来瞄准，松手取色
+      ed.x = e.clientX;
+      ed.y = e.clientY;
+      pick();
+    };
+    const up = (e) => {
+      if (e.pointerType !== 'touch') return;
+      e.preventDefault();
+      ed.x = e.clientX;
+      ed.y = e.clientY;
+      pick();
+    };
+    const key = (e) => {
+      if (e.key !== 'Escape' && e.key !== 'Enter') return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.key === 'Enter') pick(); else this.cancelEyedropper();
+    };
     const ctx = (e) => { e.preventDefault(); e.stopPropagation(); this.cancelEyedropper(); };
     shield.addEventListener('pointermove', move);
     shield.addEventListener('pointerdown', down);
+    shield.addEventListener('pointerup', up);
     shield.addEventListener('contextmenu', ctx);
     win.addEventListener('keydown', key, true);
     ed.cleanup = () => {
@@ -4990,7 +5503,7 @@ class TableStudioPlugin extends Plugin {
     this.beginUndo(r.path, undoLabelFor(fields));
     this.store.patch(r.path, r.t, r.tables, fields);
     await this.editTable(r, alignTransform(cols, align));
-    this.refreshAll();
+    this.refreshPath(r.path);
   }
 
   /** 行级设置：rowAlign / rowColors。v 为 null 时删除记录。 */
@@ -5008,7 +5521,7 @@ class TableStudioPlugin extends Plugin {
     this.beginUndo(r.path, undoLabelFor({ [field]: 1 }));
     this.store.patch(r.path, r.t, r.tables, { [field]: list.length ? list : undefined, touched: true });
     this.processTable(table, true);
-    this.refreshAll();
+    this.refreshSame(r, table);
   }
 
   /** 列级设置（以列名为键）：colWrap（布尔值）/ colColors / colAlign（带序号）。v 为 null 时删除。 */
@@ -5027,7 +5540,7 @@ class TableStudioPlugin extends Plugin {
     this.beginUndo(r.path, undoLabelFor({ [field]: 1 }));
     this.store.patch(r.path, r.t, r.tables, { [field]: Object.keys(obj).length ? obj : undefined, touched: true });
     this.processTable(table, true);
-    this.refreshAll();
+    this.refreshSame(r, table);
   }
 
   /** 单元格设置：cellAlign / cellColors。cells 是 [行号, 列号] 列表；v 为 null 时删除记录。 */
@@ -5048,7 +5561,7 @@ class TableStudioPlugin extends Plugin {
     this.beginUndo(r.path, undoLabelFor({ [field]: 1 }));
     this.store.patch(r.path, r.t, r.tables, { [field]: list.length ? list : undefined, touched: true });
     this.processTable(table, true);
-    this.refreshAll();
+    this.refreshSame(r, table);
   }
 
   /* ---------------- 选中区域的浮动工具条（实时预览） ---------------- */
@@ -5080,6 +5593,8 @@ class TableStudioPlugin extends Plugin {
 
   checkSelection() {
     for (const win of this.windows) {
+      // 每次松开按键都会来这里，绝大多数时候没有选中任何格子
+      if (!win.document.querySelector('table.tt-managed .is-selected, table.tt-managed [aria-selected="true"]')) continue;
       const tables = win.document.querySelectorAll('table.tt-managed');
       for (const tb of Array.from(tables)) {
         if (!this.contextOf(tb)) continue;
@@ -5180,19 +5695,19 @@ class TableStudioPlugin extends Plugin {
     this.beginUndo(r.path, undoLabelFor(fields));
     this.store.patch(r.path, r.t, r.tables, fields);
     this.processTable(table, true);
-    this.refreshAll();
+    this.refreshSame(r, table);
   }
 
   fitColumns(table, cols) {
     const r = this.resolve(table);
     if (!r) { new Notice(t('unresolved')); return; }
     const widths = this.measure(table);
-    for (const c of cols) widths[c] = this.naturalWidth(table, c);
+    Object.assign(widths, this.naturalWidths(table, cols));
     this.applyWidths(table, widths);
     this.beginUndo(r.path, 'uWidth');
     this.store.patch(r.path, r.t, r.tables, { widths });
     this.processTable(table, true);
-    this.refreshAll();
+    this.refreshSame(r, table);
   }
 
   distribute(table) {
@@ -5207,7 +5722,7 @@ class TableStudioPlugin extends Plugin {
     this.beginUndo(r.path, 'uWidth');
     this.store.patch(r.path, r.t, r.tables, { widths });
     this.processTable(table, true);
-    this.refreshAll();
+    this.refreshSame(r, table);
   }
 
   resetWidths(table) {
@@ -5217,7 +5732,7 @@ class TableStudioPlugin extends Plugin {
     this.beginUndo(r.path, 'uWidth');
     this.store.patch(r.path, r.t, r.tables, { widths: null });
     this.processTable(table, true);
-    this.refreshAll();
+    this.refreshSame(r, table);
   }
 
   clearAdjustments(table) {
@@ -5226,7 +5741,7 @@ class TableStudioPlugin extends Plugin {
     this.beginUndo(r.path, 'uClear');
     this.store.remove(r.path, r.t, r.tables);
     this.processTable(table, true);
-    this.refreshAll();
+    this.refreshSame(r, table);
   }
 
   async copyAs(table, fmt) {
@@ -5266,7 +5781,10 @@ class TableStudioPlugin extends Plugin {
       const ed = view.editor;
       const res = applyTableEdit(ed.getValue(), r.t, transform);
       if (!res) { new Notice(t('editFailed')); return null; }
-      ed.replaceRange(res.replacement, { line: res.start, ch: 0 }, { line: res.end, ch: ed.getLine(res.end).length });
+      const old = [];
+      for (let n = res.start; n <= res.end; n++) old.push(ed.getLine(n));
+      const m = minimalEdit(old, res.replacement.split('\n'), res.start);
+      if (m) ed.replaceRange(m.text, m.from, m.to);
       return res;
     }
     const f = this.app.vault.getAbstractFileByPath(r.path);
@@ -5302,7 +5820,7 @@ class TableStudioPlugin extends Plugin {
     const nt = tabs.find((x) => x.start === res.start);
     if (nt) this.store.patch(r.path, nt, tabs, Object.assign({ widths: null, touched: true }, carry));
     new Notice(t('transposed'));
-    this.refreshAll();
+    this.refreshPath(r.path);
   }
 
   /* ---------------- 改写行 / 格子内容：合并、排序、插入行 ---------------- */
@@ -5334,15 +5852,17 @@ class TableStudioPlugin extends Plugin {
     if (e && nt) {
       backup = JSON.parse(JSON.stringify(e));
       migrateEntry(e, pre.t, nt, rowMap(pre.t, nt));
-      this.requestSave();
+      this.store.seen.set(e, { rows: rawRowKeys(nt), total: tabs.length });
+      this.requestSave(r.path);
     }
     const res = await this.editTable(r, transform);
     if (!res && e && backup) {
       for (const k of Object.keys(e)) delete e[k];
       Object.assign(e, backup);
-      this.requestSave();
+      this.store.seen.set(e, { rows: rawRowKeys(pre.t), total: tabs.length });
+      this.requestSave(r.path);
     }
-    this.refreshAll();
+    this.refreshPath(r.path);
     return res;
   }
 
@@ -5494,28 +6014,37 @@ class TableStudioPlugin extends Plugin {
     if (this.xh && this.xh.cell === cell) return;
     if (this.xh && this.xh.table !== table) this.clearCrosshair();
     const model = this.mergeModels.get(table);
-    const box = (c) => {
-      const i = c.parentElement.rowIndex;
-      const j = c.cellIndex;
-      const m = model ? model.at(i, j) : null;
-      return m ? m.reg : { r0: i, c0: j, r1: i, c1: j };
-    };
-    const h = box(cell);
-    for (const tr of Array.from(table.rows)) {
-      for (const c of Array.from(tr.cells)) {
-        if (c.hasAttribute('data-tt-mh')) { setAttr(c, 'data-tt-xh', null); continue; }
-        const p = box(c);
-        const inRow = p.r0 <= h.r1 && p.r1 >= h.r0;
-        const inCol = p.c0 <= h.c1 && p.c1 >= h.c0;
-        setAttr(c, 'data-tt-xh', c === cell ? '2' : (inRow || inCol) ? '1' : null);
+    const marks = new Map(); // 这次要高亮的格子
+    if (!model) {
+      const j = cell.cellIndex;
+      for (const tr of Array.from(table.rows)) if (tr.cells[j]) marks.set(tr.cells[j], '1');
+      for (const c of Array.from(cell.parentElement.cells)) marks.set(c, '1');
+    } else {
+      const box = (c) => {
+        const i = c.parentElement.rowIndex;
+        const j = c.cellIndex;
+        const m = model.at(i, j);
+        return m ? m.reg : { r0: i, c0: j, r1: i, c1: j };
+      };
+      const h = box(cell);
+      for (const tr of Array.from(table.rows)) {
+        for (const c of Array.from(tr.cells)) {
+          if (c.hasAttribute('data-tt-mh')) continue;
+          const p = box(c);
+          if ((p.r0 <= h.r1 && p.r1 >= h.r0) || (p.c0 <= h.c1 && p.c1 >= h.c0)) marks.set(c, '1');
+        }
       }
     }
-    this.xh = { table, cell };
+    marks.set(cell, '2');
+    // 只改和上一次不同的格子
+    if (this.xh) for (const c of this.xh.marks.keys()) if (!marks.has(c)) c.removeAttribute('data-tt-xh');
+    for (const [c, v] of marks) setAttr(c, 'data-tt-xh', v);
+    this.xh = { table, cell, marks };
   }
 
   clearCrosshair() {
     if (!this.xh) return;
-    for (const c of Array.from(this.xh.table.querySelectorAll('[data-tt-xh]'))) c.removeAttribute('data-tt-xh');
+    for (const c of this.xh.marks.keys()) c.removeAttribute('data-tt-xh');
     this.xh = null;
   }
 
@@ -5538,6 +6067,7 @@ class TableStudioPlugin extends Plugin {
     try {
       const ed = view.editor;
       const cur = ed.getCursor();
+      if (ed.getLine(cur.line).indexOf('|') === -1) return null; // 不在表格里：不必解析整篇笔记
       const tb = findTableAtLine(getTables(ed.getValue()), cur.line);
       if (!tb || cur.line === tb.start + 1) return null;
       const i = cur.line === tb.start ? 0 : cur.line - tb.start - 1;
@@ -5629,13 +6159,31 @@ class TableStudioPlugin extends Plugin {
     const last = st.pop();
     for (const p of Object.keys(last.snaps)) {
       const v = last.snaps[p];
+      const now = this.data.tables[p] || [];
       if (v == null) delete this.data.tables[p];
-      else this.data.tables[p] = JSON.parse(v);
+      else {
+        this.data.tables[p] = JSON.parse(v);
+        for (const e of this.data.tables[p]) {
+          const same = now.find((x) => x.sig === e.sig && x.occ === e.occ);
+          if (same && this.store.seen.has(same)) this.store.seen.set(e, this.store.seen.get(same));
+        }
+      }
     }
     this.hideUndoToast();
-    this.requestSave();
-    this.refreshAll();
+    const paths = Object.keys(last.snaps);
+    this.requestSave(paths);
+    if (paths.length === 1) this.refreshPath(paths[0]); else this.refreshAll();
     new Notice(t('undone'));
+  }
+
+  /** 行增删或改了字：撤销记录里的行级设置也搬到新的行上，之后再撤销才不会落到别的行。 */
+  reanchorUndo(path, e, before, after) {
+    for (const tx of this.undoStack) {
+      if (!tx.snaps[path]) continue;
+      const list = JSON.parse(tx.snaps[path]);
+      const x = list.find((y) => y.sig === e.sig && y.occ === e.occ);
+      if (x && reanchorRows(x, before, after)) tx.snaps[path] = JSON.stringify(list);
+    }
   }
 
   /** 笔记内容被改写（合并、排序、转置…）后，这篇笔记之前的撤销记录不再适用。 */
@@ -5678,7 +6226,7 @@ class TableStudioPlugin extends Plugin {
       const next = (this.data.tables[p] || []).filter((e) => !drop.has(e));
       if (next.length) this.data.tables[p] = next; else delete this.data.tables[p];
     }
-    this.requestSave();
+    this.requestSave(paths);
     this.refreshAll();
     return found.length;
   }
@@ -5701,8 +6249,8 @@ class TableStudioPlugin extends Plugin {
         if (!checking) {
           this.beginUndo(f.path, 'uResetNote');
           delete this.data.tables[f.path];
-          this.requestSave();
-          this.refreshAll();
+          this.requestSave(f.path);
+          this.refreshPath(f.path);
           new Notice(t('noticeResetNote'));
         }
         return true;
@@ -5724,12 +6272,37 @@ class TableStudioPlugin extends Plugin {
     };
 
     this.addCommand({
+      id: 'open-table-menu',
+      name: t('cmdMenu'),
+      editorCheckCallback: (checking, editor, view) => {
+        const r = tableAtCursor(editor, view);
+        if (!r) return false;
+        if (!checking) {
+          const tb = domTableFor(view, r);
+          if (!tb) { new Notice(t('tableNotVisible')); return true; }
+          // 光标所在的格子作为「本行 / 本列」的对象
+          const cur = editor.getCursor();
+          const i = cur.line - r.t.start;
+          if (i !== 1) {
+            this.currentCell = {
+              table: tb, row: i ? i - 1 : 0, col: Math.min(r.t.cols - 1, cellIndexAt(editor.getLine(cur.line), cur.ch)),
+              path: r.path, start: r.t.start,
+            };
+          }
+          const box = this.visibleRect(tb);
+          this.openTableMenu(tb, { left: box.left, bottom: Math.max(4, box.top) });
+        }
+        return true;
+      },
+    });
+
+    this.addCommand({
       id: 'reset-table-at-cursor',
       name: t('cmdResetCursor'),
       editorCheckCallback: (checking, editor, view) => {
         const r = tableAtCursor(editor, view);
         if (!r) return false;
-        if (!checking) { this.beginUndo(r.path, 'uClear'); this.store.remove(r.path, r.t, r.tables); this.refreshAll(); }
+        if (!checking) { this.beginUndo(r.path, 'uClear'); this.store.remove(r.path, r.t, r.tables); this.refreshPath(r.path); }
         return true;
       },
     });
@@ -5845,6 +6418,8 @@ class TableStudioSettingTab extends PluginSettingTab {
           const n = parseInt(v, 10);
           if (!isNaN(n) && n >= lo && n <= hi) { s[key] = n; save(); }
         });
+        // 填了超出范围的数不会生效：离开输入框时换回正在用的值，免得看着像改成功了
+        x.inputEl.addEventListener('blur', () => { if (x.getValue() !== String(s[key])) x.setValue(String(s[key])); });
       });
     num(t('minW'), t('minWDesc'), 'minWidth', 20, 400);
     num(t('defW'), t('defWDesc'), 'defaultWidth', 40, 1000);
@@ -5864,9 +6439,10 @@ class TableStudioSettingTab extends PluginSettingTab {
       .setName(t('clear'))
       .setDesc(t('clearDesc', { n: p.store.count() }))
       .addButton((b) => b.setButtonText(t('clearBtn')).setWarning().onClick(() => {
-        p.beginUndo(Object.keys(p.data.tables), 'uClearAll');
+        const all = Object.keys(p.data.tables);
+        p.beginUndo(all, 'uClearAll');
         p.data.tables = {};
-        p.requestSave();
+        p.requestSave(all);
         p.refreshAll();
         new Notice(t('cleared'));
         this.display();

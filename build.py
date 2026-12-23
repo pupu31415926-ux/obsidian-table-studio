@@ -3,18 +3,28 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / 'src'; OUT = ROOT
 N = 32
-COLORS = ['gray', 'red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink']
 
-core = (SRC / 'core.js').read_text(); loc = (SRC / 'locales.js').read_text()
+
+def read(p):
+    # Always UTF-8: Chinese Windows would otherwise use GBK and fail
+    return p.read_bytes().decode('utf-8').replace('\r\n', '\n')
+
+
+def write(p, text):
+    # Always LF, so the result is identical on every system
+    p.write_bytes(text.encode('utf-8'))
+
+
+core = read(SRC / 'core.js'); loc = read(SRC / 'locales.js')
 assert '/*__LOCALES__*/' in core
-(OUT / 'main.js').write_text(core.replace('/*__LOCALES__*/', loc.strip()))
+write(OUT / 'main.js', core.replace('/*__LOCALES__*/', loc.strip()))
 
 def sel(attr, i, tail=''):
     return f'table.tt-managed[{attr}~="c{i}"] > * > tr > :nth-child({i}){tail}'
 def group(attr, tail):
     return ',\n'.join(sel(attr, i, tail) for i in range(1, N + 1))
 
-css = [(SRC / 'base.css').read_text().rstrip(), '',
+css = [read(SRC / 'base.css').rstrip(), '',
        '/* =========================================================',
        f'   以下由 build.py 生成：按列换行（最多 {N} 列）',
        '   ========================================================= */', '',
@@ -39,5 +49,5 @@ css = [(SRC / 'base.css').read_text().rstrip(), '',
   border-radius: var(--radius-s, 4px);
 }''',
        'table.tt-managed.tt-frz-col > * > tr > :first-child:focus-within {\n  position: sticky;\n}']
-(OUT / 'styles.css').write_text('\n'.join(css) + '\n')
-print('built', len((OUT / 'main.js').read_text()), 'bytes js,', len((OUT / 'styles.css').read_text()), 'bytes css')
+write(OUT / 'styles.css', '\n'.join(css) + '\n')
+print('built', (OUT / 'main.js').stat().st_size, 'bytes js,', (OUT / 'styles.css').stat().st_size, 'bytes css')

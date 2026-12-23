@@ -15,6 +15,7 @@ Requirements: Node.js, Python 3 and Playwright (`pip install playwright`, then `
 | `unit/` | Table parsing, transforms (align, transpose, merge, sort, insert rows), settings migration, exports, number and date parsing |
 | `locales_check.js` | Every language has every UI string, with the same placeholders |
 | `browser/` | The plugin running in a simulated Obsidian page (Reading view and Live Preview): column widths, header highlighting, styles, colors, positions, eyedropper, PDF export, merged cells, sorting, rows, wide tables beyond the readable line length, undo and cleanup |
+| `browser/follow_sync_touch.py` | Colors following their rows and columns while a note is edited, settings synced from another device, touch, long tables, memory |
 | `browser/layout_snapshot_baseline.json` | Recorded screen layout of adjusted tables; the layout test fails if it changes |
 
 ---

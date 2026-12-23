@@ -50,6 +50,9 @@
   background: var(--background-modifier-hover);
 }
 .tt-table-btn svg { width: 14px; height: 14px; }
+/* 手机 / 平板：按钮大一些，方便手指点 */
+.is-mobile .tt-table-btn { width: 34px; height: 34px; }
+.is-mobile .tt-table-btn svg { width: 18px; height: 18px; }
 
 .tt-sel-bar {
   position: fixed;
@@ -95,8 +98,9 @@
 }
 .tt-sel-bar .tt-sel-btn svg { width: 15px; height: 15px; }
 
-body.tt-col-hover,
-body.tt-col-hover *,
+[data-tt-rz],
+[data-tt-rz] *,
+[data-tt-rz-box],
 body.tt-dragging,
 body.tt-dragging * {
   cursor: col-resize !important;
@@ -426,6 +430,7 @@ table:is(.tt-place-left, .tt-place-center, .tt-place-right):not(.tt-sized) { wid
   z-index: 9998;
   cursor: none;
   background: transparent;
+  touch-action: none; /* 触屏上按住移动是瞄准，不是滚动 */
 }
 .tt-ed-cursor {
   position: fixed;
@@ -559,6 +564,15 @@ table.tt-managed > * > tr > [data-tt-xh] {
 }
 table.tt-managed > * > tr > [data-tt-xh="2"] {
   box-shadow: inset 0 0 0 9999px rgba(var(--interactive-accent-rgb, 72, 120, 230), 0.14);
+}
+/* 跟随主题的强调色 */
+@supports (color: color-mix(in srgb, red 10%, transparent)) {
+  table.tt-managed > * > tr > [data-tt-xh] {
+    box-shadow: inset 0 0 0 9999px color-mix(in srgb, var(--interactive-accent, rgb(72, 120, 230)) 7%, transparent);
+  }
+  table.tt-managed > * > tr > [data-tt-xh="2"] {
+    box-shadow: inset 0 0 0 9999px color-mix(in srgb, var(--interactive-accent, rgb(72, 120, 230)) 14%, transparent);
+  }
 }
 
 /* =========================================================
