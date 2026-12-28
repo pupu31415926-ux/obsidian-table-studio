@@ -1,0 +1,71 @@
+# Runs lint, type check, build and all tests whenever code is uploaded (README / image changes are skipped).
+# A green check means everything passed; a red cross shows which step failed.
+
+name: Tests
+
+on:
+  push:
+    branches: ['**']
+    paths-ignore:
+      - '**.md'
+      - 'images/**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v5
+
+      - name: Look for files left over from version 1.x
+        run: |
+          old=$(ls src/core.js src/locales.js src/base.css tests/run_tests.py tests/locales_check.js 2>/dev/null || true)
+          if [ -n "$old" ]; then
+            echo "::error::These files belong to version 1.x and are no longer used: $(echo $old). Uploading on GitHub does not delete old files. Open the src folder on GitHub, choose ⋯ → Delete directory, do the same for tests, then upload both folders again."
+            exit 1
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y -q fonts-dejavu-core fonts-noto-cjk
+
+      - name: Lint (the rules of Obsidian's community plugin directory)
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Check that main.js and styles.css were rebuilt
+        run: |
+          if ! git diff --quiet -- main.js styles.css; then
+            echo "::error::main.js or styles.css doesn't match src/. Run npm run build and upload main.js, styles.css and src together."
+            exit 1
+          fi
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Browser tests
+        run: npm run test:browser
+
+      - name: Keep traces of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: test-results/
+          if-no-files-found: ignore
