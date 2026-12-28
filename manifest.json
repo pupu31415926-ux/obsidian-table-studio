@@ -1,9 +1,9 @@
 {
   "id": "table-studio",
   "name": "Table Studio",
-  "version": "1.7.0",
+  "version": "2.0.0",
   "minAppVersion": "1.8.7",
-  "description": "Notion-style Markdown tables: drag to resize columns, merge cells, sort, header highlighting, table styles, roomier spacing, frozen headers, row and column colors, alignment, transpose and copy as CSV or LaTeX.",
+  "description": "Notion-style Markdown tables: drag to resize columns, merge cells, sort, data bars, header highlighting, table styles, frozen headers, row and column colors, alignment, transpose, and copy as CSV or LaTeX.",
   "author": "pupu31415926-ux",
   "authorUrl": "https://github.com/pupu31415926-ux",
   "isDesktopOnly": false

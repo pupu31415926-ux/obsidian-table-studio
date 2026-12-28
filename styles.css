@@ -1,157 +1,13 @@
-/* =========================================================
-   浮层：拖拽指示线、宽度提示、⋯ 按钮、选中工具条
-   ========================================================= */
-.tt-resize-line {
-  position: fixed;
-  width: 3px;
-  margin-left: -1.5px;
-  background: var(--interactive-accent);
-  border-radius: 2px;
-  pointer-events: none;
-  z-index: var(--layer-popover, 30);
-  display: none;
-  opacity: 0.85;
-}
-.tt-resize-line.is-visible { display: block; }
-
-.tt-width-tip {
-  position: fixed;
-  pointer-events: none;
-  z-index: var(--layer-popover, 30);
-  display: none;
-  padding: 2px 6px;
-  font-size: var(--font-ui-smaller, 12px);
-  font-variant-numeric: tabular-nums;
-  color: var(--text-normal);
-  background: var(--background-primary);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-s, 4px);
-  box-shadow: var(--shadow-s);
-}
-.tt-width-tip.is-visible { display: block; }
-
-.tt-table-btn {
-  position: fixed;
-  z-index: var(--layer-popover, 30);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  color: var(--text-muted);
-  background: var(--background-primary);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-s, 4px);
-  cursor: pointer;
-}
-.tt-table-btn.is-visible { display: flex; }
-.tt-table-btn:hover {
-  color: var(--text-normal);
-  background: var(--background-modifier-hover);
-}
-.tt-table-btn svg { width: 14px; height: 14px; }
-/* 手机 / 平板：按钮大一些，方便手指点 */
-.is-mobile .tt-table-btn { width: 34px; height: 34px; }
-.is-mobile .tt-table-btn svg { width: 18px; height: 18px; }
-
-.tt-sel-bar {
-  position: fixed;
-  z-index: var(--layer-popover, 30);
-  display: none;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  transform: translateX(-50%);
-  font-size: var(--font-ui-smaller, 12px);
-  color: var(--text-muted);
-  background: var(--background-primary);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-m, 6px);
-  box-shadow: var(--shadow-s);
-}
-.tt-sel-bar.is-visible { display: flex; }
-.tt-sel-bar .tt-sel-label { padding: 0 6px; white-space: nowrap; }
-.tt-sel-bar .tt-sel-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 24px;
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-.tt-sel-bar .tt-sel-btn:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
-.tt-sel-bar .tt-sel-btn.is-disabled { opacity: 0.4; cursor: not-allowed; }
-.tt-sel-bar .tt-sel-btn.is-disabled:hover { background: transparent; color: var(--text-muted); }
-.tt-sel-bar .tt-sel-stats {
-  padding: 0 8px 0 10px;
-  margin-left: 4px;
-  border-left: 1px solid var(--background-modifier-border, currentColor);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-muted);
-  user-select: text;
-}
-.tt-sel-bar .tt-sel-btn svg { width: 15px; height: 15px; }
-
-[data-tt-rz],
-[data-tt-rz] *,
-[data-tt-rz-box],
-body.tt-dragging,
-body.tt-dragging * {
-  cursor: col-resize !important;
-}
-body.tt-dragging * { user-select: none !important; }
+/* Table Studio 2.0.0 — https://github.com/pupu31415926-ux/obsidian-table-studio */
 
 /* =========================================================
-   列宽
-   ========================================================= */
-table.tt-sized {
-  table-layout: fixed;
-  width: var(--tt-total) !important;
-  min-width: var(--tt-total) !important;
-  max-width: none !important;
-}
-table.tt-sized > * > tr > th,
-table.tt-sized > * > tr > td {
-  box-sizing: border-box;
-  overflow-wrap: anywhere;
-}
-table.tt-sized .table-cell-wrapper {
-  min-width: 0 !important;
-  max-width: 100%;
-}
-/* .el-table 的 tt-wrap-* class 由插件根据里面的表格添加（不用父选择器，性能更好）；:not(table) 和重复的 class 只用来保持和原来相同的优先级 */
-.markdown-rendered .el-table.tt-wrap-sized:not(table) {
-  overflow-x: auto;
-}
-
-.tt-measure {
-  position: absolute;
-  left: -100000px;
-  top: 0;
-  visibility: hidden;
-  pointer-events: none;
-  width: max-content;
-  white-space: nowrap;
-}
-.tt-measure > div { width: max-content; }
-.tt-measure * {
-  white-space: nowrap !important;
-  max-width: none !important;
-}
-
-/* =========================================================
-   颜色变量（跟随主题配色）
+   颜色变量：都从主题的配色算出来，跟随明暗模式和社区主题
    ========================================================= */
 :is(table.tt-managed, .tt-color-pop) {
   --tt-head-bg: var(--background-secondary);
   --tt-head-line: var(--background-modifier-border-hover, var(--background-modifier-border));
   --tt-zebra-bg: rgba(var(--mono-rgb-100, 128, 128, 128), 0.035);
+  --tt-line: 1px solid var(--table-border-color, var(--background-modifier-border-hover, currentColor));
   --tt-gray: rgba(var(--mono-rgb-100, 128, 128, 128), 0.09);
   --tt-red: rgba(var(--color-red-rgb, 233, 49, 71), 0.15);
   --tt-orange: rgba(var(--color-orange-rgb, 236, 117, 0), 0.15);
@@ -160,6 +16,405 @@ table.tt-sized .table-cell-wrapper {
   --tt-blue: rgba(var(--color-blue-rgb, 8, 109, 221), 0.13);
   --tt-purple: rgba(var(--color-purple-rgb, 120, 82, 238), 0.13);
   --tt-pink: rgba(var(--color-pink-rgb, 213, 57, 132), 0.13);
+}
+
+/* 强调色的半透明版本。不支持 color-mix 的旧系统用固定的蓝色 */
+table.tt-managed {
+  --tt-accent-faint: rgba(72, 120, 230, 0.07);
+  --tt-accent-soft: rgba(72, 120, 230, 0.14);
+  --tt-bar: rgba(72, 120, 230, 0.26);
+  --tt-bar-neg: rgba(var(--color-red-rgb, 233, 49, 71), 0.26);
+}
+@supports (color: color-mix(in srgb, red 10%, transparent)) {
+  table.tt-managed {
+    --tt-accent-faint: color-mix(in srgb, var(--interactive-accent) 7%, transparent);
+    --tt-accent-soft: color-mix(in srgb, var(--interactive-accent) 14%, transparent);
+    --tt-bar: color-mix(in srgb, var(--interactive-accent) 26%, transparent);
+  }
+}
+
+/* =========================================================
+   浮层：拖动指示线、宽度提示、⋯ 按钮、触屏把手、选区工具条
+   位置都用 transform 设置：移动时只需要合成，不会引起页面重新排版
+   ========================================================= */
+.tt-float {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--layer-popover, 30);
+}
+.tt-float:is(.tt-resize-line, .tt-width-tip, .tt-table-btn, .tt-grips, .tt-sel-bar, .tt-color-pop):not(.is-visible) {
+  display: none;
+}
+
+.tt-resize-line {
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--interactive-accent);
+  border-radius: 2px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.tt-width-tip {
+  padding: 2px 6px;
+  font-size: var(--font-ui-smaller, 12px);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-normal);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 4px);
+  box-shadow: var(--shadow-s);
+  pointer-events: none;
+}
+
+.tt-table-btn {
+  --tt-btn-size: 22px;
+  --tt-btn-icon: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tt-btn-size);
+  height: var(--tt-btn-size);
+  color: var(--text-muted);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 4px);
+  cursor: pointer;
+}
+.tt-table-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+.tt-table-btn svg { width: var(--tt-btn-icon); height: var(--tt-btn-icon); }
+/* 手机 / 平板：大一些，方便手指点 */
+.is-mobile .tt-table-btn { --tt-btn-size: 34px; --tt-btn-icon: 18px; }
+
+/* 触屏调列宽的把手：看得见的是中间一小条，四周留出够手指按的范围 */
+.tt-grips { width: 0; height: 0; }
+.tt-grip {
+  position: absolute;
+  top: 0;
+  left: -16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 32px;
+  height: 34px;
+  touch-action: none;
+}
+.tt-grip::before {
+  content: "";
+  width: 6px;
+  height: 22px;
+  margin-bottom: 2px;
+  background: var(--interactive-accent);
+  border: 2px solid var(--background-primary);
+  border-radius: 5px;
+  box-shadow: var(--shadow-s);
+}
+
+.tt-sel-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100vw - 8px);
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-muted);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 6px);
+  box-shadow: var(--shadow-s);
+}
+.tt-sel-bar .tt-sel-label { padding: 0 6px; white-space: nowrap; }
+.tt-sel-bar .tt-sel-btn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+.tt-sel-bar .tt-sel-btn svg { width: 15px; height: 15px; }
+.tt-sel-bar .tt-sel-btn:not(.is-disabled):hover { color: var(--text-normal); background: var(--background-modifier-hover); }
+.tt-sel-bar .tt-sel-btn.is-disabled { opacity: 0.4; cursor: not-allowed; }
+.tt-sel-bar .tt-sel-stats {
+  padding: 0 8px 0 10px;
+  margin-left: 4px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid var(--background-modifier-border);
+  user-select: text;
+}
+.is-mobile .tt-sel-bar .tt-sel-btn { width: 36px; height: 34px; }
+
+/* 拖动列边框时的光标。要盖过格子里文字、链接自己的光标 */
+:is([data-tt-rz], [data-tt-rz-box], body.tt-dragging),
+:is([data-tt-rz], body.tt-dragging) * {
+  cursor: col-resize !important;
+}
+body.tt-dragging * { user-select: none !important; }
+
+/* 撤销提示里的链接 */
+.notice .tt-undo-link {
+  color: var(--text-accent, inherit);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tt-float:is(.tt-sel-bar, .tt-color-pop, .tt-table-btn).is-visible { animation: tt-appear 90ms ease-out; }
+  @keyframes tt-appear { from { opacity: 0; } }
+}
+
+/* =========================================================
+   调色板
+   ========================================================= */
+.tt-color-pop {
+  z-index: var(--layer-menu, 65);
+  min-width: 196px;
+  max-width: min(280px, calc(100vw - 8px));
+  max-height: calc(100vh - 8px);
+  padding: 6px;
+  overflow-y: auto;
+  font-size: var(--font-ui-small, 13px);
+  color: var(--text-normal);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+  box-shadow: var(--shadow-l, 0 6px 24px rgba(0, 0, 0, 0.2));
+}
+.tt-color-pop .tt-pop-title {
+  padding: 2px 8px 6px;
+  overflow: hidden;
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tt-color-pop .tt-pop-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border-radius: var(--radius-s, 4px);
+  cursor: pointer;
+}
+.is-mobile .tt-color-pop .tt-pop-item { padding-block: 8px; }
+.tt-color-pop .tt-pop-item:is(:hover, :focus-visible) { background: var(--background-modifier-hover); }
+.tt-color-pop [role="button"]:focus { outline: none; }
+.tt-color-pop [role="button"]:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: -1px; }
+
+/* 色块：里面是格子的实际颜色，外圈用实色，方便分辨 */
+.tt-color-pop .tt-swatch {
+  --tt-sw-ring: var(--background-modifier-border-hover, var(--background-modifier-border));
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(var(--tt-sw), var(--tt-sw)), var(--background-primary);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 var(--tt-sw-ring-width, 2px) var(--tt-sw-ring);
+}
+.tt-color-pop [data-color="gray"] .tt-swatch { --tt-sw-ring: rgba(var(--mono-rgb-100, 128, 128, 128), 0.45); }
+.tt-color-pop [data-color="red"] .tt-swatch { --tt-sw-ring: rgb(var(--color-red-rgb, 233, 49, 71)); }
+.tt-color-pop [data-color="orange"] .tt-swatch { --tt-sw-ring: rgb(var(--color-orange-rgb, 236, 117, 0)); }
+.tt-color-pop [data-color="yellow"] .tt-swatch { --tt-sw-ring: rgb(var(--color-yellow-rgb, 224, 172, 0)); }
+.tt-color-pop [data-color="green"] .tt-swatch { --tt-sw-ring: rgb(var(--color-green-rgb, 8, 185, 78)); }
+.tt-color-pop [data-color="blue"] .tt-swatch { --tt-sw-ring: rgb(var(--color-blue-rgb, 8, 109, 221)); }
+.tt-color-pop [data-color="purple"] .tt-swatch { --tt-sw-ring: rgb(var(--color-purple-rgb, 120, 82, 238)); }
+.tt-color-pop [data-color="pink"] .tt-swatch { --tt-sw-ring: rgb(var(--color-pink-rgb, 213, 57, 132)); }
+.tt-color-pop .tt-swatch.is-icon { color: var(--text-muted); background: none; box-shadow: none; }
+.tt-color-pop .tt-swatch.is-icon svg { width: 15px; height: 15px; }
+
+.tt-color-pop .tt-pop-recent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px 2px;
+}
+.tt-color-pop .tt-recent { --tt-sw-ring-width: 1px; cursor: pointer; }
+.tt-color-pop .tt-recent:is(:hover, :focus-visible) { outline: 2px solid var(--interactive-accent); outline-offset: 1px; }
+
+.tt-color-pop .tt-pop-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--background-modifier-border);
+}
+
+.tt-color-pop .tt-pop-custom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px 4px;
+}
+.tt-color-pop .tt-pop-well {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin: 0 -1px;
+  overflow: hidden;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.tt-color-pop .tt-pop-well::-webkit-color-swatch-wrapper { padding: 0; }
+.tt-color-pop .tt-pop-well::-webkit-color-swatch { border: 1px solid var(--background-modifier-border-hover); border-radius: 50%; }
+.tt-color-pop .tt-pop-hex {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 8px;
+  font-family: var(--font-monospace, monospace);
+  font-size: var(--font-ui-smaller, 12px);
+  text-transform: uppercase;
+}
+.tt-color-pop .tt-pop-hex.is-invalid { border-color: var(--text-error, #d33); }
+
+/* =========================================================
+   窗口内的吸管（系统取色器用不了时）：取样环上半是新颜色，下半是现在的颜色
+   ========================================================= */
+.tt-eyedropper {
+  inset: 0;
+  z-index: 9998;
+  cursor: none;
+  touch-action: none; /* 触屏上按住移动是瞄准，不是滚动 */
+}
+.tt-ed-cursor {
+  z-index: 9999;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.tt-ed-cursor :is(.tt-ed-frame, .tt-ed-ring) {
+  --tt-ed-hole: 59%;
+  position: absolute;
+  top: calc(var(--tt-ed-size) / -2);
+  left: calc(var(--tt-ed-size) / -2);
+  width: var(--tt-ed-size);
+  height: var(--tt-ed-size);
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 0 var(--tt-ed-hole), #000 calc(var(--tt-ed-hole) + 0.5px));
+  mask-image: radial-gradient(circle closest-side, transparent 0 var(--tt-ed-hole), #000 calc(var(--tt-ed-hole) + 0.5px));
+}
+.tt-ed-cursor .tt-ed-frame {
+  --tt-ed-size: 104px;
+  background: #8c8c8c;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.tt-ed-cursor .tt-ed-ring {
+  --tt-ed-size: 92px;
+  --tt-ed-hole: 66%;
+  background: linear-gradient(to bottom, var(--tt-ed-new, #fff) 0 50%, var(--tt-ed-cur, #fff) 50% 100%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.tt-ed-cross::before,
+.tt-ed-cross::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+.tt-ed-cross::before { top: -8px; left: -1px; width: 2px; height: 16px; }
+.tt-ed-cross::after { top: -1px; left: -8px; width: 16px; height: 2px; }
+.tt-ed-label {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  padding: 3px 8px;
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-normal);
+  white-space: nowrap;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 4px);
+  box-shadow: var(--shadow-s);
+  transform: translateX(-50%);
+}
+.tt-ed-cursor.is-low .tt-ed-label { top: auto; bottom: 60px; }
+.tt-ed-hex { font-family: var(--font-monospace, monospace); font-variant-numeric: tabular-nums; }
+.tt-ed-hint { font-size: 11px; color: var(--text-muted); }
+
+/* =========================================================
+   列宽。!important 用来盖过主题常见的 table { width: 100% !important }
+   ========================================================= */
+table.tt-sized {
+  table-layout: fixed;
+  width: var(--tt-total) !important;
+  min-width: var(--tt-total) !important;
+  max-width: none !important;
+}
+/* 第一行有合并时，列宽设在别的行上，表格按内容排版（每列宽度已锁死） */
+table.tt-sized.tt-layout-auto { table-layout: auto; }
+table.tt-sized > * > tr > :is(th, td) {
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+table.tt-sized .table-cell-wrapper {
+  min-width: 0 !important;
+  max-width: 100%;
+}
+/* .el-table 上的 tt-wrap-* 由插件根据里面的表格添加：不用 :has()，它会让每次改动都重新检查整个页面 */
+.markdown-rendered .el-table.tt-wrap-sized { overflow-x: auto; }
+
+/* 量内容的自然宽度用，看不见 */
+.tt-measure {
+  position: absolute;
+  top: 0;
+  left: -100000px;
+  width: max-content;
+  visibility: hidden;
+  pointer-events: none;
+}
+.tt-measure > div { width: max-content; }
+.tt-measure * {
+  max-width: none !important;
+  white-space: nowrap !important;
+}
+
+/* 不换行的列：放不下就截断显示为省略号 */
+table.tt-managed > * > tr > [data-tt-nw]:not(:focus-within),
+table.tt-managed > * > tr > [data-tt-nw]:not(:focus-within) .table-cell-wrapper {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+table.tt-managed > * > tr > [data-tt-nw]:not(:focus-within) * { white-space: nowrap !important; }
+/* 编辑被截断的单元格：内容浮起完整显示，不撑高整行 */
+table.tt-managed > * > tr > [data-tt-nw]:focus-within {
+  position: relative;
+  overflow: visible;
+}
+table.tt-managed > * > tr > [data-tt-nw]:focus-within > .table-cell-wrapper {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(480px, 70vw);
+  min-height: 100%;
+  background-color: var(--background-primary);
+  border-radius: var(--radius-s, 4px);
+  box-shadow: var(--shadow-s);
 }
 
 /* =========================================================
@@ -174,95 +429,70 @@ table.tt-frz-row > thead > tr > th {
 }
 table.tt-frz-col > * > tr > :first-child {
   position: sticky;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 1;
   background-color: var(--background-primary);
   box-shadow: inset -1px 0 0 var(--background-modifier-border);
 }
+table.tt-frz-col:dir(rtl) > * > tr > :first-child { box-shadow: inset 1px 0 0 var(--background-modifier-border); }
 table.tt-frz-row.tt-frz-col > thead > tr > th:first-child { z-index: 3; }
+/* 不换行的格子编辑时会设成 relative，冻结的列要保持 sticky */
+table.tt-managed.tt-frz-col > * > tr > :first-child:focus-within { position: sticky; }
 /* 阅读视图：冻结后表格放进一个最高 70% 窗口高的滚动框，标题行 / 首列在框内固定 */
-.markdown-rendered .el-table.tt-wrap-frz:not(table) {
-  overflow: auto;
+.markdown-rendered .el-table.tt-wrap-frz {
   max-height: 70vh;
+  overflow: auto;
 }
 
 /* =========================================================
    标题行 / 标题列高亮
    ========================================================= */
-table.tt-managed.tt-hrow > thead > tr > th {
-  background-color: var(--tt-head-bg);
-  font-weight: var(--font-semibold, 600);
-  border-bottom: 2px solid var(--tt-head-line);
-}
-table.tt-managed.tt-hcol > tbody > tr > td:first-child,
-table.tt-managed.tt-hcol > thead > tr > th:first-child {
-  background-color: var(--tt-head-bg);
-  font-weight: var(--font-semibold, 600);
-}
+table.tt-managed.tt-hrow > thead > tr > th,
 table.tt-managed.tt-hcol > * > tr > :first-child {
-  border-right: 2px solid var(--tt-head-line);
+  font-weight: var(--font-semibold, 600);
+  background-color: var(--tt-head-bg);
 }
+table.tt-managed.tt-hrow > thead > tr > th { border-bottom: 2px solid var(--tt-head-line); }
+table.tt-managed.tt-hcol > * > tr > :first-child { border-inline-end: 2px solid var(--tt-head-line); }
 
 /* =========================================================
-   表格样式预设
+   表格样式。这是用户明确选的样子，所以用 !important 盖过主题的边框；
+   每种样式只需要说明哪条边有线（--tt-t / b / s / e = 上 / 下 / 行首 / 行尾），画线的规则只有一处
    ========================================================= */
-/* 极简：去掉竖线 */
-table.tt-st-minimal { border-left: none !important; border-right: none !important; }
-table.tt-st-minimal > * > tr > :is(th, td) {
-  border-left-color: transparent !important;
-  border-right-color: transparent !important;
+table:is(.tt-st-three, .tt-st-hlines, .tt-st-vlines, .tt-st-outline, .tt-st-borderless) { border: none !important; }
+table:is(.tt-st-three, .tt-st-hlines, .tt-st-vlines, .tt-st-outline, .tt-st-borderless) > * > tr > :is(th, td) {
+  border-block: var(--tt-t, none) !important;
+  border-block-end: var(--tt-b, none) !important;
+  border-inline: var(--tt-s, none) !important;
+  border-inline-end: var(--tt-e, none) !important;
 }
+
+/* 仅上下线、仅外框：第一行上边、最后一行下边 */
+table:is(.tt-st-hlines, .tt-st-outline) > thead > tr:first-child > :is(th, td) { --tt-t: var(--tt-line); }
+table:is(.tt-st-hlines, .tt-st-outline) > :is(tbody, thead:last-child) > tr:last-child > :is(th, td) { --tt-b: var(--tt-line); }
+/* 仅左右线、仅外框：第一格行首、最后一格行尾 */
+table:is(.tt-st-vlines, .tt-st-outline) > * > tr > :first-child { --tt-s: var(--tt-line); }
+table:is(.tt-st-vlines, .tt-st-outline) > * > tr > :last-child { --tt-e: var(--tt-line); }
+
+/* 三线表：顶线、表头线、底线，没有底色 */
+table.tt-st-three > thead > tr > th {
+  --tt-t: 2px solid var(--text-normal, currentColor);
+  --tt-b: 1px solid var(--text-normal, currentColor);
+}
+table.tt-st-three > tbody > tr:last-child > td { --tt-b: 2px solid var(--text-normal, currentColor); }
+table.tt-st-three > * > tr > :is(th, td) { background-color: transparent !important; }
+table.tt-st-three.tt-frz-row > thead > tr > th,
+table.tt-st-three.tt-frz-col > * > tr > :first-child { background-color: var(--background-primary) !important; }
+
+/* 极简：去掉竖线 */
+table.tt-st-minimal { border-inline: none !important; }
+table.tt-st-minimal > * > tr > :is(th, td) { border-inline-style: none !important; }
 
 /* 斑马纹 */
-table.tt-st-zebra > tbody > tr:nth-child(even) > td {
-  background-color: var(--tt-zebra-bg);
-}
-
-/* 三线表：顶线、表头线、底线，无竖线、无底色 */
-table.tt-st-three { border: none !important; }
-table.tt-st-three > * > tr > :is(th, td) {
-  border: none !important;
-  background-color: transparent !important;
-}
-table.tt-st-three > thead > tr > th {
-  border-top: 2px solid var(--text-normal, currentColor) !important;
-  border-bottom: 1px solid var(--text-normal, currentColor) !important;
-}
-table.tt-st-three > tbody > tr:last-child > td {
-  border-bottom: 2px solid var(--text-normal, currentColor) !important;
-}
-table.tt-st-three.tt-frz-row > thead > tr > th,
-table.tt-st-three.tt-frz-col > * > tr > :first-child {
-  background-color: var(--background-primary) !important;
-}
-
-/* 仅上下线 / 仅左右线 */
-table:is(.tt-st-hlines, .tt-st-vlines) {
-  border: none !important;
-  --tt-frame: 1px solid var(--table-border-color, var(--background-modifier-border-hover, currentColor));
-}
-table:is(.tt-st-hlines, .tt-st-vlines) > * > tr > :is(th, td) { border: none !important; }
-table.tt-st-hlines > thead > tr:first-child > :is(th, td) { border-top: var(--tt-frame) !important; }
-table.tt-st-hlines > tbody > tr:last-child > :is(th, td),
-table.tt-st-hlines > thead:last-child > tr:last-child > :is(th, td) { border-bottom: var(--tt-frame) !important; }
-table.tt-st-vlines > * > tr > :first-child { border-left: var(--tt-frame) !important; }
-table.tt-st-vlines > * > tr > :last-child { border-right: var(--tt-frame) !important; }
-
-/* 无边框 */
-table.tt-st-borderless { border: none !important; }
-table.tt-st-borderless > * > tr > :is(th, td) { border: none !important; }
-
-/* 仅外框：最上、最下横线和最左、最右竖线，没有内部线 */
-table.tt-st-outline { border: none !important; --tt-frame: 1px solid var(--table-border-color, var(--background-modifier-border-hover, currentColor)); }
-table.tt-st-outline > * > tr > :is(th, td) { border: none !important; }
-table.tt-st-outline > thead > tr:first-child > :is(th, td) { border-top: var(--tt-frame) !important; }
-table.tt-st-outline > tbody > tr:last-child > :is(th, td),
-table.tt-st-outline > thead:last-child > tr:last-child > :is(th, td) { border-bottom: var(--tt-frame) !important; }
-table.tt-st-outline > * > tr > :first-child { border-left: var(--tt-frame) !important; }
-table.tt-st-outline > * > tr > :last-child { border-right: var(--tt-frame) !important; }
+table.tt-st-zebra > tbody > tr:nth-child(even) > td { background-color: var(--tt-zebra-bg); }
 
 /* =========================================================
-   行距（只作用于调整过的表格）
+   行距和垂直对齐（只作用于调整过的表格）
    ========================================================= */
 table.tt-adjusted.tt-d-c { --tt-pad: 8px 12px; --tt-lh: 1.55; --tt-row-h: 36px; }
 table.tt-adjusted.tt-d-s { --tt-pad: 12px 14px; --tt-lh: 1.65; --tt-row-h: 44px; }
@@ -272,57 +502,42 @@ table.tt-adjusted:is(.tt-d-c, .tt-d-s) > * > tr > :is(th, td) {
   padding: var(--tt-pad);
   line-height: var(--tt-lh);
 }
-/* 实时预览：内边距在 .table-cell-wrapper 上（实时预览表格的每个格子都有这一层） */
-.cm-table-widget table.tt-adjusted:is(.tt-d-c, .tt-d-s) > * > tr > :is(th, td) {
-  padding: 0;
-}
+/* 实时预览：内边距在 .table-cell-wrapper 上（每个格子都有这一层） */
+.cm-table-widget table.tt-adjusted:is(.tt-d-c, .tt-d-s) > * > tr > :is(th, td) { padding: 0; }
 table.tt-adjusted:is(.tt-d-c, .tt-d-s) .table-cell-wrapper {
   padding: var(--tt-pad);
   line-height: var(--tt-lh);
 }
-/* 编辑单元格时不跳动：单元格里的嵌套编辑器沿用同样的行高，去掉它自带的上下内边距 */
+/* 编辑单元格时不跳动：格子里的嵌套编辑器沿用同样的行高，去掉它自带的上下内边距 */
 table.tt-adjusted:is(.tt-d-c, .tt-d-s) .table-cell-wrapper :is(.cm-editor, .cm-scroller, .cm-content, .cm-line) {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
+  padding-block: 0 !important;
   line-height: inherit !important;
 }
-table.tt-adjusted:is(.tt-d-c, .tt-d-s) .table-cell-wrapper .cm-content {
-  min-height: 0 !important;
-}
-.markdown-rendered .el-table.tt-wrap-roomy.tt-wrap-roomy:not(table) {
-  margin-block: 1.25em;
-}
+table.tt-adjusted:is(.tt-d-c, .tt-d-s) .table-cell-wrapper .cm-content { min-height: 0 !important; }
+/* 重复的 class 用来盖过 Obsidian 对相邻块的外边距规则 */
+.markdown-rendered .el-table.tt-wrap-roomy.tt-wrap-roomy { margin-block: 1.25em; }
 
-table.tt-adjusted.tt-va-middle {
-  --table-cell-vertical-alignment: middle;
-}
+table.tt-adjusted.tt-va-middle { --table-cell-vertical-alignment: middle; }
 table.tt-adjusted.tt-va-middle > * > tr > :is(th, td) { vertical-align: middle; }
-table.tt-adjusted.tt-va-top {
-  --table-cell-vertical-alignment: top;
-}
+table.tt-adjusted.tt-va-top { --table-cell-vertical-alignment: top; }
 table.tt-adjusted.tt-va-top > * > tr > :is(th, td) { vertical-align: top; }
 
 /* =========================================================
-   单元格对齐（行 / 列 / 单元格里最后设置的那个，覆盖 Markdown 的列对齐）
+   单元格对齐：行 / 列 / 单元格里最后设置的那个。
+   Obsidian 把 Markdown 的列对齐写成行内样式，只有 !important 能盖过
    ========================================================= */
 table.tt-managed > * > tr > [data-tt-align="left"],
-table.tt-managed > * > tr > [data-tt-align="left"] .table-cell-wrapper {
-  text-align: left !important;
-}
+table.tt-managed > * > tr > [data-tt-align="left"] .table-cell-wrapper { text-align: left !important; }
 table.tt-managed > * > tr > [data-tt-align="center"],
-table.tt-managed > * > tr > [data-tt-align="center"] .table-cell-wrapper {
-  text-align: center !important;
-}
+table.tt-managed > * > tr > [data-tt-align="center"] .table-cell-wrapper { text-align: center !important; }
 table.tt-managed > * > tr > [data-tt-align="right"],
-table.tt-managed > * > tr > [data-tt-align="right"] .table-cell-wrapper {
-  text-align: right !important;
-}
+table.tt-managed > * > tr > [data-tt-align="right"] .table-cell-wrapper { text-align: right !important; }
 
 /* =========================================================
-   单元格背景色：只有一层（最后设置的那个），叠在高亮 / 斑马纹底色之上
+   单元格背景：数据条 / 色阶在上，背景色在下，再下面是标题高亮、斑马纹的底色
    ========================================================= */
-table.tt-managed > * > tr > [data-tt-bg] {
-  background-image: linear-gradient(var(--tt-cell-bg), var(--tt-cell-bg));
+table.tt-managed > * > tr > :is([data-tt-bg], [data-tt-viz]) {
+  background-image: var(--tt-viz, none), linear-gradient(var(--tt-cell-bg, transparent), var(--tt-cell-bg, transparent));
 }
 table.tt-managed > * > tr > [data-tt-bg="gray"] { --tt-cell-bg: var(--tt-gray); }
 table.tt-managed > * > tr > [data-tt-bg="red"] { --tt-cell-bg: var(--tt-red); }
@@ -333,200 +548,134 @@ table.tt-managed > * > tr > [data-tt-bg="blue"] { --tt-cell-bg: var(--tt-blue); 
 table.tt-managed > * > tr > [data-tt-bg="purple"] { --tt-cell-bg: var(--tt-purple); }
 table.tt-managed > * > tr > [data-tt-bg="pink"] { --tt-cell-bg: var(--tt-pink); }
 
+/* 自选颜色是实色，不随明暗模式变：文字用纯黑或纯白里更清楚的那个，对比度总在 4.5 : 1 以上（WCAG AA） */
+table.tt-managed > * > tr > [data-tt-ink="dark"] { --text-normal: #000; }
+table.tt-managed > * > tr > [data-tt-ink="light"] { --text-normal: #fff; }
+table.tt-managed > * > tr > [data-tt-ink] {
+  --bold-color: var(--text-normal);
+  --italic-color: var(--text-normal);
+  --link-color: var(--text-normal);
+  --link-color-hover: var(--text-normal);
+  --link-external-color: var(--text-normal);
+  --link-external-color-hover: var(--text-normal);
+  --caret-color: var(--text-normal);
+  color: var(--text-normal);
+}
+
+/* 数据条：--tt-v0 到 --tt-v1 是有颜色的一段；上下各留 3px */
+table.tt-managed > * > tr > :is([data-tt-viz="bar"], [data-tt-viz="bar-neg"]) {
+  --tt-viz: linear-gradient(to right, transparent var(--tt-v0), var(--tt-bar) var(--tt-v0) var(--tt-v1), transparent var(--tt-v1));
+  background-position: center;
+  background-size: 100% calc(100% - 6px), 100% 100%;
+  background-repeat: no-repeat;
+  font-variant-numeric: tabular-nums;
+}
+table.tt-managed:dir(rtl) > * > tr > :is([data-tt-viz="bar"], [data-tt-viz="bar-neg"]) {
+  --tt-viz: linear-gradient(to left, transparent var(--tt-v0), var(--tt-bar) var(--tt-v0) var(--tt-v1), transparent var(--tt-v1));
+}
+table.tt-managed > * > tr > [data-tt-viz="bar-neg"] { --tt-bar: var(--tt-bar-neg); }
+/* 色阶：数值越大颜色越深，--tt-v1 是不透明度 */
+table.tt-managed > * > tr > [data-tt-viz="heat"] {
+  --tt-heat: rgba(72, 120, 230, var(--tt-v1));
+  --tt-viz: linear-gradient(var(--tt-heat), var(--tt-heat));
+  font-variant-numeric: tabular-nums;
+}
+@supports (color: color-mix(in srgb, red 10%, transparent)) {
+  table.tt-managed > * > tr > [data-tt-viz="heat"] { --tt-heat: color-mix(in srgb, var(--interactive-accent) var(--tt-v1), transparent); }
+}
+
+/* 悬停十字高亮（设置里开启） */
+table.tt-managed > * > tr > [data-tt-xh] { box-shadow: inset 0 0 0 9999px var(--tt-accent-faint); }
+table.tt-managed > * > tr > [data-tt-xh="2"] { box-shadow: inset 0 0 0 9999px var(--tt-accent-soft); }
+
+/* =========================================================
+   合并单元格：被盖住的格子隐藏，合并后的格子默认垂直居中
+   ========================================================= */
+table.tt-managed > * > tr > [data-tt-mh] { display: none !important; }
+table.tt-managed > * > tr > [data-tt-span] { vertical-align: middle; }
+table.tt-managed.tt-va-top > * > tr > [data-tt-span] { vertical-align: top; }
+
+/* =========================================================
+   斜线表头：左上角格子写「左下 / 右上」。平时隐藏原文，两段标题由 ::before / ::after 显示；编辑时显示原文
+   ========================================================= */
+table.tt-managed > * > tr > [data-tt-diag]:not(:focus-within) {
+  --tt-diag: linear-gradient(to top right, transparent calc(50% - 0.6px), var(--table-border-color, var(--background-modifier-border, currentColor)) 50%, transparent calc(50% + 0.6px));
+  min-width: 6rem;
+  height: 3.4rem;
+  font-size: 0 !important;
+  background-image: var(--tt-diag), linear-gradient(var(--tt-cell-bg, transparent), var(--tt-cell-bg, transparent));
+}
+table.tt-managed > * > tr > [data-tt-diag]:not(:focus-within) > * { opacity: 0; } /* 不能用 visibility: hidden：那样点进去也得不到焦点，没法编辑 */
+table.tt-managed:not(.tt-frz-row, .tt-frz-col) > * > tr > [data-tt-diag] { position: relative; }
+table.tt-managed > * > tr > [data-tt-diag]:not(:focus-within)::before,
+table.tt-managed > * > tr > [data-tt-diag]:not(:focus-within)::after {
+  position: absolute;
+  font-size: calc(var(--table-text-size, var(--font-text-size, 1rem)) * 0.92);
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+table.tt-managed > * > tr > [data-tt-diag]:not(:focus-within)::before {
+  content: attr(data-tt-db);
+  top: 0.35em;
+  right: 0.6em;
+}
+table.tt-managed > * > tr > [data-tt-diag]:not(:focus-within)::after {
+  content: attr(data-tt-da);
+  bottom: 0.35em;
+  left: 0.6em;
+}
+
 /* =========================================================
    表格位置（表格比页面窄时生效）
    ========================================================= */
 table.tt-place-left { margin-left: 0 !important; margin-right: auto !important; }
-table.tt-place-center { margin-left: auto !important; margin-right: auto !important; }
+table.tt-place-center { margin-inline: auto !important; }
 table.tt-place-right { margin-left: auto !important; margin-right: 0 !important; }
 table:is(.tt-place-left, .tt-place-center, .tt-place-right):not(.tt-sized) { width: fit-content; }
+/* 按表格宽度收缩的外层容器也要一起移动，由插件加上这些 class */
 .tt-place-frame { width: fit-content !important; max-width: 100% !important; }
 .tt-place-frame.tt-pf-block { display: block !important; }
 .tt-place-frame.tt-pf-left { margin-left: 0 !important; margin-right: auto !important; }
-.tt-place-frame.tt-pf-center { margin-left: auto !important; margin-right: auto !important; }
+.tt-place-frame.tt-pf-center { margin-inline: auto !important; }
 .tt-place-frame.tt-pf-right { margin-left: auto !important; margin-right: 0 !important; }
 
 /* =========================================================
-   调色板
+   超出限制行宽：外层块加宽、左移（位置和宽度由插件测量后写入）。
+   Obsidian 和主题用 !important 限制各个块的宽度和外边距，这里也只能用
    ========================================================= */
-.tt-color-pop {
-  position: fixed;
-  z-index: var(--layer-menu, 65);
-  display: none;
-  min-width: 190px;
-  padding: 6px;
-  font-size: var(--font-ui-small, 13px);
-  color: var(--text-normal);
-  background: var(--background-primary);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-m, 8px);
-  box-shadow: var(--shadow-l, 0 6px 24px rgba(0, 0, 0, 0.2));
+:is(.cm-content, .markdown-preview-sizer) > .tt-bo.tt-bo {
+  box-sizing: border-box;
+  width: var(--tt-bo-w, auto) !important;
+  max-width: none !important;
+  margin-left: var(--tt-bo-ml, 0) !important;
+  margin-right: 0 !important;
 }
-.tt-color-pop.is-visible { display: block; }
-.tt-color-pop .tt-pop-title {
-  padding: 2px 8px 6px;
-  font-size: var(--font-ui-smaller, 12px);
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 240px;
+.tt-bo.tt-bo-scroll { overflow-x: auto; }
+.tt-bo table.tt-managed { margin-inline: 0 !important; }
+.tt-bo table.tt-managed:not(.tt-sized) {
+  width: auto !important;
+  max-width: none !important;
 }
-.tt-color-pop .tt-pop-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 8px;
-  border-radius: var(--radius-s, 4px);
-  cursor: pointer;
-}
-.tt-color-pop .tt-pop-item:hover { background: var(--background-modifier-hover); }
-.tt-color-pop .tt-swatch {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: linear-gradient(var(--tt-sw), var(--tt-sw)), var(--background-primary);
-  box-shadow: inset 0 0 0 1px var(--background-modifier-border-hover, var(--background-modifier-border));
-}
-/* 内置颜色：色块外圈用实色，方便分辨；填充是单元格的实际颜色 */
-.tt-color-pop .tt-pop-item[data-color="gray"] .tt-swatch { box-shadow: inset 0 0 0 2px rgba(var(--mono-rgb-100, 128, 128, 128), 0.45); }
-.tt-color-pop .tt-pop-item[data-color="red"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-red-rgb, 233, 49, 71)); }
-.tt-color-pop .tt-pop-item[data-color="orange"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-orange-rgb, 236, 117, 0)); }
-.tt-color-pop .tt-pop-item[data-color="yellow"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-yellow-rgb, 224, 172, 0)); }
-.tt-color-pop .tt-pop-item[data-color="green"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-green-rgb, 8, 185, 78)); }
-.tt-color-pop .tt-pop-item[data-color="blue"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-blue-rgb, 8, 109, 221)); }
-.tt-color-pop .tt-pop-item[data-color="purple"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-purple-rgb, 120, 82, 238)); }
-.tt-color-pop .tt-pop-item[data-color="pink"] .tt-swatch { box-shadow: inset 0 0 0 2px rgb(var(--color-pink-rgb, 213, 57, 132)); }
-.tt-color-pop .tt-swatch.is-icon {
-  background: none;
-  box-shadow: none;
-  color: var(--text-muted);
-}
-.tt-color-pop .tt-swatch.is-icon svg { width: 15px; height: 15px; }
-.tt-color-pop .tt-pop-recent {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 6px 8px 2px;
-}
-.tt-color-pop .tt-pop-recent .tt-swatch { cursor: pointer; }
-.tt-color-pop .tt-pop-recent .tt-swatch:hover { outline: 2px solid var(--interactive-accent); outline-offset: 1px; }
-.tt-color-pop .tt-pop-sep {
-  height: 1px;
-  margin: 6px 4px;
-  background: var(--background-modifier-border);
-}
-
-/* =========================================================
-   吸管取色：Photoshop 风格的取样环（上半新颜色，下半当前颜色）
-   ========================================================= */
-.tt-eyedropper {
-  position: fixed;
-  inset: 0;
-  z-index: 9998;
-  cursor: none;
-  background: transparent;
-  touch-action: none; /* 触屏上按住移动是瞄准，不是滚动 */
-}
-.tt-ed-cursor {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 9999;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-  display: none;
-}
-.tt-ed-cursor.is-visible { display: block; }
-.tt-ed-frame,
-.tt-ed-ring {
-  position: absolute;
-  border-radius: 50%;
-}
-.tt-ed-frame {
-  left: -52px;
-  top: -52px;
-  width: 104px;
-  height: 104px;
-  background: #8c8c8c;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 4px 14px rgba(0, 0, 0, 0.35);
-  -webkit-mask-image: radial-gradient(circle closest-side, transparent 0 59%, #000 calc(59% + 0.5px));
-  mask-image: radial-gradient(circle closest-side, transparent 0 59%, #000 calc(59% + 0.5px));
-}
-.tt-ed-ring {
-  left: -46px;
-  top: -46px;
-  width: 92px;
-  height: 92px;
-  background: linear-gradient(to bottom, var(--tt-ed-new, #fff) 0 50%, var(--tt-ed-cur, #fff) 50% 100%);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
-  -webkit-mask-image: radial-gradient(circle closest-side, transparent 0 66%, #000 calc(66% + 0.5px));
-  mask-image: radial-gradient(circle closest-side, transparent 0 66%, #000 calc(66% + 0.5px));
-}
-.tt-ed-cross {
-  position: absolute;
-  left: -8px;
-  top: -8px;
-  width: 16px;
-  height: 16px;
-}
-.tt-ed-cross::before,
-.tt-ed-cross::after {
-  content: "";
-  position: absolute;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
-}
-.tt-ed-cross::before { left: 7px; top: 0; width: 2px; height: 16px; }
-.tt-ed-cross::after { left: 0; top: 7px; width: 16px; height: 2px; }
-.tt-ed-label {
-  position: absolute;
-  left: 0;
-  top: 60px;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 3px 8px;
-  white-space: nowrap;
-  font-size: var(--font-ui-smaller, 12px);
-  color: var(--text-normal);
-  background: var(--background-primary);
-  border: 1px solid var(--background-modifier-border);
-  border-radius: var(--radius-s, 4px);
-  box-shadow: var(--shadow-s);
-}
-.tt-ed-hex {
-  font-family: var(--font-monospace, monospace);
-  font-variant-numeric: tabular-nums;
-}
-.tt-ed-hint { color: var(--text-muted); font-size: 11px; }
 
 /* =========================================================
    打印 / 导出 PDF
    ========================================================= */
 @media print {
+  .tt-float { display: none !important; }
   /* 冻结是屏幕上的滚动框，打印时完整展开，免得表格被截断 */
-  .markdown-rendered .el-table.tt-wrap-frz:not(table),
-  .markdown-rendered .el-table.tt-wrap-sized:not(table) {
-    overflow: visible !important;
+  .markdown-rendered .el-table:is(.tt-wrap-frz, .tt-wrap-sized) {
     max-height: none !important;
+    overflow: visible !important;
   }
-  table:is(.tt-frz-row, .tt-frz-col) > * > tr > :is(th, td) {
-    position: static !important;
-  }
-  /* 背景色照常打印 */
+  table:is(.tt-frz-row, .tt-frz-col) > * > tr > :is(th, td) { position: static !important; }
+  /* 背景色、数据条照常打印 */
   table.tt-managed,
   table.tt-managed > * > tr > :is(th, td) {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+  table.tt-managed > * > tr > [data-tt-xh] { box-shadow: none; }
   /* 拖出来的列宽比纸宽时，按比例缩到纸张宽度；比纸窄时保持原样 */
   table.tt-sized {
     width: min(var(--tt-total, 100%), 100%) !important;
@@ -537,321 +686,8 @@ table:is(.tt-place-left, .tt-place-center, .tt-place-right):not(.tt-sized) { wid
     min-width: 0 !important;
     max-width: none !important;
   }
-}
-
-/* =========================================================
-   合并单元格：被盖住的格子隐藏，合并后的格子默认垂直居中
-   ========================================================= */
-table.tt-managed > * > tr > [data-tt-mh] {
-  display: none !important;
-}
-table.tt-managed > * > tr > [data-tt-span] {
-  vertical-align: middle;
-}
-table.tt-managed.tt-va-top > * > tr > [data-tt-span] {
-  vertical-align: top;
-}
-/* 第一行有合并时，列宽设在别的行上，表格按内容排版（每列宽度已锁死） */
-table.tt-sized.tt-layout-auto {
-  table-layout: auto;
-}
-
-/* =========================================================
-   悬停十字高亮（设置里开启）
-   ========================================================= */
-table.tt-managed > * > tr > [data-tt-xh] {
-  box-shadow: inset 0 0 0 9999px rgba(var(--interactive-accent-rgb, 72, 120, 230), 0.07);
-}
-table.tt-managed > * > tr > [data-tt-xh="2"] {
-  box-shadow: inset 0 0 0 9999px rgba(var(--interactive-accent-rgb, 72, 120, 230), 0.14);
-}
-/* 跟随主题的强调色 */
-@supports (color: color-mix(in srgb, red 10%, transparent)) {
-  table.tt-managed > * > tr > [data-tt-xh] {
-    box-shadow: inset 0 0 0 9999px color-mix(in srgb, var(--interactive-accent, rgb(72, 120, 230)) 7%, transparent);
-  }
-  table.tt-managed > * > tr > [data-tt-xh="2"] {
-    box-shadow: inset 0 0 0 9999px color-mix(in srgb, var(--interactive-accent, rgb(72, 120, 230)) 14%, transparent);
-  }
-}
-
-/* =========================================================
-   斜线表头：左上角格子写「左下 / 右上」，编辑时显示原文
-   ========================================================= */
-table.tt-managed > * > tr > [data-tt-diag] {
-  --tt-diag-line: linear-gradient(to top right, transparent calc(50% - 0.6px), var(--table-border-color, var(--background-modifier-border, currentColor)) 50%, transparent calc(50% + 0.6px));
-  background-image: var(--tt-diag-line), linear-gradient(var(--tt-cell-bg, transparent), var(--tt-cell-bg, transparent)) !important;
-  height: 3.4rem;
-  min-width: 6rem;
-  font-size: 0 !important; /* 隐藏原文，两段标题由 ::before / ::after 显示 */
-}
-table.tt-managed:not(.tt-frz-row):not(.tt-frz-col) > * > tr > [data-tt-diag] {
-  position: relative;
-}
-table.tt-managed > * > tr > [data-tt-diag] > * {
-  visibility: hidden;
-}
-table.tt-managed > * > tr > [data-tt-diag]::before,
-table.tt-managed > * > tr > [data-tt-diag]::after {
-  position: absolute;
-  font-size: calc(var(--table-text-size, var(--font-text-size, 1rem)) * 0.92);
-  line-height: 1.2;
-  white-space: nowrap;
-  pointer-events: none;
-}
-table.tt-managed > * > tr > [data-tt-diag]::before {
-  content: attr(data-tt-db);
-  top: 0.35em;
-  right: 0.6em;
-}
-table.tt-managed > * > tr > [data-tt-diag]::after {
-  content: attr(data-tt-da);
-  bottom: 0.35em;
-  left: 0.6em;
-}
-/* 编辑时恢复原文 */
-table.tt-managed > * > tr > [data-tt-diag]:focus-within {
-  background-image: linear-gradient(var(--tt-cell-bg, transparent), var(--tt-cell-bg, transparent)) !important;
-  font-size: inherit !important;
-}
-table.tt-managed > * > tr > [data-tt-diag]:focus-within > * {
-  visibility: visible;
-}
-table.tt-managed > * > tr > [data-tt-diag]:focus-within::before,
-table.tt-managed > * > tr > [data-tt-diag]:focus-within::after {
-  display: none;
-}
-@media print {
-  table.tt-managed > * > tr > [data-tt-xh] { box-shadow: none; }
-}
-
-/* =========================================================
-   超出限制行宽：外层块加宽、左移（位置和宽度由插件测量后写入）
-   ========================================================= */
-/* 选择器加重，免得被主题或 Obsidian 自己的外边距规则盖掉 */
-:is(.cm-content, .markdown-preview-sizer) > .tt-bo.tt-bo {
-  margin-left: var(--tt-bo-ml, 0) !important;
-  margin-right: 0 !important;
-  width: var(--tt-bo-w, auto) !important;
-  max-width: none !important;
-  box-sizing: border-box;
-}
-.tt-bo.tt-bo-scroll {
-  overflow-x: auto;
-}
-.tt-bo table.tt-managed {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-}
-.tt-bo table.tt-managed:not(.tt-sized) {
-  width: auto !important;
-  max-width: none !important;
-}
-@media print {
   :is(.cm-content, .markdown-preview-sizer) > .tt-bo.tt-bo {
-    margin-left: 0 !important;
     width: auto !important;
+    margin-left: 0 !important;
   }
-}
-
-/* 撤销提示里的「撤销」链接 */
-.notice .tt-undo-link {
-  color: var(--text-accent, inherit);
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-/* =========================================================
-   以下由 build.py 生成：按列换行（最多 32 列）
-   ========================================================= */
-
-/* 按列不换行：截断显示为省略号 */
-table.tt-managed[data-tt-nw~="c1"] > * > tr > :nth-child(1):not(:focus-within),
-table.tt-managed[data-tt-nw~="c2"] > * > tr > :nth-child(2):not(:focus-within),
-table.tt-managed[data-tt-nw~="c3"] > * > tr > :nth-child(3):not(:focus-within),
-table.tt-managed[data-tt-nw~="c4"] > * > tr > :nth-child(4):not(:focus-within),
-table.tt-managed[data-tt-nw~="c5"] > * > tr > :nth-child(5):not(:focus-within),
-table.tt-managed[data-tt-nw~="c6"] > * > tr > :nth-child(6):not(:focus-within),
-table.tt-managed[data-tt-nw~="c7"] > * > tr > :nth-child(7):not(:focus-within),
-table.tt-managed[data-tt-nw~="c8"] > * > tr > :nth-child(8):not(:focus-within),
-table.tt-managed[data-tt-nw~="c9"] > * > tr > :nth-child(9):not(:focus-within),
-table.tt-managed[data-tt-nw~="c10"] > * > tr > :nth-child(10):not(:focus-within),
-table.tt-managed[data-tt-nw~="c11"] > * > tr > :nth-child(11):not(:focus-within),
-table.tt-managed[data-tt-nw~="c12"] > * > tr > :nth-child(12):not(:focus-within),
-table.tt-managed[data-tt-nw~="c13"] > * > tr > :nth-child(13):not(:focus-within),
-table.tt-managed[data-tt-nw~="c14"] > * > tr > :nth-child(14):not(:focus-within),
-table.tt-managed[data-tt-nw~="c15"] > * > tr > :nth-child(15):not(:focus-within),
-table.tt-managed[data-tt-nw~="c16"] > * > tr > :nth-child(16):not(:focus-within),
-table.tt-managed[data-tt-nw~="c17"] > * > tr > :nth-child(17):not(:focus-within),
-table.tt-managed[data-tt-nw~="c18"] > * > tr > :nth-child(18):not(:focus-within),
-table.tt-managed[data-tt-nw~="c19"] > * > tr > :nth-child(19):not(:focus-within),
-table.tt-managed[data-tt-nw~="c20"] > * > tr > :nth-child(20):not(:focus-within),
-table.tt-managed[data-tt-nw~="c21"] > * > tr > :nth-child(21):not(:focus-within),
-table.tt-managed[data-tt-nw~="c22"] > * > tr > :nth-child(22):not(:focus-within),
-table.tt-managed[data-tt-nw~="c23"] > * > tr > :nth-child(23):not(:focus-within),
-table.tt-managed[data-tt-nw~="c24"] > * > tr > :nth-child(24):not(:focus-within),
-table.tt-managed[data-tt-nw~="c25"] > * > tr > :nth-child(25):not(:focus-within),
-table.tt-managed[data-tt-nw~="c26"] > * > tr > :nth-child(26):not(:focus-within),
-table.tt-managed[data-tt-nw~="c27"] > * > tr > :nth-child(27):not(:focus-within),
-table.tt-managed[data-tt-nw~="c28"] > * > tr > :nth-child(28):not(:focus-within),
-table.tt-managed[data-tt-nw~="c29"] > * > tr > :nth-child(29):not(:focus-within),
-table.tt-managed[data-tt-nw~="c30"] > * > tr > :nth-child(30):not(:focus-within),
-table.tt-managed[data-tt-nw~="c31"] > * > tr > :nth-child(31):not(:focus-within),
-table.tt-managed[data-tt-nw~="c32"] > * > tr > :nth-child(32):not(:focus-within) {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-table.tt-managed[data-tt-nw~="c1"] > * > tr > :nth-child(1):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c2"] > * > tr > :nth-child(2):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c3"] > * > tr > :nth-child(3):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c4"] > * > tr > :nth-child(4):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c5"] > * > tr > :nth-child(5):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c6"] > * > tr > :nth-child(6):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c7"] > * > tr > :nth-child(7):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c8"] > * > tr > :nth-child(8):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c9"] > * > tr > :nth-child(9):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c10"] > * > tr > :nth-child(10):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c11"] > * > tr > :nth-child(11):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c12"] > * > tr > :nth-child(12):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c13"] > * > tr > :nth-child(13):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c14"] > * > tr > :nth-child(14):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c15"] > * > tr > :nth-child(15):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c16"] > * > tr > :nth-child(16):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c17"] > * > tr > :nth-child(17):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c18"] > * > tr > :nth-child(18):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c19"] > * > tr > :nth-child(19):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c20"] > * > tr > :nth-child(20):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c21"] > * > tr > :nth-child(21):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c22"] > * > tr > :nth-child(22):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c23"] > * > tr > :nth-child(23):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c24"] > * > tr > :nth-child(24):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c25"] > * > tr > :nth-child(25):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c26"] > * > tr > :nth-child(26):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c27"] > * > tr > :nth-child(27):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c28"] > * > tr > :nth-child(28):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c29"] > * > tr > :nth-child(29):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c30"] > * > tr > :nth-child(30):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c31"] > * > tr > :nth-child(31):not(:focus-within) *,
-table.tt-managed[data-tt-nw~="c32"] > * > tr > :nth-child(32):not(:focus-within) * {
-  white-space: nowrap !important;
-}
-table.tt-managed[data-tt-nw~="c1"] > * > tr > :nth-child(1):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c2"] > * > tr > :nth-child(2):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c3"] > * > tr > :nth-child(3):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c4"] > * > tr > :nth-child(4):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c5"] > * > tr > :nth-child(5):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c6"] > * > tr > :nth-child(6):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c7"] > * > tr > :nth-child(7):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c8"] > * > tr > :nth-child(8):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c9"] > * > tr > :nth-child(9):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c10"] > * > tr > :nth-child(10):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c11"] > * > tr > :nth-child(11):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c12"] > * > tr > :nth-child(12):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c13"] > * > tr > :nth-child(13):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c14"] > * > tr > :nth-child(14):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c15"] > * > tr > :nth-child(15):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c16"] > * > tr > :nth-child(16):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c17"] > * > tr > :nth-child(17):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c18"] > * > tr > :nth-child(18):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c19"] > * > tr > :nth-child(19):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c20"] > * > tr > :nth-child(20):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c21"] > * > tr > :nth-child(21):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c22"] > * > tr > :nth-child(22):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c23"] > * > tr > :nth-child(23):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c24"] > * > tr > :nth-child(24):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c25"] > * > tr > :nth-child(25):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c26"] > * > tr > :nth-child(26):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c27"] > * > tr > :nth-child(27):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c28"] > * > tr > :nth-child(28):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c29"] > * > tr > :nth-child(29):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c30"] > * > tr > :nth-child(30):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c31"] > * > tr > :nth-child(31):not(:focus-within) .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c32"] > * > tr > :nth-child(32):not(:focus-within) .table-cell-wrapper {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-/* 编辑被截断的单元格：内容浮起完整显示，不撑高整行 */
-table.tt-managed[data-tt-nw~="c1"] > * > tr > :nth-child(1):focus-within,
-table.tt-managed[data-tt-nw~="c2"] > * > tr > :nth-child(2):focus-within,
-table.tt-managed[data-tt-nw~="c3"] > * > tr > :nth-child(3):focus-within,
-table.tt-managed[data-tt-nw~="c4"] > * > tr > :nth-child(4):focus-within,
-table.tt-managed[data-tt-nw~="c5"] > * > tr > :nth-child(5):focus-within,
-table.tt-managed[data-tt-nw~="c6"] > * > tr > :nth-child(6):focus-within,
-table.tt-managed[data-tt-nw~="c7"] > * > tr > :nth-child(7):focus-within,
-table.tt-managed[data-tt-nw~="c8"] > * > tr > :nth-child(8):focus-within,
-table.tt-managed[data-tt-nw~="c9"] > * > tr > :nth-child(9):focus-within,
-table.tt-managed[data-tt-nw~="c10"] > * > tr > :nth-child(10):focus-within,
-table.tt-managed[data-tt-nw~="c11"] > * > tr > :nth-child(11):focus-within,
-table.tt-managed[data-tt-nw~="c12"] > * > tr > :nth-child(12):focus-within,
-table.tt-managed[data-tt-nw~="c13"] > * > tr > :nth-child(13):focus-within,
-table.tt-managed[data-tt-nw~="c14"] > * > tr > :nth-child(14):focus-within,
-table.tt-managed[data-tt-nw~="c15"] > * > tr > :nth-child(15):focus-within,
-table.tt-managed[data-tt-nw~="c16"] > * > tr > :nth-child(16):focus-within,
-table.tt-managed[data-tt-nw~="c17"] > * > tr > :nth-child(17):focus-within,
-table.tt-managed[data-tt-nw~="c18"] > * > tr > :nth-child(18):focus-within,
-table.tt-managed[data-tt-nw~="c19"] > * > tr > :nth-child(19):focus-within,
-table.tt-managed[data-tt-nw~="c20"] > * > tr > :nth-child(20):focus-within,
-table.tt-managed[data-tt-nw~="c21"] > * > tr > :nth-child(21):focus-within,
-table.tt-managed[data-tt-nw~="c22"] > * > tr > :nth-child(22):focus-within,
-table.tt-managed[data-tt-nw~="c23"] > * > tr > :nth-child(23):focus-within,
-table.tt-managed[data-tt-nw~="c24"] > * > tr > :nth-child(24):focus-within,
-table.tt-managed[data-tt-nw~="c25"] > * > tr > :nth-child(25):focus-within,
-table.tt-managed[data-tt-nw~="c26"] > * > tr > :nth-child(26):focus-within,
-table.tt-managed[data-tt-nw~="c27"] > * > tr > :nth-child(27):focus-within,
-table.tt-managed[data-tt-nw~="c28"] > * > tr > :nth-child(28):focus-within,
-table.tt-managed[data-tt-nw~="c29"] > * > tr > :nth-child(29):focus-within,
-table.tt-managed[data-tt-nw~="c30"] > * > tr > :nth-child(30):focus-within,
-table.tt-managed[data-tt-nw~="c31"] > * > tr > :nth-child(31):focus-within,
-table.tt-managed[data-tt-nw~="c32"] > * > tr > :nth-child(32):focus-within {
-  position: relative;
-  overflow: visible;
-}
-table.tt-managed[data-tt-nw~="c1"] > * > tr > :nth-child(1):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c2"] > * > tr > :nth-child(2):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c3"] > * > tr > :nth-child(3):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c4"] > * > tr > :nth-child(4):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c5"] > * > tr > :nth-child(5):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c6"] > * > tr > :nth-child(6):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c7"] > * > tr > :nth-child(7):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c8"] > * > tr > :nth-child(8):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c9"] > * > tr > :nth-child(9):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c10"] > * > tr > :nth-child(10):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c11"] > * > tr > :nth-child(11):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c12"] > * > tr > :nth-child(12):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c13"] > * > tr > :nth-child(13):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c14"] > * > tr > :nth-child(14):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c15"] > * > tr > :nth-child(15):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c16"] > * > tr > :nth-child(16):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c17"] > * > tr > :nth-child(17):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c18"] > * > tr > :nth-child(18):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c19"] > * > tr > :nth-child(19):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c20"] > * > tr > :nth-child(20):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c21"] > * > tr > :nth-child(21):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c22"] > * > tr > :nth-child(22):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c23"] > * > tr > :nth-child(23):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c24"] > * > tr > :nth-child(24):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c25"] > * > tr > :nth-child(25):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c26"] > * > tr > :nth-child(26):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c27"] > * > tr > :nth-child(27):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c28"] > * > tr > :nth-child(28):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c29"] > * > tr > :nth-child(29):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c30"] > * > tr > :nth-child(30):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c31"] > * > tr > :nth-child(31):focus-within > .table-cell-wrapper,
-table.tt-managed[data-tt-nw~="c32"] > * > tr > :nth-child(32):focus-within > .table-cell-wrapper {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 5;
-  box-sizing: border-box;
-  min-width: 100%;
-  width: max-content;
-  max-width: min(480px, 70vw);
-  min-height: 100%;
-  background-color: var(--background-primary);
-  box-shadow: var(--shadow-s);
-  border-radius: var(--radius-s, 4px);
-}
-table.tt-managed.tt-frz-col > * > tr > :first-child:focus-within {
-  position: sticky;
 }

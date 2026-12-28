@@ -1,0 +1,31 @@
+{
+  "name": "obsidian-table-studio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Notion-style Markdown tables for Obsidian",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/build.mjs --watch",
+    "build": "npm run typecheck && node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tests",
+    "lint": "eslint .",
+    "test": "npm run test:unit && npm run test:browser",
+    "test:unit": "node scripts/unit-tests.mjs",
+    "test:browser": "playwright test",
+    "check": "npm run lint && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.13",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "0.28.2",
+    "eslint": "^9.39.0",
+    "eslint-plugin-obsidianmd": "0.6.0",
+    "obsidian": "1.16.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.70.1"
+  }
+}
