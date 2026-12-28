@@ -1,0 +1,30 @@
+/* =========================================================
+   斜线表头：左上角格子写「左下 / 右上」。平时隐藏原文，两段标题由 ::before / ::after 显示；编辑时显示原文
+   ========================================================= */
+table.tt-managed > * > tr > [data-tt-diag]:not(:focus-within) {
+  --tt-diag: linear-gradient(to top right, transparent calc(50% - 0.6px), var(--table-border-color, var(--background-modifier-border, currentColor)) 50%, transparent calc(50% + 0.6px));
+  min-width: 6rem;
+  height: 3.4rem;
+  font-size: 0 !important;
+  background-image: var(--tt-diag), linear-gradient(var(--tt-cell-bg, transparent), var(--tt-cell-bg, transparent));
+}
+table.tt-managed > * > tr > [data-tt-diag]:not(:focus-within) > * { opacity: 0; } /* 不能用 visibility: hidden：那样点进去也得不到焦点，没法编辑 */
+table.tt-managed:not(.tt-frz-row, .tt-frz-col) > * > tr > [data-tt-diag] { position: relative; }
+table.tt-managed > * > tr > [data-tt-diag]:not(:focus-within)::before,
+table.tt-managed > * > tr > [data-tt-diag]:not(:focus-within)::after {
+  position: absolute;
+  font-size: calc(var(--table-text-size, var(--font-text-size, 1rem)) * 0.92);
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+table.tt-managed > * > tr > [data-tt-diag]:not(:focus-within)::before {
+  content: attr(data-tt-db);
+  top: 0.35em;
+  right: 0.6em;
+}
+table.tt-managed > * > tr > [data-tt-diag]:not(:focus-within)::after {
+  content: attr(data-tt-da);
+  bottom: 0.35em;
+  left: 0.6em;
+}

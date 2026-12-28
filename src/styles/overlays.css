@@ -1,0 +1,142 @@
+/* =========================================================
+   浮层：拖动指示线、宽度提示、⋯ 按钮、触屏把手、选区工具条
+   位置都用 transform 设置：移动时只需要合成，不会引起页面重新排版
+   ========================================================= */
+.tt-float {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--layer-popover, 30);
+}
+.tt-float:is(.tt-resize-line, .tt-width-tip, .tt-table-btn, .tt-grips, .tt-sel-bar, .tt-color-pop):not(.is-visible) {
+  display: none;
+}
+
+.tt-resize-line {
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--interactive-accent);
+  border-radius: 2px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.tt-width-tip {
+  padding: 2px 6px;
+  font-size: var(--font-ui-smaller, 12px);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-normal);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 4px);
+  box-shadow: var(--shadow-s);
+  pointer-events: none;
+}
+
+.tt-table-btn {
+  --tt-btn-size: 22px;
+  --tt-btn-icon: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tt-btn-size);
+  height: var(--tt-btn-size);
+  color: var(--text-muted);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 4px);
+  cursor: pointer;
+}
+.tt-table-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+.tt-table-btn svg { width: var(--tt-btn-icon); height: var(--tt-btn-icon); }
+/* 手机 / 平板：大一些，方便手指点 */
+.is-mobile .tt-table-btn { --tt-btn-size: 34px; --tt-btn-icon: 18px; }
+
+/* 触屏调列宽的把手：看得见的是中间一小条，四周留出够手指按的范围 */
+.tt-grips { width: 0; height: 0; }
+.tt-grip {
+  position: absolute;
+  top: 0;
+  left: -16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 32px;
+  height: 34px;
+  touch-action: none;
+}
+.tt-grip::before {
+  content: "";
+  width: 6px;
+  height: 22px;
+  margin-bottom: 2px;
+  background: var(--interactive-accent);
+  border: 2px solid var(--background-primary);
+  border-radius: 5px;
+  box-shadow: var(--shadow-s);
+}
+
+.tt-sel-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100vw - 8px);
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-muted);
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 6px);
+  box-shadow: var(--shadow-s);
+}
+.tt-sel-bar .tt-sel-label { padding: 0 6px; white-space: nowrap; }
+.tt-sel-bar .tt-sel-btn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+.tt-sel-bar .tt-sel-btn svg { width: 15px; height: 15px; }
+.tt-sel-bar .tt-sel-btn:not(.is-disabled):hover { color: var(--text-normal); background: var(--background-modifier-hover); }
+.tt-sel-bar .tt-sel-btn.is-disabled { opacity: 0.4; cursor: not-allowed; }
+.tt-sel-bar .tt-sel-stats {
+  padding: 0 8px 0 10px;
+  margin-left: 4px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid var(--background-modifier-border);
+  user-select: text;
+}
+.is-mobile .tt-sel-bar .tt-sel-btn { width: 36px; height: 34px; }
+
+/* 拖动列边框时的光标。要盖过格子里文字、链接自己的光标 */
+:is([data-tt-rz], [data-tt-rz-box], body.tt-dragging),
+:is([data-tt-rz], body.tt-dragging) * {
+  cursor: col-resize !important;
+}
+body.tt-dragging * { user-select: none !important; }
+
+/* 撤销提示里的链接 */
+.notice .tt-undo-link {
+  color: var(--text-accent, inherit);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tt-float:is(.tt-sel-bar, .tt-color-pop, .tt-table-btn).is-visible { animation: tt-appear 90ms ease-out; }
+  @keyframes tt-appear { from { opacity: 0; } }
+}

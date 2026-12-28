@@ -1,0 +1,65 @@
+/* =========================================================
+   单元格对齐：行 / 列 / 单元格里最后设置的那个。
+   Obsidian 把 Markdown 的列对齐写成行内样式，只有 !important 能盖过
+   ========================================================= */
+table.tt-managed > * > tr > [data-tt-align="left"],
+table.tt-managed > * > tr > [data-tt-align="left"] .table-cell-wrapper { text-align: left !important; }
+table.tt-managed > * > tr > [data-tt-align="center"],
+table.tt-managed > * > tr > [data-tt-align="center"] .table-cell-wrapper { text-align: center !important; }
+table.tt-managed > * > tr > [data-tt-align="right"],
+table.tt-managed > * > tr > [data-tt-align="right"] .table-cell-wrapper { text-align: right !important; }
+
+/* =========================================================
+   单元格背景：数据条 / 色阶在上，背景色在下，再下面是标题高亮、斑马纹的底色
+   ========================================================= */
+table.tt-managed > * > tr > :is([data-tt-bg], [data-tt-viz]) {
+  background-image: var(--tt-viz, none), linear-gradient(var(--tt-cell-bg, transparent), var(--tt-cell-bg, transparent));
+}
+table.tt-managed > * > tr > [data-tt-bg="gray"] { --tt-cell-bg: var(--tt-gray); }
+table.tt-managed > * > tr > [data-tt-bg="red"] { --tt-cell-bg: var(--tt-red); }
+table.tt-managed > * > tr > [data-tt-bg="orange"] { --tt-cell-bg: var(--tt-orange); }
+table.tt-managed > * > tr > [data-tt-bg="yellow"] { --tt-cell-bg: var(--tt-yellow); }
+table.tt-managed > * > tr > [data-tt-bg="green"] { --tt-cell-bg: var(--tt-green); }
+table.tt-managed > * > tr > [data-tt-bg="blue"] { --tt-cell-bg: var(--tt-blue); }
+table.tt-managed > * > tr > [data-tt-bg="purple"] { --tt-cell-bg: var(--tt-purple); }
+table.tt-managed > * > tr > [data-tt-bg="pink"] { --tt-cell-bg: var(--tt-pink); }
+
+/* 自选颜色是实色，不随明暗模式变：文字用纯黑或纯白里更清楚的那个，对比度总在 4.5 : 1 以上（WCAG AA） */
+table.tt-managed > * > tr > [data-tt-ink="dark"] { --text-normal: #000; }
+table.tt-managed > * > tr > [data-tt-ink="light"] { --text-normal: #fff; }
+table.tt-managed > * > tr > [data-tt-ink] {
+  --bold-color: var(--text-normal);
+  --italic-color: var(--text-normal);
+  --link-color: var(--text-normal);
+  --link-color-hover: var(--text-normal);
+  --link-external-color: var(--text-normal);
+  --link-external-color-hover: var(--text-normal);
+  --caret-color: var(--text-normal);
+  color: var(--text-normal);
+}
+
+/* 数据条：--tt-v0 到 --tt-v1 是有颜色的一段；上下各留 3px */
+table.tt-managed > * > tr > :is([data-tt-viz="bar"], [data-tt-viz="bar-neg"]) {
+  --tt-viz: linear-gradient(to right, transparent var(--tt-v0), var(--tt-bar) var(--tt-v0) var(--tt-v1), transparent var(--tt-v1));
+  background-position: center;
+  background-size: 100% calc(100% - 6px), 100% 100%;
+  background-repeat: no-repeat;
+  font-variant-numeric: tabular-nums;
+}
+table.tt-managed:dir(rtl) > * > tr > :is([data-tt-viz="bar"], [data-tt-viz="bar-neg"]) {
+  --tt-viz: linear-gradient(to left, transparent var(--tt-v0), var(--tt-bar) var(--tt-v0) var(--tt-v1), transparent var(--tt-v1));
+}
+table.tt-managed > * > tr > [data-tt-viz="bar-neg"] { --tt-bar: var(--tt-bar-neg); }
+/* 色阶：数值越大颜色越深，--tt-v1 是不透明度 */
+table.tt-managed > * > tr > [data-tt-viz="heat"] {
+  --tt-heat: rgba(72, 120, 230, var(--tt-v1));
+  --tt-viz: linear-gradient(var(--tt-heat), var(--tt-heat));
+  font-variant-numeric: tabular-nums;
+}
+@supports (color: color-mix(in srgb, red 10%, transparent)) {
+  table.tt-managed > * > tr > [data-tt-viz="heat"] { --tt-heat: color-mix(in srgb, var(--interactive-accent) var(--tt-v1), transparent); }
+}
+
+/* 悬停十字高亮（设置里开启） */
+table.tt-managed > * > tr > [data-tt-xh] { box-shadow: inset 0 0 0 9999px var(--tt-accent-faint); }
+table.tt-managed > * > tr > [data-tt-xh="2"] { box-shadow: inset 0 0 0 9999px var(--tt-accent-soft); }
