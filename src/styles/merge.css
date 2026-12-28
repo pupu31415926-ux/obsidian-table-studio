@@ -1,6 +1,0 @@
-/* =========================================================
-   合并单元格：被盖住的格子隐藏，合并后的格子默认垂直居中
-   ========================================================= */
-table.tt-managed > * > tr > [data-tt-mh] { display: none !important; }
-table.tt-managed > * > tr > [data-tt-span] { vertical-align: middle; }
-table.tt-managed.tt-va-top > * > tr > [data-tt-span] { vertical-align: top; }
